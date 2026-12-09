@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 96" width="1200" height="96" role="img" aria-label="Mission 02: mobile + multimedia">
+    <rect x="1" y="1" width="1198" height="94" rx="12" fill="#080E1C" stroke="#263550" stroke-width="2"/>
+    <circle cx="62" cy="48" r="27" fill="none" stroke="#3FFFE6" stroke-opacity="0.35"/>
+    <g font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace"><text x="62" y="58" font-size="28" fill="#3FFFE6" text-anchor="middle">02</text><text x="116" y="57" font-size="25" fill="#CAD5E8" letter-spacing="3">MOBILE + MULTIMEDIA</text></g>
+    <path d="M700 48h160l40-20 48 40h40" fill="none" stroke="#263550"/>
+    <g fill="none" stroke="#A78BFA" stroke-width="2"><circle cx="1070" cy="48" r="30"/><path d="m1062 33 23 15-23 15ZM996 48h24m100 0h24"/></g>
+  </svg>

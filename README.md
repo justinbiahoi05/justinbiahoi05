@@ -1,83 +1,180 @@
-# Hi, I'm Dang Hoang Huy 👋
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/still/mobile-aurora-veil.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/aurora-veil.svg">
+    <source media="(max-width: 600px)" srcset="./assets/mobile/aurora-veil.svg">
+    <img src="./assets/aurora-veil.svg" width="100%" alt="Dang Hoang Huy - Software Engineering Student | Software Developer, Da Nang, Vietnam. Cyan and violet aurora above a mountain horizon.">
+  </picture>
+</p>
 
-🎓 **Software Engineering Student | The University of Danang – University of Science and Technology (DUT)**
+<table align="center" width="80%" border="0">
+  <tr>
+    <td valign="top" align="left">
+      <h3>currently</h3>
+      <p>Studying Software Engineering at DUT.</p>
+      <h3>building</h3>
+      <p>Java systems, Flutter applications, and offline AI workflows.</p>
+    </td>
+    <td valign="top" align="right" width="36%">
+      <em>Build. Learn. Explore.</em><br>
+      <sub>Da Nang, Vietnam</sub><br><br>
+      <a href="https://danghoanghuy-portfolio.vercel.app/">Portfolio</a><br>
+      <a href="https://danghoanghuy-portfolio.vercel.app/resume.pdf">Resume</a><br>
+      <a href="mailto:danghoangdanghoang2018@gmail.com">Email</a><br>
+      <a href="https://github.com/justinbiahoi05">GitHub</a>
+    </td>
+  </tr>
+</table>
 
-I'm pursuing an **Engineer's Degree in Software Engineering** with an interest in building practical, reliable, and user-friendly software.
+## 01 / Engineer profile
 
-My experience spans mobile applications, client-server systems, networking, multimedia processing, and AI integration.
+I build practical software across mobile, Java client-server systems, networking, multimedia, and AI - with an interest in what happens beneath the interface.
 
-I enjoy exploring new technologies, understanding how systems work, and turning ideas into functional applications.
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/still/mobile-neural-pulse-lattice.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/neural-pulse-lattice.svg">
+  <source media="(max-width: 600px)" srcset="./assets/mobile/neural-pulse-lattice.svg">
+  <img src="./assets/neural-pulse-lattice.svg" width="1200" alt="Engineering lens: TCP client-server systems, multithreaded Java, Flutter and Android interfaces, multimedia, and offline AI connected by an animated neural lattice.">
+</picture>
 
-🌐 **Portfolio:** [danghoanghuy-portfolio.vercel.app](https://danghoanghuy-portfolio.vercel.app/)
+| Engineering foundation | Details |
+| :--- | :--- |
+| **Education** | The University of Danang - University of Science and Technology (**DUT**)<br>Engineer's Degree in Software Engineering · **2023-Present** |
+| **GPA** | **3.30/4.00** |
+| **English** | **TOEIC Listening & Reading: 795/990 (December 2026)** |
 
-## 🛠️ Technical Skills
+## 02 / Technology orbit
 
-**Programming Languages**
-- Java, Dart, Python, SQL
+A technical toolkit shaped by hands-on engineering projects.
 
-**Software Engineering**
-- Object-Oriented Programming, Data Structures, MVC, Multithreading
-- Client-Server Architecture, TCP/IP, REST APIs
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/still/mobile-tech-sphere.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/tech-sphere.svg">
+  <source media="(max-width: 600px)" srcset="./assets/mobile/tech-sphere.svg">
+  <img src="./assets/tech-sphere.svg" width="1200" alt="Eight technologies orbit a shaded sphere: Java, Dart, Python, Flutter, Android, MySQL, Firebase, and Git. Labels stay upright as they move.">
+</picture>
 
-**Frameworks & Technologies**
-- Flutter, Android Native APIs, BLoC
-- JavaFX, JDBC, MySQL, Firebase
+| Domain | Technologies & concepts |
+| :--- | :--- |
+| **Programming Languages** | Java · Dart · Python · SQL |
+| **Mobile** | Flutter · Android · BLoC · Android Native APIs |
+| **Backend & data** | REST APIs · TCP/IP · TCP Sockets · JDBC · MySQL · Firebase |
+| **AI & multimedia** | YOLO · Whisper.cpp · MediaProjection · MediaCodec · MediaStore / SAF |
+| **Engineering & tools** | Git · GitHub · OOP · Data Structures · MVC · Multithreading · Client-server architecture · JavaFX · Android Studio · VS Code |
 
-**Development Tools**
-- Git, GitHub, Android Studio, VS Code
+## 03 / Selected missions
 
-## 🚀 Featured Projects
+<details open>
+  <summary><strong>01 · File Storage &amp; Sharing System</strong></summary>
 
-### 🖥️ [VNC Viewer — Remote Desktop Application](https://play.google.com/store/apps/details?id=org.termuxstudio.vncviewer)
+<table>
+  <tr>
+    <td>
+      <p><img src="./assets/mission-storage.svg" width="1200" alt="Mission 01 / Network systems"></p>
+      <p><strong>Sole Software Developer (Team Project)</strong><br><sub>Java · JavaFX · TCP Sockets · Multithreading · MySQL / JDBC</sub></p>
+      <p>Implemented the JavaFX client, multithreaded Java server, custom TCP protocol, and database integration. Built authentication, sharing, versioning, rollback, and pessimistic locking.</p>
+      <p><a href="https://github.com/justinbiahoi05/file-storage-socket"><strong>Explore repository →</strong></a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/file-storage">Case study</a></p>
+    </td>
+  </tr>
+</table>
 
-**Published on Google Play | 50K+ Downloads**
+</details>
 
-Contributed to a published Android remote desktop application.
+<details open>
+  <summary><strong>02 · 3HRecorder</strong></summary>
 
-**My Contributions:**
-- Researched and evaluated VNC core libraries.
-- Implemented VNC connection functionality.
-- Developed user interfaces and improved remote-control interactions.
-- Designed promotional graphics for the Google Play listing.
+<table>
+  <tr>
+    <td>
+      <p><img src="./assets/mission-recorder.svg" width="1200" alt="Mission 02 / Mobile and multimedia"></p>
+      <p><strong>Team Lead &amp; Developer</strong><br><sub>Flutter · Android Native APIs · MediaProjection · MediaCodec · Whisper.cpp</sub></p>
+      <p>Led the team and developed recording, editing, and background MP4/GIF export. Integrated Whisper.cpp for offline recognition, subtitle editing, SRT export, and burn-in.</p>
+      <p><a href="https://danghoanghuy-portfolio.vercel.app/en/projects/3hrecorder"><strong>Read case study →</strong></a> · <a href="https://github.com/duyhoang17930/XRecorder">Repository</a></p>
+    </td>
+  </tr>
+</table>
 
-Source code is private and proprietary.
+</details>
 
-### 🎬 [3HRecorder — Screen Recorder & Media Editor](https://github.com/duyhoang17930/XRecorder)
+<details open>
+  <summary><strong>03 · VNC Viewer</strong></summary>
 
-**Flutter | Android Native | MediaProjection | MediaCodec | Whisper.cpp**
+<table>
+  <tr>
+    <td>
+      <p><img src="./assets/mission-vnc.svg" width="1200" alt="Mission 03 / Remote connectivity"></p>
+      <p><strong>Software Developer / Contributor</strong><br><sub>Android · VNC Protocol · Networking · UI/UX</sub></p>
+      <p>Implemented VNC connections and remote-control interfaces, evaluated core libraries, and refined connection workflows for a published Android app with <strong>50K+ downloads on Google Play</strong>.</p>
+      <p><a href="https://play.google.com/store/apps/details?id=org.termuxstudio.vncviewer"><strong>View on Google Play →</strong></a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/vnc-viewer">Case study</a> · <sub>Source is private and proprietary.</sub></p>
+    </td>
+  </tr>
+</table>
 
-An Android application combining screen recording, multimedia editing, and offline AI processing.
+</details>
 
-**My Contributions:**
-- Configurable screen recording, audio capture, floating controls, and facecam support.
-- Video/photo editing, timeline operations, audio effects, and MP4/GIF export.
-- Offline speech recognition, subtitle editing, and subtitle burn-in using Whisper.cpp.
-- Media management, persistent editing projects, and background export workflows.
+<details>
+  <summary><strong>Further Missions</strong> - News Aggregator, Smart Trash &amp; SafeBite</summary>
 
-### 📁 [File Storage & Sharing System](https://github.com/justinbiahoi05/file-storage-socket)
+<table>
+  <tr>
+    <td>
+      <img src="./assets/mission-news.svg" width="1200" alt="Mission 04 / Backend pipelines">
+      <h3>04 · News Aggregator</h3>
+      <p><strong>End-to-End Developer</strong><br><sub>Java · Servlet / JSP · MySQL · Jsoup · MVC</sub></p>
+      <p>Implemented the web interface, server-side processing, Jsoup extraction, MySQL persistence, background workers, and scheduled topic-based crawling.</p>
+      <p><a href="https://github.com/justinbiahoi05/NewsAggregator-Project"><strong>Explore repository →</strong></a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/news-aggregator">Case study</a></p>
+    </td>
+  </tr>
+</table>
 
-**Java | JavaFX | TCP/IP | Multithreading | MySQL**
+<table>
+  <tr>
+    <td>
+      <h3>05 · Smart Trash</h3>
+      <p><strong>Team Lead &amp; AI/Embedded Developer</strong><br><sub>ESP32 · ESP32-CAM · Python · YOLO · Firebase</sub></p>
+      <p>Developed camera and embedded components, hardware integration, and AI/server functionality for a waste-sorting prototype.</p>
+      <p><a href="https://github.com/justinbiahoi05/Smart_Trash">Repository</a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/smart-trash">Case study</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3>06 · SafeBite</h3>
+      <p><strong>Team Lead &amp; Sole Software Developer</strong><br><sub>Flutter · Firebase · AI integration · TFLite</sub></p>
+      <p>Implemented the Flutter application, AI integration, interfaces, and testing for an ingredient-analysis prototype.</p>
+      <p><a href="https://github.com/justinbiahoi05/SafeBite">Repository</a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/safebite">Case study</a></p>
+    </td>
+  </tr>
+</table>
 
-A client-server file management system featuring:
-- Custom TCP communication and concurrent client handling.
-- Authentication, file transfer, and collaborative workspaces.
-- Public sharing links with password protection and expiration.
-- File versioning, rollback, and pessimistic locking.
+</details>
 
-### 📰 [News Aggregator](https://github.com/justinbiahoi05/NewsAggregator-Project)
+## 04 / Professional experience
 
-**Java | Servlet/JSP | MySQL | Jsoup**
+<table>
+  <tr>
+    <td width="24%"><strong>FAU</strong><br><sub>Da Nang, Vietnam</sub><br><br><strong>Sep 2025<br>- Dec 2026</strong></td>
+    <td>
+      <h3>Mobile Developer Intern</h3>
+      <p><strong>Flutter · BLoC · Interface engineering</strong></p>
+      <p>Built responsive UI components, navigation, and interactive animations using BLoC state management. Contributed to UI/UX design, debugging, testing, technical documentation, and performance refinement.</p>
+    </td>
+  </tr>
+</table>
 
-A web-based news aggregation system featuring topic-based content collection, background workers, and scheduled crawling.
+## 05 / Contribution arcade
 
-## 🎓 Education
+A daily orbit through my GitHub contributions.
 
-**The University of Danang – University of Science and Technology (DUT)**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph.svg">
+  <img src="https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph.svg" width="1200" alt="Pac-Man animation of justinbiahoi05's real contribution calendar. Available after the first successful graph workflow run.">
+</picture>
 
-Engineer's Degree in Software Engineering  
-2023 – Present | GPA: 3.30/4.00
+<sub>The graph appears after the first successful workflow run. [Contribution calendar](https://github.com/justinbiahoi05?tab=overview) · [Generation workflow](https://github.com/justinbiahoi05/justinbiahoi05/actions/workflows/pacman.yml)</sub>
 
-## 📫 Contact
-- **Email:** danghoangdanghoang2018@gmail.com
-- **GitHub:** [justinbiahoi05](https://github.com/justinbiahoi05)
-- **Location:** Da Nang, Vietnam
+---
+
+<p align="center"><strong>Build. Learn. Explore.</strong><br><sub>Dang Hoang Huy · Cosmic Engineer · <a href="mailto:danghoangdanghoang2018@gmail.com">Let's connect</a></sub></p>
+
+<p align="center"><sub>Adapted from Aurora Veil, Neural Pulse Lattice, Tech Sphere, and Pac-Man Graph in <a href="https://github.com/beydemirfurkan/awesome-github-profile">Awesome GitHub Profile</a> · <a href="./ATTRIBUTION.md">Credits &amp; licenses</a></sub></p>

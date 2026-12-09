@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="600 0 480 420" width="480" height="420" role="img" aria-labelledby="title description">
+<!-- Adapted from Awesome GitHub Profile b065d891d661cdaacff4e6a0be643199698931c1. MIT: ../licenses/awesome-github-profile-MIT.txt -->
+<title id="title">Technology orbit - eight tools, connected disciplines</title><desc id="description">Java, Dart, Python, Flutter, Android, MySQL, Firebase, and Git. Original shaded sphere and rotating wireframe. Rings group domains, with no proficiency or tenure ranking.</desc>
+  <defs>
+    <radialGradient id="ts-halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0"   stop-color="#3FFFE6" stop-opacity="0.3"/>
+      <stop offset="0.6" stop-color="#3FFFE6" stop-opacity="0.05"/>
+      <stop offset="1"   stop-color="#3FFFE6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ts-sphere" cx="0.35" cy="0.3" r="0.7">
+      <stop offset="0"   stop-color="#1a2a52"/>
+      <stop offset="0.6" stop-color="#0a0f24"/>
+      <stop offset="1"   stop-color="#080E1C"/>
+    </radialGradient>
+    <radialGradient id="ts-shine" cx="0.3" cy="0.25" r="0.3">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ts-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3FFFE6" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="ts-soft">
+      <feGaussianBlur stdDeviation="0.8"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="420" fill="#080E1C"/>
+
+  <!-- Background grid -->
+  <g stroke="#0a1230" stroke-width="0.5">
+    <line x1="0" y1="100" x2="1200" y2="100"/>
+    <line x1="0" y1="200" x2="1200" y2="200"/>
+    <line x1="0" y1="300" x2="1200" y2="300"/>
+    <line x1="200" y1="0" x2="200" y2="420"/>
+    <line x1="400" y1="0" x2="400" y2="420"/>
+    <line x1="600" y1="0" x2="600" y2="420"/>
+    <line x1="800" y1="0" x2="800" y2="420"/>
+    <line x1="1000" y1="0" x2="1000" y2="420"/>
+  </g>
+
+  <g transform="translate(60,55)" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace">
+  <text x="0" y="0" font-size="14" fill="#3FFFE6" letter-spacing="2">02 / TECHNOLOGY ORBIT</text>
+  <g font-family="'Segoe UI', system-ui, sans-serif"><text x="0" y="58" font-size="40" fill="#EDF4FF" data-slot="name" data-max="20" font-weight="650">Technology orbit</text></g>
+  <text x="0" y="91" font-size="16" fill="#A78BFA" data-slot="role" data-max="37" >Code · Platforms · Data</text>
+  <path d="M0 115H420" stroke="#263550"/>
+  <text x="0" y="149" font-size="16" fill="#CAD5E8" data-slot="bio_line_one" data-max="55" >From native interfaces to TCP protocols.</text><text x="0" y="175" font-size="16" fill="#CAD5E8" data-slot="bio_line_two" data-max="55" >Concurrent systems. Responsive apps.</text><text x="0" y="201" font-size="16" fill="#CAD5E8" data-slot="bio_line_three" data-max="55" >Media pipelines and offline AI.</text><text x="0" y="227" font-size="16" fill="#CAD5E8" data-slot="bio_line_four" data-max="55" >A toolkit built through implementation.</text>
+  <text x="0" y="278" font-size="12" fill="#CAD5E8" >PROGRAMMING LANGUAGES</text><text x="188" y="278" font-size="15" fill="#3FFFE6" data-slot="ring_outer" data-max="34" >Java · Dart · Python</text>
+  <text x="0" y="306" font-size="14" fill="#CAD5E8" >PLATFORMS</text><text x="188" y="306" font-size="15" fill="#4FBCFF" data-slot="ring_middle" data-max="34" >Flutter · Android</text>
+  <text x="0" y="334" font-size="14" fill="#CAD5E8" >DATA + TOOLS</text><text x="188" y="334" font-size="15" fill="#A78BFA" data-slot="ring_inner" data-max="34" >MySQL · Firebase · Git</text>
+</g><path d="M540 36V384" stroke="#263550"/><!-- Sphere — right -->
+  <g transform="translate(840,210)">
+    <!-- Halo -->
+    <circle r="220" fill="url(#ts-halo)"/>
+    <!-- Sphere base -->
+    <circle r="160" fill="url(#ts-sphere)"/>
+    <!-- Specular shine -->
+    <circle r="160" fill="url(#ts-shine)"/>
+    <!-- Rim light -->
+    <circle r="160" fill="none" stroke="url(#ts-rim)" stroke-width="1.2"/>
+
+    <!-- Latitude ellipses (rotating group) -->
+    <g filter="url(#ts-soft)">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="44s" repeatCount="indefinite"/>
+      <ellipse rx="160" ry="60" fill="none" stroke="#3FFFE6" stroke-width="0.6" opacity="0.5"/>
+      <ellipse rx="160" ry="60" fill="none" stroke="#3FFFE6" stroke-width="0.6" opacity="0.4" transform="rotate(60)"/>
+      <ellipse rx="160" ry="60" fill="none" stroke="#3FFFE6" stroke-width="0.6" opacity="0.4" transform="rotate(120)"/>
+      <ellipse rx="160" ry="20" fill="none" stroke="#a78bfa" stroke-width="0.5" opacity="0.4"/>
+      <ellipse rx="160" ry="100" fill="none" stroke="#a78bfa" stroke-width="0.5" opacity="0.4"/>
+      <ellipse rx="60" ry="160" fill="none" stroke="#3FFFE6" stroke-width="0.5" opacity="0.35"/>
+      <ellipse rx="120" ry="160" fill="none" stroke="#3FFFE6" stroke-width="0.5" opacity="0.35"/>
+    </g>
+
+    <g font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace" font-size="18" font-weight="500">
+  <animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="44s" repeatCount="indefinite"/>
+  <g transform="translate(-140,-65)"><g>
+    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="44s" repeatCount="indefinite"/>
+    <rect x="-56" y="-18" width="112" height="36" rx="18" fill="#0D1628" stroke="#3FFFE6" stroke-opacity="0.45"/>
+    <text x="0" y="6" font-size="18" fill="#3FFFE6" data-slot="orbit_outer_one" data-max="9" text-anchor="middle">Java</text>
+  </g></g><g transform="translate(-55,-143)"><g>
+    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="44s" repeatCount="indefinite"/>
+    <rect x="-56" y="-18" width="112" height="36" rx="18" fill="#0D1628" stroke="#3FFFE6" stroke-opacity="0.45"/>
+    <text x="0" y="6" font-size="18" fill="#3FFFE6" data-slot="orbit_outer_two" data-max="9" text-anchor="middle">Dart</text>
+  </g></g><g transform="translate(76,-128)"><g>
+    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="44s" repeatCount="indefinite"/>
+    <rect x="-56" y="-18" width="112" height="36" rx="18" fill="#0D1628" stroke="#3FFFE6" stroke-opacity="0.45"/>
+    <text x="0" y="6" font-size="18" fill="#3FFFE6" data-slot="orbit_outer_three" data-max="9" text-anchor="middle">Python</text>
+  </g></g><g transform="translate(148,-35)"><g>
+    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="44s" repeatCount="indefinite"/>
+    <rect x="-56" y="-18" width="112" height="36" rx="18" fill="#0D1628" stroke="#4FBCFF" stroke-opacity="0.45"/>
+    <text x="0" y="6" font-size="18" fill="#4FBCFF" data-slot="orbit_middle_one" data-max="9" text-anchor="middle">Flutter</text>
+  </g></g><g transform="translate(135,80)"><g>
+    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="44s" repeatCount="indefinite"/>
+    <rect x="-56" y="-18" width="112" height="36" rx="18" fill="#0D1628" stroke="#4FBCFF" stroke-opacity="0.45"/>
+    <text x="0" y="6" font-size="18" fill="#4FBCFF" data-slot="orbit_middle_two" data-max="9" text-anchor="middle">Android</text>
+  </g></g><g transform="translate(30,148)"><g>
+    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="44s" repeatCount="indefinite"/>
+    <rect x="-56" y="-18" width="112" height="36" rx="18" fill="#0D1628" stroke="#A78BFA" stroke-opacity="0.45"/>
+    <text x="0" y="6" font-size="18" fill="#A78BFA" data-slot="orbit_inner_one" data-max="9" text-anchor="middle">MySQL</text>
+  </g></g><g transform="translate(-98,125)"><g>
+    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="44s" repeatCount="indefinite"/>
+    <rect x="-56" y="-18" width="112" height="36" rx="18" fill="#0D1628" stroke="#A78BFA" stroke-opacity="0.45"/>
+    <text x="0" y="6" font-size="18" fill="#A78BFA" data-slot="orbit_inner_two" data-max="9" text-anchor="middle">Firebase</text>
+  </g></g><g transform="translate(-152,35)"><g>
+    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="44s" repeatCount="indefinite"/>
+    <rect x="-56" y="-18" width="112" height="36" rx="18" fill="#0D1628" stroke="#A78BFA" stroke-opacity="0.45"/>
+    <text x="0" y="6" font-size="18" fill="#A78BFA" data-slot="orbit_inner_three" data-max="9" text-anchor="middle">Git</text>
+  </g></g>
+</g><!-- Center node -->
+    <circle r="5" fill="#3FFFE6">
+      <animate attributeName="r" values="5;7;5" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="14" fill="none" stroke="#3FFFE6" stroke-width="0.6" opacity="0.5">
+      <animate attributeName="r" values="14;22;14" dur="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0;0.5" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  </svg>

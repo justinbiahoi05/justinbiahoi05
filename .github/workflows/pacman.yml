@@ -1,0 +1,57 @@
+name: Cosmic contribution graph
+
+on:
+  schedule:
+    - cron: "47 7 * * *" # Daily, 14:47 Asia/Bangkok (UTC+7).
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: [.github/workflows/pacman.yml]
+
+permissions: {}
+
+concurrency:
+  group: pacman-output
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.repository == 'justinbiahoi05/justinbiahoi05' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # Required only to publish generated files to output.
+    steps:
+      # No checkout is needed: generation writes dist/ and publication uses a temp repo.
+      - name: Generate both themes from real GitHub contributions
+        uses: abozanona/pacman-contribution-graph@70945878b1118303b37b88060fc7145e1a57d7b1
+        with:
+          github_user_name: justinbiahoi05
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          games: pacman
+          player_style: opportunistic
+          hide_month_labels: "false"
+
+      - name: Validate expected SVG outputs
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          for name in ('pacman-contribution-graph.svg', 'pacman-contribution-graph-dark.svg'):
+              path = Path('dist') / name
+              assert path.is_file() and path.stat().st_size > 100, f'Missing or empty {path}'
+              assert ET.parse(path).getroot().tag == '{http://www.w3.org/2000/svg}svg', path
+          PY
+
+      - name: Publish generated assets to output
+        uses: crazy-max/ghaction-github-pages@df5cc2bfa78282ded844b354faee141f06b41865 # v4
+        with:
+          target_branch: output
+          build_dir: dist
+          keep_history: true
+          allow_empty_commit: false
+          jekyll: false
+          commit_message: "chore: refresh Pac-Man contribution graphs [skip ci]"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

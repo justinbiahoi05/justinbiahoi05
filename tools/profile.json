@@ -1,0 +1,40 @@
+{
+  "hero": {
+    "name": "Dang Hoang Huy",
+    "tagline": "Software Engineering Student | Software Developer",
+    "coordinates": "Da Nang, Vietnam"
+  },
+  "profile": {
+    "name": "Engineering lens",
+    "role": "From interface to protocol",
+    "stat_one_label": "Systems",
+    "stat_one_value": "TCP client-server",
+    "stat_two_label": "Concurrency",
+    "stat_two_value": "Multithreaded Java",
+    "stat_three_label": "Interfaces",
+    "stat_three_value": "Flutter + Android",
+    "stat_four_label": "Processing",
+    "stat_four_value": "Media + offline AI",
+    "stat_five_label": "Practice",
+    "stat_five_value": "Build, debug, refine"
+  },
+  "orbit": {
+    "name": "Technology orbit",
+    "role": "Code · Platforms · Data",
+    "bio_line_one": "From native interfaces to TCP protocols.",
+    "bio_line_two": "Concurrent systems. Responsive apps.",
+    "bio_line_three": "Media pipelines and offline AI.",
+    "bio_line_four": "A toolkit built through implementation.",
+    "ring_outer": "Java · Dart · Python",
+    "ring_middle": "Flutter · Android",
+    "ring_inner": "MySQL · Firebase · Git",
+    "orbit_outer_one": "Java",
+    "orbit_outer_two": "Dart",
+    "orbit_outer_three": "Python",
+    "orbit_middle_one": "Flutter",
+    "orbit_middle_two": "Android",
+    "orbit_inner_one": "MySQL",
+    "orbit_inner_two": "Firebase",
+    "orbit_inner_three": "Git"
+  }
+}
