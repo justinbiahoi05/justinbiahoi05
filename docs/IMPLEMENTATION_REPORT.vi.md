@@ -16,12 +16,50 @@ attribution/license và workflow Pac-Man. Mọi cập nhật ở nhánh
 - Giữ link XRecorder theo yêu cầu chủ repository để dùng khi public lại;
   case study portfolio vẫn truy cập được.
 - Mô tả gọn Smart Trash và SafeBite đúng phạm vi prototype, không thêm metric.
-- Giảm chiều cao hình desktop và neural panel mobile; giữ chữ, quỹ đạo và animation.
+- Thu gọn neural panel và Tech Sphere; Aurora được phục hồi tỷ lệ gốc theo yêu cầu mới.
 - Dùng ASCII hyphen trong nội dung profile ở nơi phù hợp.
 - Dọn 12 tệp chỉ phục vụ review cũ: bốn screenshots, năm JSON snapshot,
   script chụp ảnh và hai ghi chú debug. Bằng chứng review cũ vẫn ở commit `2adf42e`.
 
 ## Vai trò và nguồn
+
+### Bổ sung Markdown Tricks
+
+Đã đọc bản gốc Light / Dark Switcher, Collapsible Projects và copy block Aurora Veil
+ở revision upstream đã ghi trong ATTRIBUTION. Dùng HTML native, không thêm JavaScript,
+dependency hay GitHub Actions. Các SVG ngoài Aurora, palette và animation giữ nguyên.
+
+### Tinh chỉnh Aurora theo hình tham chiếu
+
+- Bỏ toàn bộ thanh tối phía trên, nhãn DHH / COSMIC ENGINEER và slogan trên thanh.
+- Khôi phục canvas desktop 1200x420, grain và highlight mint từ template gốc.
+- Tên dùng serif nghiêng màu kem, glow nhẹ dưới lớp chữ rõ; giữ chức danh và địa điểm.
+- Bo góc trên artwork bằng clipPath; mobile vẫn chia chức danh thành hai dòng.
+- PASS: ảnh nhúng ở 1440px/390px trên Light/Dark, chuyển động và reduced motion,
+  text clipping/overlap, XML, asset references và git diff --check.
+- Ảnh mới lưu ngoài repository trong thư mục tạm `cosmic-aurora-refinement`.
+
+Các mục Markdown Tricks bên dưới vẫn được giữ trong README.
+
+- Aurora dùng ảnh căn giữa rộng 100%, vẫn chọn đúng bản mobile/reduced motion.
+  Bảng giới thiệu theo mẫu 80% gồm currently, building và liên hệ cá nhân.
+  Không dùng employer, hoạt động writing, trích dẫn hoặc tài khoản mẫu của Jane Doe.
+- Ba mission chính dùng details mở sẵn để giữ vai trò, stack và liên kết hiển thị.
+  Further Missions đóng mặc định, chứa News Aggregator, Smart Trash và SafeBite.
+  Giữ cả bốn mission graphics và không lồng details nhiều cấp.
+- Pac-Man đã có picture đúng cặp ảnh Light/Dark và fallback Light; giữ nguyên
+  các đường dẫn output và workflow. Chỉ xác minh lựa chọn theme local, chưa có
+  lần chạy GitHub Actions hay file graph thật để xác nhận runtime.
+- GitHub Markdown API giữ bốn details, ba thuộc tính open, summary, picture,
+  media query và width/align. GitHub bỏ border="0"; viền bảng mặc định có thể còn.
+- Preview desktop 1440px và mobile 390px ở Light/Dark: không tràn ngang, ảnh local
+  tải được, ba mission chính hiện sẵn. Enter/Space mở và đóng từng nhóm được;
+  Further Missions mở ra đầy đủ tên, vai trò, stack, hình và liên kết.
+- Reduced motion vẫn chọn static assets. Ảnh trước/sau và bản Further Missions
+  đã mở được lưu ngoài repository trong thư mục tạm `cosmic-markdown-tricks`.
+
+Chủ repository đã cho phép chia commit và push các cập nhật này lên
+cosmic-engineer-profile để review. Chưa merge vào master.
 
 Đã đọc các case study hiện tại bằng truy cập public không đăng nhập:
 
@@ -74,7 +112,7 @@ cho VNC Viewer hoặc đưa source độc quyền vào repository.
 | Clipping và overflow, gồm năm pha quỹ đạo | PASS |
 | Animation qua ảnh img; reduced-motion selection và static stability | PASS |
 | GitHub Markdown API giữ picture/media query và nội dung mission | PASS |
-| 13 external URLs hiện có ngoài workflow/output tương lai | PASS - HTTP 200 |
+| Các external URLs hiện có ngoài XRecorder và workflow/output tương lai | PASS - HTTP 200 |
 | XRecorder | HTTP 404 ở lần kiểm tra gần nhất - giữ link theo yêu cầu để public lại sau |
 | Workflow YAML, permissions, pinned actions và output paths | PASS - workflow không thay đổi |
 | `git diff --check` | PASS |

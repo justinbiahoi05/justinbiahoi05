@@ -13,29 +13,45 @@ body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 -apple-sys
 .preview-note { max-width:1012px; margin:20px auto 0; padding:0 32px; color:var(--muted); font-size:13px; }
 .markdown-body { max-width:1012px; margin:20px auto; padding:32px; border:1px solid var(--line); border-radius:6px; overflow-wrap:break-word; }
 a { color:var(--link); text-decoration:none; } a:hover { text-decoration:underline; }
-p,table { margin:0 0 16px; } h2 { margin:24px 0 16px; padding-bottom:.3em; border-bottom:1px solid var(--line); font-size:1.5em; font-weight:600; }
+p { margin:0 0 16px; } table { margin-top:0; margin-bottom:16px; } h2 { margin:24px 0 16px; padding-bottom:.3em; border-bottom:1px solid var(--line); font-size:1.5em; font-weight:600; }
 h3 { margin:24px 0 16px; font-size:1.25em; font-weight:600; } h3:first-child { margin-top:0; }
 img { max-width:100%; height:auto; vertical-align:middle; } picture { display:block; margin-bottom:16px; }
 table { border-spacing:0; border-collapse:collapse; display:block; width:max-content; max-width:100%; overflow:auto; }
 th,td { border:1px solid var(--line); padding:6px 13px; } th { font-weight:600; } tr:nth-child(2n) { background:var(--subtle); }
 td p:last-child { margin-bottom:0; } td img { display:block; } sub { color:var(--muted); font-size:12px; }
+details { margin:0 0 16px; } summary { cursor:pointer; } details[open]>summary { margin-bottom:16px; }
 hr { height:4px; padding:0; margin:24px 0; background:var(--line); border:0; }
 @media(max-width:600px) { .preview-note { padding:0 16px; } .markdown-body { margin:16px 0; padding:16px; border-left:0; border-right:0; } }
 </style>
 </head>
 <body>
 <p class="preview-note">Local preview of README.md · Approximates GitHub styling; GitHub sanitization and image caching may differ. Contribution images require the first successful Actions run.</p>
-<article class="markdown-body"><picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/still/mobile-aurora-veil.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/aurora-veil.svg">
-  <source media="(max-width: 600px)" srcset="./assets/mobile/aurora-veil.svg">
-  <img src="./assets/aurora-veil.svg" width="1200" alt="Dang Hoang Huy - Software Engineering Student | Software Developer, Da Nang, Vietnam. Cyan and violet aurora above a mountain horizon.">
-</picture>
-<p align="center">
-  <a href="https://danghoanghuy-portfolio.vercel.app/"><strong>Portfolio</strong></a> ·
-  <a href="https://danghoanghuy-portfolio.vercel.app/resume.pdf"><strong>Resume</strong></a> ·
-  <a href="mailto:danghoangdanghoang2018@gmail.com"><strong>Email</strong></a>
+<article class="markdown-body"><p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/still/mobile-aurora-veil.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/aurora-veil.svg">
+    <source media="(max-width: 600px)" srcset="./assets/mobile/aurora-veil.svg">
+    <img src="./assets/aurora-veil.svg" width="100%" alt="Dang Hoang Huy - Software Engineering Student | Software Developer, Da Nang, Vietnam. Cyan and violet aurora above a mountain horizon.">
+  </picture>
 </p>
+<table align="center" width="80%" border="0">
+  <tr>
+    <td valign="top" align="left">
+      <h3>currently</h3>
+      <p>Studying Software Engineering at DUT.</p>
+      <h3>building</h3>
+      <p>Java systems, Flutter applications, and offline AI workflows.</p>
+    </td>
+    <td valign="top" align="right" width="36%">
+      <em>Build. Learn. Explore.</em><br>
+      <sub>Da Nang, Vietnam</sub><br><br>
+      <a href="https://danghoanghuy-portfolio.vercel.app/">Portfolio</a><br>
+      <a href="https://danghoanghuy-portfolio.vercel.app/resume.pdf">Resume</a><br>
+      <a href="mailto:danghoangdanghoang2018@gmail.com">Email</a><br>
+      <a href="https://github.com/justinbiahoi05">GitHub</a>
+    </td>
+  </tr>
+</table>
 <h2>01 / Engineer profile</h2>
 <p>I build practical software across mobile, Java client-server systems, networking, multimedia, and AI - with an interest in what happens beneath the interface.</p>
 <picture>
@@ -105,39 +121,47 @@ hr { height:4px; padding:0; margin:24px 0; background:var(--line); border:0; }
 </tbody>
 </table>
 <h2>03 / Selected missions</h2>
+<details open>
+  <summary><strong>01 · File Storage &amp; Sharing System</strong></summary>
 <table>
   <tr>
     <td>
-      <img src="./assets/mission-storage.svg" width="1200" alt="Mission 01 / Network systems">
-      <h3>01 · File Storage &amp; Sharing System</h3>
+      <p><img src="./assets/mission-storage.svg" width="1200" alt="Mission 01 / Network systems"></p>
       <p><strong>Sole Software Developer (Team Project)</strong><br><sub>Java · JavaFX · TCP Sockets · Multithreading · MySQL / JDBC</sub></p>
       <p>Implemented the JavaFX client, multithreaded Java server, custom TCP protocol, and database integration. Built authentication, sharing, versioning, rollback, and pessimistic locking.</p>
       <p><a href="https://github.com/justinbiahoi05/file-storage-socket"><strong>Explore repository →</strong></a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/file-storage">Case study</a></p>
     </td>
   </tr>
 </table>
+</details>
+<details open>
+  <summary><strong>02 · 3HRecorder</strong></summary>
 <table>
   <tr>
     <td>
-      <img src="./assets/mission-recorder.svg" width="1200" alt="Mission 02 / Mobile and multimedia">
-      <h3>02 · 3HRecorder</h3>
+      <p><img src="./assets/mission-recorder.svg" width="1200" alt="Mission 02 / Mobile and multimedia"></p>
       <p><strong>Team Lead &amp; Developer</strong><br><sub>Flutter · Android Native APIs · MediaProjection · MediaCodec · Whisper.cpp</sub></p>
       <p>Led the team and developed recording, editing, and background MP4/GIF export. Integrated Whisper.cpp for offline recognition, subtitle editing, SRT export, and burn-in.</p>
       <p><a href="https://danghoanghuy-portfolio.vercel.app/en/projects/3hrecorder"><strong>Read case study →</strong></a> · <a href="https://github.com/duyhoang17930/XRecorder">Repository</a></p>
     </td>
   </tr>
 </table>
+</details>
+<details open>
+  <summary><strong>03 · VNC Viewer</strong></summary>
 <table>
   <tr>
     <td>
-      <img src="./assets/mission-vnc.svg" width="1200" alt="Mission 03 / Remote connectivity">
-      <h3>03 · VNC Viewer</h3>
+      <p><img src="./assets/mission-vnc.svg" width="1200" alt="Mission 03 / Remote connectivity"></p>
       <p><strong>Software Developer / Contributor</strong><br><sub>Android · VNC Protocol · Networking · UI/UX</sub></p>
       <p>Implemented VNC connections and remote-control interfaces, evaluated core libraries, and refined connection workflows for a published Android app with <strong>50K+ downloads on Google Play</strong>.</p>
       <p><a href="https://play.google.com/store/apps/details?id=org.termuxstudio.vncviewer"><strong>View on Google Play →</strong></a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/vnc-viewer">Case study</a> · <sub>Source is private and proprietary.</sub></p>
     </td>
   </tr>
 </table>
+</details>
+<details>
+  <summary><strong>Further Missions</strong> - News Aggregator, Smart Trash &amp; SafeBite</summary>
 <table>
   <tr>
     <td>
@@ -149,7 +173,25 @@ hr { height:4px; padding:0; margin:24px 0; background:var(--line); border:0; }
     </td>
   </tr>
 </table>
-<p><strong>Further exploration:</strong> <a href="https://github.com/justinbiahoi05/Smart_Trash">Smart Trash</a> - Python/YOLO and ESP32 waste-sorting prototype. <a href="https://github.com/justinbiahoi05/SafeBite">SafeBite</a> - Flutter prototype for AI-assisted ingredient analysis.</p>
+<table>
+  <tr>
+    <td>
+      <h3>05 · Smart Trash</h3>
+      <p><strong>Team Lead &amp; AI/Embedded Developer</strong><br><sub>ESP32 · ESP32-CAM · Python · YOLO · Firebase</sub></p>
+      <p>Developed camera and embedded components, hardware integration, and AI/server functionality for a waste-sorting prototype.</p>
+      <p><a href="https://github.com/justinbiahoi05/Smart_Trash">Repository</a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/smart-trash">Case study</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3>06 · SafeBite</h3>
+      <p><strong>Team Lead &amp; Sole Software Developer</strong><br><sub>Flutter · Firebase · AI integration · TFLite</sub></p>
+      <p>Implemented the Flutter application, AI integration, interfaces, and testing for an ingredient-analysis prototype.</p>
+      <p><a href="https://github.com/justinbiahoi05/SafeBite">Repository</a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/safebite">Case study</a></p>
+    </td>
+  </tr>
+</table>
+</details>
 <h2>04 / Professional experience</h2>
 <table>
   <tr>
