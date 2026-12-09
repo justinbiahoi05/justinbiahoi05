@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 96" width="1200" height="96" role="img" aria-label="Mission 01: network systems">
+    <rect x="1" y="1" width="1198" height="94" rx="12" fill="#080E1C" stroke="#263550" stroke-width="2"/>
+    <circle cx="62" cy="48" r="27" fill="none" stroke="#3FFFE6" stroke-opacity="0.35"/>
+    <g font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace"><text x="62" y="58" font-size="28" fill="#3FFFE6" text-anchor="middle">01</text><text x="116" y="57" font-size="25" fill="#CAD5E8" letter-spacing="3">NETWORK SYSTEMS</text></g>
+    <path d="M700 48h160l40-20 48 40h40" fill="none" stroke="#263550"/>
+    <g fill="none" stroke="#A78BFA" stroke-width="2"><ellipse cx="1070" cy="30" rx="38" ry="12"/><path d="M1032 30v38c0 16 76 16 76 0V30M1032 49c0 16 76 16 76 0"/></g>
+  </svg>

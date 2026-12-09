@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 96" width="1200" height="96" role="img" aria-label="Mission 04: backend pipelines">
+    <rect x="1" y="1" width="1198" height="94" rx="12" fill="#080E1C" stroke="#263550" stroke-width="2"/>
+    <circle cx="62" cy="48" r="27" fill="none" stroke="#3FFFE6" stroke-opacity="0.35"/>
+    <g font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace"><text x="62" y="58" font-size="28" fill="#3FFFE6" text-anchor="middle">04</text><text x="116" y="57" font-size="25" fill="#CAD5E8" letter-spacing="3">BACKEND PIPELINES</text></g>
+    <path d="M700 48h160l40-20 48 40h40" fill="none" stroke="#263550"/>
+    <g fill="none" stroke="#A78BFA" stroke-width="2"><rect x="1008" y="30" width="30" height="36" rx="4"/><rect x="1060" y="30" width="30" height="36" rx="4"/><path d="M1038 48h22m30 0h26m-9-7 9 7-9 7"/></g>
+  </svg>

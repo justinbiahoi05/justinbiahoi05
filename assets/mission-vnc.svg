@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 96" width="1200" height="96" role="img" aria-label="Mission 03: remote connectivity">
+    <rect x="1" y="1" width="1198" height="94" rx="12" fill="#080E1C" stroke="#263550" stroke-width="2"/>
+    <circle cx="62" cy="48" r="27" fill="none" stroke="#3FFFE6" stroke-opacity="0.35"/>
+    <g font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace"><text x="62" y="58" font-size="28" fill="#3FFFE6" text-anchor="middle">03</text><text x="116" y="57" font-size="25" fill="#CAD5E8" letter-spacing="3">REMOTE CONNECTIVITY</text></g>
+    <path d="M700 48h160l40-20 48 40h40" fill="none" stroke="#263550"/>
+    <g fill="none" stroke="#A78BFA" stroke-width="2"><rect x="1024" y="24" width="62" height="42" rx="4"/><rect x="1090" y="40" width="22" height="36" rx="3"/><path d="M1044 76h24m-12-10v10M1082 36l12-8"/></g>
+  </svg>
