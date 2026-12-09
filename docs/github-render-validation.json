@@ -1,0 +1,39 @@
+{
+  "check": "GitHub Markdown API rendering and sanitization",
+  "status": "PASS",
+  "sourceMedia": [
+    "(prefers-reduced-motion: reduce) and (max-width: 600px)",
+    "(prefers-reduced-motion: reduce)",
+    "(max-width: 600px)",
+    "(prefers-reduced-motion: reduce) and (max-width: 600px)",
+    "(prefers-reduced-motion: reduce)",
+    "(max-width: 600px)",
+    "(prefers-reduced-motion: reduce) and (max-width: 600px)",
+    "(prefers-reduced-motion: reduce)",
+    "(max-width: 600px)",
+    "(prefers-color-scheme: dark)",
+    "(prefers-color-scheme: light)"
+  ],
+  "tags": {
+    "themed-picture": 4,
+    "picture": 4,
+    "source": 11,
+    "img": 8,
+    "p": 24,
+    "a": 22,
+    "strong": 38,
+    "h2": 5,
+    "markdown-accessiblity-table": 7,
+    "table": 7,
+    "thead": 2,
+    "tr": 18,
+    "th": 4,
+    "tbody": 7,
+    "td": 28,
+    "h3": 5,
+    "sub": 6,
+    "br": 5,
+    "hr": 1
+  },
+  "note": "User explicitly approved sending README text for this non-publishing render check."
+}

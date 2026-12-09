@@ -1,0 +1,359 @@
+[
+  {
+    "check": "Embedded images / 1440px / light",
+    "status": "PASS",
+    "horizontalOverflow": false,
+    "images": [
+      {
+        "src": "./assets/aurora-veil.svg",
+        "selected": "aurora-veil.svg",
+        "loaded": true,
+        "width": 946,
+        "height": 331
+      },
+      {
+        "src": "./assets/neural-pulse-lattice.svg",
+        "selected": "neural-pulse-lattice.svg",
+        "loaded": true,
+        "width": 946,
+        "height": 331
+      },
+      {
+        "src": "./assets/tech-sphere.svg",
+        "selected": "tech-sphere.svg",
+        "loaded": true,
+        "width": 946,
+        "height": 331
+      },
+      {
+        "src": "./assets/mission-storage.svg",
+        "selected": "mission-storage.svg",
+        "loaded": true,
+        "width": 918,
+        "height": 73
+      },
+      {
+        "src": "./assets/mission-recorder.svg",
+        "selected": "mission-recorder.svg",
+        "loaded": true,
+        "width": 918,
+        "height": 73
+      },
+      {
+        "src": "./assets/mission-vnc.svg",
+        "selected": "mission-vnc.svg",
+        "loaded": true,
+        "width": 918,
+        "height": 73
+      },
+      {
+        "src": "./assets/mission-news.svg",
+        "selected": "mission-news.svg",
+        "loaded": true,
+        "width": 918,
+        "height": 73
+      },
+      {
+        "src": "https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph.svg",
+        "selected": "https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph.svg",
+        "loaded": false,
+        "width": 859,
+        "height": 24
+      }
+    ],
+    "screenshot": "docs/screenshots/1440-light.jpg"
+  },
+  {
+    "check": "Reduced motion / 1440px / light",
+    "status": "PASS"
+  },
+  {
+    "check": "Embedded images / 1440px / dark",
+    "status": "PASS",
+    "horizontalOverflow": false,
+    "images": [
+      {
+        "src": "./assets/aurora-veil.svg",
+        "selected": "aurora-veil.svg",
+        "loaded": true,
+        "width": 946,
+        "height": 331
+      },
+      {
+        "src": "./assets/neural-pulse-lattice.svg",
+        "selected": "neural-pulse-lattice.svg",
+        "loaded": true,
+        "width": 946,
+        "height": 331
+      },
+      {
+        "src": "./assets/tech-sphere.svg",
+        "selected": "tech-sphere.svg",
+        "loaded": true,
+        "width": 946,
+        "height": 331
+      },
+      {
+        "src": "./assets/mission-storage.svg",
+        "selected": "mission-storage.svg",
+        "loaded": true,
+        "width": 918,
+        "height": 73
+      },
+      {
+        "src": "./assets/mission-recorder.svg",
+        "selected": "mission-recorder.svg",
+        "loaded": true,
+        "width": 918,
+        "height": 73
+      },
+      {
+        "src": "./assets/mission-vnc.svg",
+        "selected": "mission-vnc.svg",
+        "loaded": true,
+        "width": 918,
+        "height": 73
+      },
+      {
+        "src": "./assets/mission-news.svg",
+        "selected": "mission-news.svg",
+        "loaded": true,
+        "width": 918,
+        "height": 73
+      },
+      {
+        "src": "https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph.svg",
+        "selected": "https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph-dark.svg",
+        "loaded": false,
+        "width": 859,
+        "height": 24
+      }
+    ],
+    "screenshot": "docs/screenshots/1440-dark.jpg"
+  },
+  {
+    "check": "Reduced motion / 1440px / dark",
+    "status": "PASS"
+  },
+  {
+    "check": "Embedded images / 390px / light",
+    "status": "PASS",
+    "horizontalOverflow": false,
+    "images": [
+      {
+        "src": "./assets/aurora-veil.svg",
+        "selected": "mobile/aurora-veil.svg",
+        "loaded": true,
+        "width": 358,
+        "height": 251
+      },
+      {
+        "src": "./assets/neural-pulse-lattice.svg",
+        "selected": "mobile/neural-pulse-lattice.svg",
+        "loaded": true,
+        "width": 358,
+        "height": 394
+      },
+      {
+        "src": "./assets/tech-sphere.svg",
+        "selected": "mobile/tech-sphere.svg",
+        "loaded": true,
+        "width": 358,
+        "height": 313
+      },
+      {
+        "src": "./assets/mission-storage.svg",
+        "selected": "mission-storage.svg",
+        "loaded": true,
+        "width": 330,
+        "height": 26
+      },
+      {
+        "src": "./assets/mission-recorder.svg",
+        "selected": "mission-recorder.svg",
+        "loaded": true,
+        "width": 330,
+        "height": 26
+      },
+      {
+        "src": "./assets/mission-vnc.svg",
+        "selected": "mission-vnc.svg",
+        "loaded": true,
+        "width": 330,
+        "height": 26
+      },
+      {
+        "src": "./assets/mission-news.svg",
+        "selected": "mission-news.svg",
+        "loaded": true,
+        "width": 330,
+        "height": 26
+      },
+      {
+        "src": "https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph.svg",
+        "selected": "https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph.svg",
+        "loaded": false,
+        "width": 358,
+        "height": 72
+      }
+    ],
+    "screenshot": "docs/screenshots/390-light.jpg"
+  },
+  {
+    "check": "Reduced motion / 390px / light",
+    "status": "PASS"
+  },
+  {
+    "check": "Embedded images / 390px / dark",
+    "status": "PASS",
+    "horizontalOverflow": false,
+    "images": [
+      {
+        "src": "./assets/aurora-veil.svg",
+        "selected": "mobile/aurora-veil.svg",
+        "loaded": true,
+        "width": 358,
+        "height": 251
+      },
+      {
+        "src": "./assets/neural-pulse-lattice.svg",
+        "selected": "mobile/neural-pulse-lattice.svg",
+        "loaded": true,
+        "width": 358,
+        "height": 394
+      },
+      {
+        "src": "./assets/tech-sphere.svg",
+        "selected": "mobile/tech-sphere.svg",
+        "loaded": true,
+        "width": 358,
+        "height": 313
+      },
+      {
+        "src": "./assets/mission-storage.svg",
+        "selected": "mission-storage.svg",
+        "loaded": true,
+        "width": 330,
+        "height": 26
+      },
+      {
+        "src": "./assets/mission-recorder.svg",
+        "selected": "mission-recorder.svg",
+        "loaded": true,
+        "width": 330,
+        "height": 26
+      },
+      {
+        "src": "./assets/mission-vnc.svg",
+        "selected": "mission-vnc.svg",
+        "loaded": true,
+        "width": 330,
+        "height": 26
+      },
+      {
+        "src": "./assets/mission-news.svg",
+        "selected": "mission-news.svg",
+        "loaded": true,
+        "width": 330,
+        "height": 26
+      },
+      {
+        "src": "https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph.svg",
+        "selected": "https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph-dark.svg",
+        "loaded": false,
+        "width": 358,
+        "height": 72
+      }
+    ],
+    "screenshot": "docs/screenshots/390-dark.jpg"
+  },
+  {
+    "check": "Reduced motion / 390px / dark",
+    "status": "PASS"
+  },
+  {
+    "check": "Desktop SVG text geometry",
+    "status": "PASS",
+    "samples": [
+      {
+        "file": "aurora-veil.svg",
+        "time": 0,
+        "clippedText": []
+      },
+      {
+        "file": "mission-news.svg",
+        "time": 0,
+        "clippedText": []
+      },
+      {
+        "file": "mission-recorder.svg",
+        "time": 0,
+        "clippedText": []
+      },
+      {
+        "file": "mission-storage.svg",
+        "time": 0,
+        "clippedText": []
+      },
+      {
+        "file": "mission-vnc.svg",
+        "time": 0,
+        "clippedText": []
+      },
+      {
+        "file": "neural-pulse-lattice.svg",
+        "time": 0,
+        "clippedText": []
+      },
+      {
+        "file": "tech-sphere.svg",
+        "time": 0,
+        "clippedText": []
+      },
+      {
+        "file": "tech-sphere.svg",
+        "time": 11,
+        "clippedText": []
+      },
+      {
+        "file": "tech-sphere.svg",
+        "time": 22,
+        "clippedText": []
+      },
+      {
+        "file": "tech-sphere.svg",
+        "time": 33,
+        "clippedText": []
+      },
+      {
+        "file": "tech-sphere.svg",
+        "time": 43,
+        "clippedText": []
+      }
+    ]
+  },
+  {
+    "check": "aurora-veil / embedded animation",
+    "status": "PASS"
+  },
+  {
+    "check": "neural-pulse-lattice / embedded animation",
+    "status": "PASS"
+  },
+  {
+    "check": "tech-sphere / embedded animation",
+    "status": "PASS"
+  },
+  {
+    "check": "aurora-veil / reduced-motion stability",
+    "status": "PASS"
+  },
+  {
+    "check": "neural-pulse-lattice / reduced-motion stability",
+    "status": "PASS"
+  },
+  {
+    "check": "tech-sphere / reduced-motion stability",
+    "status": "PASS"
+  }
+]
