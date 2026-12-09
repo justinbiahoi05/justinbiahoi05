@@ -1,7 +1,6 @@
 """Validate source assets and README locally. Does not run GitHub Actions."""
 from pathlib import Path
 from html.parser import HTMLParser
-import json
 import re
 import xml.etree.ElementTree as ET
 
@@ -117,10 +116,7 @@ def main():
         record("Markdown parse", "NOT RUN", "Install markdown-it-py to validate")
     except AssertionError:
         record("Markdown parse", "FAIL", "Unexpected table or section structure")
-    record("GitHub Actions execution", "NOT RUN", "Local-only task; first successful remote execution required for contribution SVGs")
-    output = ROOT / "docs/validation.json"
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    record("GitHub Actions execution", "NOT RUN", "This local validator does not execute remote workflows; inspect GitHub Actions separately")
     return int(any(r["status"] == "FAIL" for r in results))
 
 
