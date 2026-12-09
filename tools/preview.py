@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse
 import http.server
 import os
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -13,14 +14,29 @@ def build():
     except ImportError:
         raise SystemExit("Install the preview tool: python -m pip install markdown-it-py==4.3.0")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    body = MarkdownIt("commonmark", {"html": True}).enable("table").render(readme)
+    md = MarkdownIt("commonmark", {"html": True}).enable("table")
+    fragments = {}
+
+    def heading_open(renderer, tokens, index, options, env):
+        # Mirror GitHub fragments for this README's Markdown headings so local
+        # navigation works without adding scripts or manual anchors to the profile.
+        slug = re.sub(r"[^\w -]", "", tokens[index + 1].content.lower()).replace(" ", "-")
+        occurrence = fragments.get(slug, 0)
+        fragments[slug] = occurrence + 1
+        tokens[index].attrSet("id", f"{slug}-{occurrence}" if occurrence else slug)
+        return renderer.renderToken(tokens, index, options, env)
+
+    md.add_render_rule("heading_open", heading_open)
+    body = md.render(readme)
+    # The preview lives one directory below README.md. Resolve local assets
+    # explicitly; a <base> element would also redirect same-page fragment links.
+    body = re.sub(r'\b(src|srcset|href)="\./([^\"]*)"', r'\1="../\2"', body)
     template = '''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="../">
-<title>Cosmic Engineer - local README preview</title>
+<title>Dang Hoang Huy | Software Developer - README preview</title>
 <style>
 :root { color-scheme: light dark; --bg:#fff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0; --link:#0969da; --subtle:#f6f8fa; }
 @media(prefers-color-scheme:dark) { :root { --bg:#0d1117; --fg:#f0f6fc; --muted:#9198a1; --line:#3d444d; --link:#4493f8; --subtle:#151b23; } }
@@ -41,7 +57,7 @@ hr { height:4px; padding:0; margin:24px 0; background:var(--line); border:0; }
 </style>
 </head>
 <body>
-<p class="preview-note">Local preview of README.md · Approximates GitHub styling; GitHub sanitization and image caching may differ. Contribution images require the first successful Actions run.</p>
+<p class="preview-note">Local preview of README.md · Approximates GitHub styling; GitHub sanitization and image caching may differ.</p>
 <article class="markdown-body">__README__</article>
 </body></html>
 '''

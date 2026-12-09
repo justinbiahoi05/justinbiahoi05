@@ -1,4 +1,4 @@
-# Cosmic Engineer — credits and provenance
+# Template credits and provenance
 
 The profile combines the original **Aurora Veil**, **Neural Pulse Lattice**,
 **Tech Sphere**, and **Pac-Man Graph** templates from

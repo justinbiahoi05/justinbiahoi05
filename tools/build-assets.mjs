@@ -66,7 +66,7 @@ hero = hero.slice(0, typography) + `
     ${slot(82, 398, 12, 'tagline', 52, '#3FFFE6', 'letter-spacing="3" data-case="upper"')}
   </g></svg>`;
 hero = hero.replace('</svg>', `<g font-family="Georgia, serif" font-style="italic">${slot(1120, 398, 16, 'coordinates', 36, '#CAD5E8', 'text-anchor="end"')}</g></svg>`);
-hero = fill(frame(hero, 'Dang Hoang Huy - Cosmic Engineer', 'Animated cyan and violet aurora over the original mountain horizon. Software Engineering Student | Software Developer. Da Nang, Vietnam.'), values.hero);
+hero = fill(frame(hero, 'Dang Hoang Huy | Software Developer', 'Animated cyan and violet aurora over the original mountain horizon. Software Engineering Student | Software Developer. Da Nang, Vietnam.'), values.hero);
 // Round the actual artwork rather than drawing a rounded border over square corners.
 hero = hero.replace('</defs>', '<clipPath id="av-canvas"><rect width="1200" height="420" rx="16"/></clipPath></defs><g clip-path="url(#av-canvas)">')
   .replace('<rect x="1" y="1" width=', '</g><rect x="1" y="1" width=');

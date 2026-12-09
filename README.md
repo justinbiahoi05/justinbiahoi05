@@ -10,9 +10,9 @@
 <table align="center" width="80%" border="0">
   <tr>
     <td valign="top" align="left">
-      <h3>currently</h3>
+      <p><strong><a href="#01--engineer-profile">currently</a></strong></p>
       <p>Studying Software Engineering at DUT.</p>
-      <h3>building</h3>
+      <p><strong><a href="#03--selected-missions">building</a></strong></p>
       <p>Java systems, Flutter applications, and offline AI workflows.</p>
     </td>
     <td valign="top" align="right" width="36%">
@@ -20,7 +20,7 @@
       <sub>Da Nang, Vietnam</sub><br><br>
       <a href="https://danghoanghuy-portfolio.vercel.app/">Portfolio</a><br>
       <a href="https://danghoanghuy-portfolio.vercel.app/resume.pdf">Resume</a><br>
-      <a href="mailto:danghoangdanghoang2018@gmail.com">Email</a><br>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=danghoangdanghoang2018@gmail.com">Email</a><br>
       <a href="https://github.com/justinbiahoi05">GitHub</a>
     </td>
   </tr>
@@ -168,13 +168,13 @@ A daily orbit through my GitHub contributions.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph.svg">
-  <img src="https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph.svg" width="1200" alt="Pac-Man animation of justinbiahoi05's real contribution calendar. Available after the first successful graph workflow run.">
+  <img src="https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph.svg" width="1200" alt="Pac-Man animation of justinbiahoi05's real GitHub contribution calendar.">
 </picture>
 
-<sub>The graph appears after the first successful workflow run. [Contribution calendar](https://github.com/justinbiahoi05?tab=overview) · [Generation workflow](https://github.com/justinbiahoi05/justinbiahoi05/actions/workflows/pacman.yml)</sub>
+<sub>[Contribution calendar](https://github.com/justinbiahoi05?tab=overview) · [Generation workflow](https://github.com/justinbiahoi05/justinbiahoi05/actions/workflows/pacman.yml)</sub>
 
 ---
 
-<p align="center"><strong>Build. Learn. Explore.</strong><br><sub>Dang Hoang Huy · Cosmic Engineer · <a href="mailto:danghoangdanghoang2018@gmail.com">Let's connect</a></sub></p>
+<p align="center"><strong>Build. Learn. Explore.</strong><br><sub>Dang Hoang Huy | Software Developer</sub><br><a href="https://danghoanghuy-portfolio.vercel.app/">Portfolio</a> · <a href="https://danghoanghuy-portfolio.vercel.app/resume.pdf">Resume</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=danghoangdanghoang2018@gmail.com">Email</a></p>
 
 <p align="center"><sub>Adapted from Aurora Veil, Neural Pulse Lattice, Tech Sphere, and Pac-Man Graph in <a href="https://github.com/beydemirfurkan/awesome-github-profile">Awesome GitHub Profile</a> · <a href="./ATTRIBUTION.md">Credits &amp; licenses</a></sub></p>
