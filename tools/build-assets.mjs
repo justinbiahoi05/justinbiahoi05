@@ -22,6 +22,15 @@ function frame(svg, title, description, height = 420) {
   return svg.replace('</svg>', `<rect x="1" y="1" width="1198" height="${height - 2}" rx="16" fill="none" stroke="#263550" stroke-width="2"/></svg>`);
 }
 
+function roundedPanel(svg, id) {
+  const [x, y, width, height] = svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+  // Crop the background and moving artwork too, not just the border. Read the
+  // final viewport so mobile crops with a nonzero origin get the same corners.
+  svg = svg.replace(/<rect x="1" y="1" width="1198" height="\d+" rx="16" fill="none" stroke="#263550" stroke-width="2"\/>/, '');
+  svg = svg.replace('</defs>', `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${width}" height="${height}" rx="16"/></clipPath></defs><g clip-path="url(#${id})">`);
+  return svg.replace('</svg>', `</g><rect x="${x + 1}" y="${y + 1}" width="${width - 2}" height="${height - 2}" rx="16" fill="none" stroke="#263550" stroke-width="2"/></svg>`);
+}
+
 function fill(svg, data) {
   const known = new Set(svgFields(svg).map(f => f.token));
   const unused = Object.keys(data).filter(k => !known.has(k));
@@ -116,7 +125,7 @@ const mobileNetwork = neuralMobile.indexOf('<g opacity="0.8">');
 neuralMobile = neuralMobile.slice(0, mobileNetwork) + '<g transform="translate(5,-10) scale(0.65)">' + neuralMobile.slice(mobileNetwork) + '</g>';
 neuralMobile = fill(neuralMobile + profilePanel(24, 216, 552) + '</svg>', values.profile);
 neuralMobile = neuralMobile.replace(/(<svg[^>]*>)/, `$1\n${sourceComment}<title>Engineering lens</title>`);
-variants('neural-pulse-lattice', neuralDesktop, neuralMobile);
+variants('neural-pulse-lattice', roundedPanel(neuralDesktop, 'np-canvas'), roundedPanel(neuralMobile, 'np-canvas'));
 
 let sphere = read('tech-sphere.svg').replaceAll('#040614', '#080E1C')
   .replaceAll('#5cffd9', '#3FFFE6').replaceAll('#fef3c7', '#3FFFE6')
@@ -161,7 +170,7 @@ let sphereMobile = sphere.replace('viewBox="0 0 1200 420" width="1200" height="4
 sphereMobile = sphereMobile.replace(/<rect x="1" y="1"[^>]*\/>/, '');
 const compactSphere = sphere.replace('viewBox="0 0 1200 420" width="1200" height="420"', 'viewBox="0 0 1200 400" width="1200" height="400"')
   .replace('width="1198" height="418"', 'width="1198" height="398"');
-variants('tech-sphere', compactSphere, sphereMobile);
+variants('tech-sphere', roundedPanel(compactSphere, 'ts-canvas'), roundedPanel(sphereMobile, 'ts-canvas'));
 
 // Static mission panels echo the neural paths and orbital geometry. Project
 // names, contributions, and links live in the surrounding accessible HTML.
