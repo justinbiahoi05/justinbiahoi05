@@ -156,7 +156,7 @@ A technical toolkit shaped by hands-on engineering projects.
     <td>
       <h3>Mobile Developer Intern</h3>
       <p><strong>Flutter · BLoC · Interface engineering</strong></p>
-      <p>Build responsive UI components, navigation, and interactive animations using BLoC state management. Contribute to UI/UX design, debugging, testing, technical documentation, and performance refinement.</p>
+      <p>Built responsive UI components, navigation, and interactive animations using BLoC state management. Contributed to UI/UX design, debugging, testing, technical documentation, and performance refinement.</p>
     </td>
   </tr>
 </table>
