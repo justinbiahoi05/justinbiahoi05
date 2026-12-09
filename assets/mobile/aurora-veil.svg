@@ -13,7 +13,7 @@
     <linearGradient id="av-teal" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#3fffe6" stop-opacity="0"/>
       <stop offset="0.2" stop-color="#3fffe6" stop-opacity="0.55"/>
-      <stop offset="0.55" stop-color="#4FBCFF" stop-opacity="0.85"/>
+      <stop offset="0.55" stop-color="#7df9ff" stop-opacity="0.85"/>
       <stop offset="0.85" stop-color="#3fffe6" stop-opacity="0.5"/>
       <stop offset="1" stop-color="#3fffe6" stop-opacity="0"/>
     </linearGradient>
@@ -58,18 +58,26 @@
     </filter>
 
     <!-- Grain overlay -->
+    <filter id="av-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.95
+                            0 0 0 0 0.95
+                            0 0 0 0 0.95
+                            0 0 0 0.06 0"/>
+    </filter>
 
     <!-- Mountain silhouette -->
     <linearGradient id="av-mtn" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#03050f"/>
       <stop offset="1" stop-color="#000004"/>
     </linearGradient>
-  </defs>
+  <clipPath id="av-canvas"><rect width="600" height="420" rx="16"/></clipPath></defs><g clip-path="url(#av-canvas)">
 
   <!-- Sky -->
   <rect width="1200" height="420" fill="url(#av-sky)"/>
 
   <!-- Distant cosmic dust -->
+  <rect width="1200" height="420" filter="url(#av-grain)" opacity="0.4"/>
 
   <!-- Stars -->
   <g fill="#ffffff">
@@ -116,12 +124,10 @@
   <path d="M0,300 L80,272 L150,288 L210,250 L280,280 L340,238 L420,272 L490,250 L580,290 L640,260 L720,295 L800,258 L880,288 L950,266 L1030,302 L1100,278 L1170,294 L1200,280" fill="none" stroke="#3fffe6" stroke-width="0.6" opacity="0.5"/>
 
 
-  <g font-family="'Segoe UI', system-ui, sans-serif">
-    <text x="32" y="312" font-size="56" fill="#EDF4FF" data-slot="name" data-max="28" font-weight="650" letter-spacing="-2">Dang Hoang Huy</text>
+  <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="500" letter-spacing="-1.5">
+    <text x="32" y="316" font-size="60" fill="#FEF3C7" data-slot="name" data-max="28" filter="url(#av-glow)" opacity="0.35" aria-hidden="true">Dang Hoang Huy</text>
+    <text x="32" y="316" font-size="60" fill="#FEF3C7" data-slot="name" data-max="28" >Dang Hoang Huy</text>
   </g>
   <g font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace">
-    <text x="34" y="348" font-size="22" fill="#3FFFE6" >Software Engineering Student</text><text x="34" y="377" font-size="22" fill="#3FFFE6" >Software Developer</text>
-    <text x="34" y="405" font-size="16" fill="#CAD5E8" data-slot="coordinates" data-max="36" >Da Nang, Vietnam</text>
-    <text x="32" y="44" font-size="14" fill="#3FFFE6" letter-spacing="3">DHH / COSMIC ENGINEER</text>
-
-  </g><rect x="1" y="1" width="598" height="418" rx="16" fill="none" stroke="#263550" stroke-width="2"/></svg>
+    <text x="34" y="352" font-size="20" fill="#3FFFE6" >Software Engineering Student</text><text x="34" y="380" font-size="20" fill="#3FFFE6" >Software Developer</text>
+  </g><g font-family="Georgia, serif" font-style="italic"><text x="34" y="405" font-size="16" fill="#CAD5E8" data-slot="coordinates" data-max="36" text-anchor="start">Da Nang, Vietnam</text></g></g><rect x="1" y="1" width="598" height="418" rx="16" fill="none" stroke="#263550" stroke-width="2"/></svg>

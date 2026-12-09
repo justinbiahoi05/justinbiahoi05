@@ -53,39 +53,32 @@ function variants(name, desktop, mobile) {
 
 let hero = read('aurora-veil.svg');
 hero = hero.replaceAll('#ff3d8a', '#A78BFA').replaceAll('#fcd34d', '#4FBCFF')
-  .replaceAll('#f4d35e', '#4FBCFF').replaceAll('#7df9ff', '#4FBCFF')
-  .replaceAll('#070b22', '#080E1C').replaceAll('#fef3c7', '#EDF4FF');
-// Keep the original three flow filters, seed timing, ribbon stack and horizon.
-// The static grain is decorative; omit it to reduce full-image filtering.
-hero = hero.replace(/\s*<filter id="av-grain"[\s\S]*?<\/filter>/, '')
-  .replace(/\s*<rect[^>]*filter="url\(#av-grain\)"[^>]*\/>/, '');
+  .replaceAll('#f4d35e', '#4FBCFF').replaceAll('#070b22', '#080E1C');
+// Preserve the original atmosphere, grain, mint highlights, and full sky.
+// Only the name and palette are personalized; no toolbar overlays the aurora.
 const typography = hero.indexOf('<!-- Type —');
 hero = hero.slice(0, typography) + `
-  <g font-family="${sans}">
-    ${slot(64, 342, 64, 'name', 28, '#EDF4FF', 'font-weight="650" letter-spacing="-2"')}
+  <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="500" letter-spacing="-1.5">
+    ${slot(80, 368, 74, 'name', 28, '#FEF3C7', 'filter="url(#av-glow)" opacity="0.35" aria-hidden="true"')}
+    ${slot(80, 368, 74, 'name', 28, '#FEF3C7')}
   </g>
   <g font-family="${mono}">
-    ${slot(66, 376, 20, 'tagline', 52, '#3FFFE6')}
-    ${slot(66, 402, 16, 'coordinates', 36, '#CAD5E8')}
-    ${text(64, 44, 14, 'DHH / COSMIC ENGINEER', '#3FFFE6', 'letter-spacing="3"')}
-    ${text(1136, 44, 13, 'BUILD · LEARN · EXPLORE', '#CAD5E8', 'text-anchor="end" letter-spacing="2"')}
+    ${slot(82, 398, 12, 'tagline', 52, '#3FFFE6', 'letter-spacing="3" data-case="upper"')}
   </g></svg>`;
+hero = hero.replace('</svg>', `<g font-family="Georgia, serif" font-style="italic">${slot(1120, 398, 16, 'coordinates', 36, '#CAD5E8', 'text-anchor="end"')}</g></svg>`);
 hero = fill(frame(hero, 'Dang Hoang Huy - Cosmic Engineer', 'Animated cyan and violet aurora over the original mountain horizon. Software Engineering Student | Software Developer. Da Nang, Vietnam.'), values.hero);
+// Round the actual artwork rather than drawing a rounded border over square corners.
+hero = hero.replace('</defs>', '<clipPath id="av-canvas"><rect width="1200" height="420" rx="16"/></clipPath></defs><g clip-path="url(#av-canvas)">')
+  .replace('<rect x="1" y="1" width=', '</g><rect x="1" y="1" width=');
 let mobileHero = hero.replace('viewBox="0 0 1200 420" width="1200" height="420"', 'viewBox="0 0 600 420" width="600" height="420"');
-mobileHero = mobileHero.replace('width="1198"', 'width="598"');
-mobileHero = mobileHero.replace(/<text x="1136"[\s\S]*?<\/text>/, '');
-mobileHero = mobileHero.replace('x="64" y="342" font-size="64"', 'x="32" y="312" font-size="56"')
-  .replace('x="64" y="44"', 'x="32" y="44"');
+mobileHero = mobileHero.replace('width="1198"', 'width="598"')
+  .replace('<rect width="1200" height="420" rx="16"/>', '<rect width="600" height="420" rx="16"/>')
+  .replaceAll('x="80" y="368" font-size="74"', 'x="32" y="316" font-size="60"');
 mobileHero = mobileHero.replace(/<text[^>]*data-slot="tagline"[^>]*>[\s\S]*?<\/text>/,
-  text(34, 348, 22, 'Software Engineering Student', '#3FFFE6') + text(34, 377, 22, 'Software Developer', '#3FFFE6'))
-  .replace('x="66" y="402"', 'x="34" y="405"');
-// Trim sky-only space on desktop without scaling text or changing the aurora.
-const compactHero = hero.replace('viewBox="0 0 1200 420" width="1200" height="420"', 'viewBox="0 60 1200 360" width="1200" height="360"')
-  .replace(`<g font-family="${sans}">`, `<rect x="0" y="60" width="1200" height="48" fill="#080E1C" opacity="0.8"/><g font-family="${sans}">`)
-  .replace('x="64" y="44"', 'x="64" y="86"')
-  .replace('x="1136" y="44"', 'x="1136" y="86"')
-  .replace('<rect x="1" y="1" width="1198" height="418"', '<rect x="1" y="61" width="1198" height="358"');
-variants('aurora-veil', compactHero, mobileHero);
+  text(34, 352, 20, 'Software Engineering Student', '#3FFFE6') + text(34, 380, 20, 'Software Developer', '#3FFFE6'))
+  .replace('x="1120" y="398"', 'x="34" y="405"')
+  .replace('text-anchor="end"', 'text-anchor="start"');
+variants('aurora-veil', hero, mobileHero);
 
 let neural = read('neural-pulse-lattice.svg').replaceAll('#050810', '#080E1C')
   .replaceAll('#fef3c7', '#3FFFE6').replaceAll('#a5b4cf', '#CAD5E8')
