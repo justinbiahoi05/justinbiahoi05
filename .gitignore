@@ -1,0 +1,3 @@
+# Generated local preview; recreate with python tools/preview.py.
+/docs/preview.html
+__pycache__/
