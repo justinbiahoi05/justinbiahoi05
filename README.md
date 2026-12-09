@@ -68,7 +68,7 @@ A technical toolkit shaped by hands-on engineering projects.
       <h3>02 · 3HRecorder</h3>
       <p><strong>Team Lead &amp; Developer</strong><br><sub>Flutter · Android Native APIs · MediaProjection · MediaCodec · Whisper.cpp</sub></p>
       <p>Led the team and developed recording, editing, and background MP4/GIF export. Integrated Whisper.cpp for offline recognition, subtitle editing, SRT export, and burn-in.</p>
-      <p><a href="https://danghoanghuy-portfolio.vercel.app/en/projects/3hrecorder"><strong>Read case study →</strong></a></p>
+      <p><a href="https://danghoanghuy-portfolio.vercel.app/en/projects/3hrecorder"><strong>Read case study →</strong></a> · <a href="https://github.com/duyhoang17930/XRecorder">Repository</a></p>
     </td>
   </tr>
 </table>
@@ -103,7 +103,7 @@ A technical toolkit shaped by hands-on engineering projects.
 
 <table>
   <tr>
-    <td width="24%"><strong>FAU</strong><br><sub>Da Nang, Vietnam</sub><br><br><strong>Sep 2025<br>↓ Present</strong></td>
+    <td width="24%"><strong>FAU</strong><br><sub>Da Nang, Vietnam</sub><br><br><strong>Sep 2025<br>- Dec 2026</strong></td>
     <td>
       <h3>Mobile Developer Intern</h3>
       <p><strong>Flutter · BLoC · Interface engineering</strong></p>

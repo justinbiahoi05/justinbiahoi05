@@ -13,7 +13,8 @@ attribution/license và workflow Pac-Man. Mọi cập nhật ở nhánh
 - Đổi câu mở đầu Technology Orbit đúng yêu cầu và dùng **Programming Languages**.
 - Ghi rõ vai trò đã xác nhận trên portfolio; rút gọn mô tả đóng góp từng dự án.
 - Giữ **50K+ downloads on Google Play** cho VNC Viewer.
-- Bỏ link XRecorder trả 404 công khai; giữ case study portfolio truy cập được.
+- Giữ link XRecorder theo yêu cầu chủ repository để dùng khi public lại;
+  case study portfolio vẫn truy cập được.
 - Mô tả gọn Smart Trash và SafeBite đúng phạm vi prototype, không thêm metric.
 - Giảm chiều cao hình desktop và neural panel mobile; giữ chữ, quỹ đạo và animation.
 - Dùng ASCII hyphen trong nội dung profile ở nơi phù hợp.
@@ -33,14 +34,17 @@ attribution/license và workflow Pac-Man. Mọi cập nhật ở nhánh
 
 [Google Play](https://play.google.com/store/apps/details?id=org.termuxstudio.vncviewer)
 vẫn hiển thị 50K+. URL web và GitHub API của XRecorder đều trả 404 khi không
-đăng nhập. Smart Trash và SafeBite đã đối chiếu với portfolio và README public;
+đăng nhập ở lần kiểm tra gần nhất. Chủ repository yêu cầu giữ link vì sẽ public lại.
+Smart Trash và SafeBite đã đối chiếu với portfolio và README public;
 không mô tả SafeBite là hoàn toàn offline hoặc bảo đảm an toàn thực phẩm.
 
 Học vấn, GPA, FAU và TOEIC đối chiếu với
 [CV](https://danghoanghuy-portfolio.vercel.app/resume.pdf) và
 [About](https://danghoanghuy-portfolio.vercel.app/en/about). Giữ DUT,
 Engineer's Degree in Software Engineering, 2023-Present, GPA 3.30/4.00,
-FAU Mobile Developer Intern từ September 2025-Present. Không gán Team Lead
+FAU Mobile Developer Intern; ngày kết thúc được chủ repository cập nhật trong README
+thành December 2026 (bắt đầu September 2025), thay cho Present ở CV/portfolio đã đọc.
+Không gán Team Lead
 cho VNC Viewer hoặc đưa source độc quyền vào repository.
 
 ## Các tệp cần giữ
@@ -71,7 +75,7 @@ cho VNC Viewer hoặc đưa source độc quyền vào repository.
 | Animation qua ảnh img; reduced-motion selection và static stability | PASS |
 | GitHub Markdown API giữ picture/media query và nội dung mission | PASS |
 | 13 external URLs hiện có ngoài workflow/output tương lai | PASS - HTTP 200 |
-| XRecorder | HTTP 404 public - đã bỏ khỏi README |
+| XRecorder | HTTP 404 ở lần kiểm tra gần nhất - giữ link theo yêu cầu để public lại sau |
 | Workflow YAML, permissions, pinned actions và output paths | PASS - workflow không thay đổi |
 | `git diff --check` | PASS |
 | Thực thi GitHub Actions và hai SVG Pac-Man | NOT RUN - cần merge và lần chạy thành công đầu tiên |
