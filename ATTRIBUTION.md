@@ -27,6 +27,15 @@ labels upright. Colors, typography, information hierarchy, and panel layouts
 were adapted for this profile. Ring distance no longer represents tenure.
 Mobile and reduced-motion variants are generated from those same sources.
 
+The native `<picture>` theme selection and `<details>/<summary>` mission
+disclosures also follow the original **Light / Dark Switcher** and
+**Collapsible Projects** templates from the same reviewed revision:
+[Light / Dark Switcher](https://github.com/beydemirfurkan/awesome-github-profile/tree/b065d891d661cdaacff4e6a0be643199698931c1/templates/08-markdown-tricks/light-dark-switcher),
+[Collapsible Projects](https://github.com/beydemirfurkan/awesome-github-profile/tree/b065d891d661cdaacff4e6a0be643199698931c1/templates/08-markdown-tricks/collapsible-projects).
+The Aurora Veil copy block's centered image and two-column personal notes are
+adapted with this profile's confirmed background, focus, and contact links.
+No sample employer, writing activity, journal quotation, or social handle is used.
+
 Pac-Man Graph uses the official workflow's generation/publication design,
 updated for `master` and the current generator contract. The gallery's arcade
 illustration and sample activity counts are not used as contribution data.

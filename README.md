@@ -1,15 +1,30 @@
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/still/mobile-aurora-veil.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/aurora-veil.svg">
-  <source media="(max-width: 600px)" srcset="./assets/mobile/aurora-veil.svg">
-  <img src="./assets/aurora-veil.svg" width="1200" alt="Dang Hoang Huy - Software Engineering Student | Software Developer, Da Nang, Vietnam. Cyan and violet aurora above a mountain horizon.">
-</picture>
-
 <p align="center">
-  <a href="https://danghoanghuy-portfolio.vercel.app/"><strong>Portfolio</strong></a> ·
-  <a href="https://danghoanghuy-portfolio.vercel.app/resume.pdf"><strong>Resume</strong></a> ·
-  <a href="mailto:danghoangdanghoang2018@gmail.com"><strong>Email</strong></a>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/still/mobile-aurora-veil.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/aurora-veil.svg">
+    <source media="(max-width: 600px)" srcset="./assets/mobile/aurora-veil.svg">
+    <img src="./assets/aurora-veil.svg" width="100%" alt="Dang Hoang Huy - Software Engineering Student | Software Developer, Da Nang, Vietnam. Cyan and violet aurora above a mountain horizon.">
+  </picture>
 </p>
+
+<table align="center" width="80%" border="0">
+  <tr>
+    <td valign="top" align="left">
+      <h3>currently</h3>
+      <p>Studying Software Engineering at DUT.</p>
+      <h3>building</h3>
+      <p>Java systems, Flutter applications, and offline AI workflows.</p>
+    </td>
+    <td valign="top" align="right" width="36%">
+      <em>Build. Learn. Explore.</em><br>
+      <sub>Da Nang, Vietnam</sub><br><br>
+      <a href="https://danghoanghuy-portfolio.vercel.app/">Portfolio</a><br>
+      <a href="https://danghoanghuy-portfolio.vercel.app/resume.pdf">Resume</a><br>
+      <a href="mailto:danghoangdanghoang2018@gmail.com">Email</a><br>
+      <a href="https://github.com/justinbiahoi05">GitHub</a>
+    </td>
+  </tr>
+</table>
 
 ## 01 / Engineer profile
 
@@ -49,11 +64,13 @@ A technical toolkit shaped by hands-on engineering projects.
 
 ## 03 / Selected missions
 
+<details open>
+  <summary><strong>01 · File Storage &amp; Sharing System</strong></summary>
+
 <table>
   <tr>
     <td>
-      <img src="./assets/mission-storage.svg" width="1200" alt="Mission 01 / Network systems">
-      <h3>01 · File Storage &amp; Sharing System</h3>
+      <p><img src="./assets/mission-storage.svg" width="1200" alt="Mission 01 / Network systems"></p>
       <p><strong>Sole Software Developer (Team Project)</strong><br><sub>Java · JavaFX · TCP Sockets · Multithreading · MySQL / JDBC</sub></p>
       <p>Implemented the JavaFX client, multithreaded Java server, custom TCP protocol, and database integration. Built authentication, sharing, versioning, rollback, and pessimistic locking.</p>
       <p><a href="https://github.com/justinbiahoi05/file-storage-socket"><strong>Explore repository →</strong></a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/file-storage">Case study</a></p>
@@ -61,11 +78,15 @@ A technical toolkit shaped by hands-on engineering projects.
   </tr>
 </table>
 
+</details>
+
+<details open>
+  <summary><strong>02 · 3HRecorder</strong></summary>
+
 <table>
   <tr>
     <td>
-      <img src="./assets/mission-recorder.svg" width="1200" alt="Mission 02 / Mobile and multimedia">
-      <h3>02 · 3HRecorder</h3>
+      <p><img src="./assets/mission-recorder.svg" width="1200" alt="Mission 02 / Mobile and multimedia"></p>
       <p><strong>Team Lead &amp; Developer</strong><br><sub>Flutter · Android Native APIs · MediaProjection · MediaCodec · Whisper.cpp</sub></p>
       <p>Led the team and developed recording, editing, and background MP4/GIF export. Integrated Whisper.cpp for offline recognition, subtitle editing, SRT export, and burn-in.</p>
       <p><a href="https://danghoanghuy-portfolio.vercel.app/en/projects/3hrecorder"><strong>Read case study →</strong></a> · <a href="https://github.com/duyhoang17930/XRecorder">Repository</a></p>
@@ -73,17 +94,26 @@ A technical toolkit shaped by hands-on engineering projects.
   </tr>
 </table>
 
+</details>
+
+<details open>
+  <summary><strong>03 · VNC Viewer</strong></summary>
+
 <table>
   <tr>
     <td>
-      <img src="./assets/mission-vnc.svg" width="1200" alt="Mission 03 / Remote connectivity">
-      <h3>03 · VNC Viewer</h3>
+      <p><img src="./assets/mission-vnc.svg" width="1200" alt="Mission 03 / Remote connectivity"></p>
       <p><strong>Software Developer / Contributor</strong><br><sub>Android · VNC Protocol · Networking · UI/UX</sub></p>
       <p>Implemented VNC connections and remote-control interfaces, evaluated core libraries, and refined connection workflows for a published Android app with <strong>50K+ downloads on Google Play</strong>.</p>
       <p><a href="https://play.google.com/store/apps/details?id=org.termuxstudio.vncviewer"><strong>View on Google Play →</strong></a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/vnc-viewer">Case study</a> · <sub>Source is private and proprietary.</sub></p>
     </td>
   </tr>
 </table>
+
+</details>
+
+<details>
+  <summary><strong>Further Missions</strong> - News Aggregator, Smart Trash &amp; SafeBite</summary>
 
 <table>
   <tr>
@@ -97,7 +127,26 @@ A technical toolkit shaped by hands-on engineering projects.
   </tr>
 </table>
 
-**Further exploration:** [Smart Trash](https://github.com/justinbiahoi05/Smart_Trash) - Python/YOLO and ESP32 waste-sorting prototype. [SafeBite](https://github.com/justinbiahoi05/SafeBite) - Flutter prototype for AI-assisted ingredient analysis.
+<table>
+  <tr>
+    <td>
+      <h3>05 · Smart Trash</h3>
+      <p><strong>Team Lead &amp; AI/Embedded Developer</strong><br><sub>ESP32 · ESP32-CAM · Python · YOLO · Firebase</sub></p>
+      <p>Developed camera and embedded components, hardware integration, and AI/server functionality for a waste-sorting prototype.</p>
+      <p><a href="https://github.com/justinbiahoi05/Smart_Trash">Repository</a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/smart-trash">Case study</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3>06 · SafeBite</h3>
+      <p><strong>Team Lead &amp; Sole Software Developer</strong><br><sub>Flutter · Firebase · AI integration · TFLite</sub></p>
+      <p>Implemented the Flutter application, AI integration, interfaces, and testing for an ingredient-analysis prototype.</p>
+      <p><a href="https://github.com/justinbiahoi05/SafeBite">Repository</a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/safebite">Case study</a></p>
+    </td>
+  </tr>
+</table>
+
+</details>
 
 ## 04 / Professional experience
 

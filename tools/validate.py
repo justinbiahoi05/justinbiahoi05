@@ -16,7 +16,7 @@ def record(name, status, details):
 
 class ProfileHTML(HTMLParser):
     void = {"img", "source", "br", "hr"}
-    allowed = void | {"picture", "p", "a", "strong", "sub", "table", "tr", "td", "h3"}
+    allowed = void | {"picture", "p", "a", "strong", "sub", "em", "table", "tr", "td", "h3", "details", "summary"}
 
     def __init__(self):
         super().__init__()
