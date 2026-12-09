@@ -20,7 +20,7 @@ def build():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="../">
-<title>Cosmic Engineer — local README preview</title>
+<title>Cosmic Engineer - local README preview</title>
 <style>
 :root { color-scheme: light dark; --bg:#fff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0; --link:#0969da; --subtle:#f6f8fa; }
 @media(prefers-color-scheme:dark) { :root { --bg:#0d1117; --fg:#f0f6fc; --muted:#9198a1; --line:#3d444d; --link:#4493f8; --subtle:#151b23; } }

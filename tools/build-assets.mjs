@@ -16,15 +16,10 @@ const slot = (x, y, size, token, max, color, extra = '') =>
   text(x, y, size, '', color, `data-slot="${token}" data-max="${max}" ${extra}`);
 const sourceComment = '<!-- Adapted from Awesome GitHub Profile b065d891d661cdaacff4e6a0be643199698931c1. MIT: ../licenses/awesome-github-profile-MIT.txt -->';
 
-function replace(source, before, after) {
-  if (!source.includes(before)) throw new Error(`Upstream source changed: ${before.slice(0, 70)}`);
-  return source.replace(before, after);
-}
-
-function frame(svg, title, description) {
+function frame(svg, title, description, height = 420) {
   svg = svg.replace(/role="img" aria-label="[^"]*"/, 'role="img" aria-labelledby="title description"');
   svg = svg.replace(/(<svg[^>]*>)/, `$1\n${sourceComment}\n<title id="title">${title}</title><desc id="description">${description}</desc>`);
-  return svg.replace('</svg>', '<rect x="1" y="1" width="1198" height="418" rx="16" fill="none" stroke="#263550" stroke-width="2"/></svg>');
+  return svg.replace('</svg>', `<rect x="1" y="1" width="1198" height="${height - 2}" rx="16" fill="none" stroke="#263550" stroke-width="2"/></svg>`);
 }
 
 function fill(svg, data) {
@@ -75,7 +70,7 @@ hero = hero.slice(0, typography) + `
     ${text(64, 44, 14, 'DHH / COSMIC ENGINEER', '#3FFFE6', 'letter-spacing="3"')}
     ${text(1136, 44, 13, 'BUILD · LEARN · EXPLORE', '#CAD5E8', 'text-anchor="end" letter-spacing="2"')}
   </g></svg>`;
-hero = fill(frame(hero, 'Dang Hoang Huy — Cosmic Engineer', 'Animated cyan and violet aurora over the original mountain horizon. Software Engineering Student | Software Developer. Da Nang, Vietnam.'), values.hero);
+hero = fill(frame(hero, 'Dang Hoang Huy - Cosmic Engineer', 'Animated cyan and violet aurora over the original mountain horizon. Software Engineering Student | Software Developer. Da Nang, Vietnam.'), values.hero);
 let mobileHero = hero.replace('viewBox="0 0 1200 420" width="1200" height="420"', 'viewBox="0 0 600 420" width="600" height="420"');
 mobileHero = mobileHero.replace('width="1198"', 'width="598"');
 mobileHero = mobileHero.replace(/<text x="1136"[\s\S]*?<\/text>/, '');
@@ -84,7 +79,13 @@ mobileHero = mobileHero.replace('x="64" y="342" font-size="64"', 'x="32" y="312"
 mobileHero = mobileHero.replace(/<text[^>]*data-slot="tagline"[^>]*>[\s\S]*?<\/text>/,
   text(34, 348, 22, 'Software Engineering Student', '#3FFFE6') + text(34, 377, 22, 'Software Developer', '#3FFFE6'))
   .replace('x="66" y="402"', 'x="34" y="405"');
-variants('aurora-veil', hero, mobileHero);
+// Trim sky-only space on desktop without scaling text or changing the aurora.
+const compactHero = hero.replace('viewBox="0 0 1200 420" width="1200" height="420"', 'viewBox="0 60 1200 360" width="1200" height="360"')
+  .replace(`<g font-family="${sans}">`, `<rect x="0" y="60" width="1200" height="48" fill="#080E1C" opacity="0.8"/><g font-family="${sans}">`)
+  .replace('x="64" y="44"', 'x="64" y="86"')
+  .replace('x="1136" y="44"', 'x="1136" y="86"')
+  .replace('<rect x="1" y="1" width="1198" height="418"', '<rect x="1" y="61" width="1198" height="358"');
+variants('aurora-veil', compactHero, mobileHero);
 
 let neural = read('neural-pulse-lattice.svg').replaceAll('#050810', '#080E1C')
   .replaceAll('#fef3c7', '#3FFFE6').replaceAll('#a5b4cf', '#CAD5E8')
@@ -100,27 +101,28 @@ const nodeLabels = `<g font-family="${mono}" font-size="16" fill="#CAD5E8">
   ${text(280, 260, 16, 'CONCURRENCY', '#A78BFA')}
   ${text(470, 70, 16, 'MOBILE', '#3FFFE6')}
   ${text(555, 355, 16, 'AI + MEDIA', '#A78BFA')}
-  ${text(42, 395, 14, 'UNDERSTAND THE SYSTEM. BUILD WITH INTENTION.', '#CAD5E8')}
+  ${text(42, 342, 14, 'UNDERSTAND THE SYSTEM. BUILD WITH INTENTION.', '#CAD5E8')}
 </g>`;
 const profilePanel = (x, y, width) => `<g transform="translate(${x},${y})" font-family="${mono}">
-  <rect x="0" y="0" width="${width}" height="348" rx="12" fill="#0D1628" stroke="#263550"/>
+  <rect x="0" y="0" width="${width}" height="300" rx="12" fill="#0D1628" stroke="#263550"/>
   ${text(24, 35, 14, '01 / ENGINEER PROFILE', '#3FFFE6', 'letter-spacing="2"')}
   <g font-family="${sans}">${slot(24, 80, 32, 'name', 20, '#EDF4FF', 'font-weight="650"')}</g>
   ${slot(24, 110, 15, 'role', 31, '#A78BFA')}
   <path d="M24 130H${width - 24}" stroke="#263550"/>
   ${['one', 'two', 'three', 'four', 'five'].map((n, i) =>
-    slot(24, 162 + i * 36, 15, `stat_${n}_label`, 20, '#CAD5E8') +
-    slot(width - 24, 162 + i * 36, 16, `stat_${n}_value`, 24, '#EDF4FF', 'text-anchor="end"')).join('')}
+    slot(24, 158 + i * 28, 15, `stat_${n}_label`, 20, '#CAD5E8') +
+    slot(width - 24, 158 + i * 28, 16, `stat_${n}_value`, 24, '#EDF4FF', 'text-anchor="end"')).join('')}
 </g>`;
-let neuralDesktop = fill(frame(neural + nodeLabels + profilePanel(714, 36, 450) + '</svg>',
-  'Engineer profile — connected disciplines', 'Original neural paths carry nine animated signals between ten nodes. DUT education, GPA 3.30/4.00, TOEIC 795/990, and FAU internship.'), values.profile);
+let neuralDesktop = fill(frame(neural + nodeLabels + profilePanel(714, 30, 450) + '</svg>',
+  'Engineering lens - connected disciplines', 'Original neural paths connect networking, concurrency, mobile development, multimedia, and offline AI.', 360), values.profile);
+neuralDesktop = neuralDesktop.replace('viewBox="0 0 1200 420" width="1200" height="420"', 'viewBox="0 0 1200 360" width="1200" height="360"');
 // A separate viewport keeps real text readable on phones, without GitHub CSS.
-let neuralMobile = neural.replace('viewBox="0 0 1200 420" width="1200" height="420"', 'viewBox="0 0 600 660" width="600" height="660"');
-neuralMobile = neuralMobile.replace('<rect width="1200" height="420"', '<rect width="600" height="660"');
+let neuralMobile = neural.replace('viewBox="0 0 1200 420" width="1200" height="420"', 'viewBox="0 0 600 540" width="600" height="540"');
+neuralMobile = neuralMobile.replace('<rect width="1200" height="420"', '<rect width="600" height="540"');
 const mobileNetwork = neuralMobile.indexOf('<g opacity="0.8">');
-neuralMobile = neuralMobile.slice(0, mobileNetwork) + '<g transform="translate(5,-10) scale(0.82)">' + neuralMobile.slice(mobileNetwork) + '</g>';
-neuralMobile = fill(neuralMobile + profilePanel(24, 288, 552) + '</svg>', values.profile);
-neuralMobile = neuralMobile.replace(/(<svg[^>]*>)/, `$1\n${sourceComment}<title>Engineer profile</title>`);
+neuralMobile = neuralMobile.slice(0, mobileNetwork) + '<g transform="translate(5,-10) scale(0.65)">' + neuralMobile.slice(mobileNetwork) + '</g>';
+neuralMobile = fill(neuralMobile + profilePanel(24, 216, 552) + '</svg>', values.profile);
+neuralMobile = neuralMobile.replace(/(<svg[^>]*>)/, `$1\n${sourceComment}<title>Engineering lens</title>`);
 variants('neural-pulse-lattice', neuralDesktop, neuralMobile);
 
 let sphere = read('tech-sphere.svg').replaceAll('#040614', '#080E1C')
@@ -134,9 +136,9 @@ const intro = `<g transform="translate(60,55)" font-family="${mono}">
   ${slot(0, 91, 16, 'role', 37, '#A78BFA')}
   <path d="M0 115H420" stroke="#263550"/>
   ${['one', 'two', 'three', 'four'].map((n, i) => slot(0, 149 + i * 26, 16, `bio_line_${n}`, 55, '#CAD5E8')).join('')}
-  ${text(0, 294, 14, 'LANGUAGES', '#CAD5E8')}${slot(128, 294, 15, 'ring_outer', 34, '#3FFFE6')}
-  ${text(0, 322, 14, 'PLATFORMS', '#CAD5E8')}${slot(128, 322, 15, 'ring_middle', 34, '#4FBCFF')}
-  ${text(0, 350, 14, 'DATA + TOOLS', '#CAD5E8')}${slot(128, 350, 15, 'ring_inner', 34, '#A78BFA')}
+  ${text(0, 278, 12, 'PROGRAMMING LANGUAGES', '#CAD5E8')}${slot(188, 278, 15, 'ring_outer', 34, '#3FFFE6')}
+  ${text(0, 306, 14, 'PLATFORMS', '#CAD5E8')}${slot(188, 306, 15, 'ring_middle', 34, '#4FBCFF')}
+  ${text(0, 334, 14, 'DATA + TOOLS', '#CAD5E8')}${slot(188, 334, 15, 'ring_inner', 34, '#A78BFA')}
 </g><path d="M540 36V384" stroke="#263550"/>`;
 sphere = sphere.slice(0, left) + intro + sphere.slice(right);
 sphere = sphere.replaceAll('dur="22s"', 'dur="44s"');
@@ -160,11 +162,13 @@ const tokenMarkup = `<g font-family="${mono}" font-size="18" font-weight="500">
 </g>`;
 sphere = sphere.slice(0, tokensBegin) + tokenMarkup + sphere.slice(tokensEnd);
 sphere = sphere.slice(0, sphere.indexOf('<!-- Bottom register -->')) + '</svg>';
-sphere = fill(frame(sphere, 'Technology orbit — eight tools, connected disciplines',
+sphere = fill(frame(sphere, 'Technology orbit - eight tools, connected disciplines',
   'Java, Dart, Python, Flutter, Android, MySQL, Firebase, and Git. Original shaded sphere and rotating wireframe. Rings group domains, with no proficiency or tenure ranking.'), values.orbit);
 let sphereMobile = sphere.replace('viewBox="0 0 1200 420" width="1200" height="420"', 'viewBox="600 0 480 420" width="480" height="420"');
 sphereMobile = sphereMobile.replace(/<rect x="1" y="1"[^>]*\/>/, '');
-variants('tech-sphere', sphere, sphereMobile);
+const compactSphere = sphere.replace('viewBox="0 0 1200 420" width="1200" height="420"', 'viewBox="0 0 1200 400" width="1200" height="400"')
+  .replace('width="1198" height="418"', 'width="1198" height="398"');
+variants('tech-sphere', compactSphere, sphereMobile);
 
 // Static mission panels echo the neural paths and orbital geometry. Project
 // names, contributions, and links live in the surrounding accessible HTML.

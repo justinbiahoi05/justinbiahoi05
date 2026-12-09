@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="title description">
 <!-- Adapted from Awesome GitHub Profile b065d891d661cdaacff4e6a0be643199698931c1. MIT: ../licenses/awesome-github-profile-MIT.txt -->
-<title id="title">Technology orbit — eight tools, connected disciplines</title><desc id="description">Java, Dart, Python, Flutter, Android, MySQL, Firebase, and Git. Original shaded sphere and rotating wireframe. Rings group domains, with no proficiency or tenure ranking.</desc>
+<title id="title">Technology orbit - eight tools, connected disciplines</title><desc id="description">Java, Dart, Python, Flutter, Android, MySQL, Firebase, and Git. Original shaded sphere and rotating wireframe. Rings group domains, with no proficiency or tenure ranking.</desc>
   <defs>
     <radialGradient id="ts-halo" cx="0.5" cy="0.5" r="0.5">
       <stop offset="0"   stop-color="#3FFFE6" stop-opacity="0.3"/>
@@ -42,12 +42,12 @@
   <g transform="translate(60,55)" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace">
   <text x="0" y="0" font-size="14" fill="#3FFFE6" letter-spacing="2">02 / TECHNOLOGY ORBIT</text>
   <g font-family="'Segoe UI', system-ui, sans-serif"><text x="0" y="58" font-size="40" fill="#EDF4FF" data-slot="name" data-max="20" font-weight="650">Technology orbit</text></g>
-  <text x="0" y="91" font-size="16" fill="#A78BFA" data-slot="role" data-max="37" >Languages · Platforms · Data</text>
+  <text x="0" y="91" font-size="16" fill="#A78BFA" data-slot="role" data-max="37" >Code · Platforms · Data</text>
   <path d="M0 115H420" stroke="#263550"/>
-  <text x="0" y="149" font-size="16" fill="#CAD5E8" data-slot="bio_line_one" data-max="55" >From native interfaces to TCP protocols.</text><text x="0" y="175" font-size="16" fill="#CAD5E8" data-slot="bio_line_two" data-max="55" >Tools connected by practical projects.</text><text x="0" y="201" font-size="16" fill="#CAD5E8" data-slot="bio_line_three" data-max="55" >Each orbit groups an engineering domain;</text><text x="0" y="227" font-size="16" fill="#CAD5E8" data-slot="bio_line_four" data-max="55" >distance does not represent proficiency.</text>
-  <text x="0" y="294" font-size="14" fill="#CAD5E8" >LANGUAGES</text><text x="128" y="294" font-size="15" fill="#3FFFE6" data-slot="ring_outer" data-max="34" >Java · Dart · Python</text>
-  <text x="0" y="322" font-size="14" fill="#CAD5E8" >PLATFORMS</text><text x="128" y="322" font-size="15" fill="#4FBCFF" data-slot="ring_middle" data-max="34" >Flutter · Android</text>
-  <text x="0" y="350" font-size="14" fill="#CAD5E8" >DATA + TOOLS</text><text x="128" y="350" font-size="15" fill="#A78BFA" data-slot="ring_inner" data-max="34" >MySQL · Firebase · Git</text>
+  <text x="0" y="149" font-size="16" fill="#CAD5E8" data-slot="bio_line_one" data-max="55" >From native interfaces to TCP protocols.</text><text x="0" y="175" font-size="16" fill="#CAD5E8" data-slot="bio_line_two" data-max="55" >Concurrent systems. Responsive apps.</text><text x="0" y="201" font-size="16" fill="#CAD5E8" data-slot="bio_line_three" data-max="55" >Media pipelines and offline AI.</text><text x="0" y="227" font-size="16" fill="#CAD5E8" data-slot="bio_line_four" data-max="55" >A toolkit built through implementation.</text>
+  <text x="0" y="278" font-size="12" fill="#CAD5E8" >PROGRAMMING LANGUAGES</text><text x="188" y="278" font-size="15" fill="#3FFFE6" data-slot="ring_outer" data-max="34" >Java · Dart · Python</text>
+  <text x="0" y="306" font-size="14" fill="#CAD5E8" >PLATFORMS</text><text x="188" y="306" font-size="15" fill="#4FBCFF" data-slot="ring_middle" data-max="34" >Flutter · Android</text>
+  <text x="0" y="334" font-size="14" fill="#CAD5E8" >DATA + TOOLS</text><text x="188" y="334" font-size="15" fill="#A78BFA" data-slot="ring_inner" data-max="34" >MySQL · Firebase · Git</text>
 </g><path d="M540 36V384" stroke="#263550"/><!-- Sphere — right -->
   <g transform="translate(840,210)">
     <!-- Halo -->
@@ -116,4 +116,4 @@
     </circle>
   </g>
 
-  <rect x="1" y="1" width="1198" height="418" rx="16" fill="none" stroke="#263550" stroke-width="2"/></svg>
+  <rect x="1" y="1" width="1198" height="398" rx="16" fill="none" stroke="#263550" stroke-width="2"/></svg>

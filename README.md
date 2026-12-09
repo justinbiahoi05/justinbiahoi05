@@ -2,7 +2,7 @@
   <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/still/mobile-aurora-veil.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/aurora-veil.svg">
   <source media="(max-width: 600px)" srcset="./assets/mobile/aurora-veil.svg">
-  <img src="./assets/aurora-veil.svg" width="1200" alt="Dang Hoang Huy — Software Engineering Student | Software Developer, Da Nang, Vietnam. Cyan and violet aurora above a mountain horizon.">
+  <img src="./assets/aurora-veil.svg" width="1200" alt="Dang Hoang Huy - Software Engineering Student | Software Developer, Da Nang, Vietnam. Cyan and violet aurora above a mountain horizon.">
 </picture>
 
 <p align="center">
@@ -13,27 +13,24 @@
 
 ## 01 / Engineer profile
 
-I'm **Dang Hoang Huy**, a **Software Engineering Student | Software Developer** based in **Da Nang, Vietnam**. I build practical software across mobile applications, Java client-server systems, networking, multimedia processing, and AI integration. I enjoy understanding how systems work and turning that understanding into reliable, user-friendly applications.
+I build practical software across mobile, Java client-server systems, networking, multimedia, and AI - with an interest in what happens beneath the interface.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/still/mobile-neural-pulse-lattice.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/neural-pulse-lattice.svg">
   <source media="(max-width: 600px)" srcset="./assets/mobile/neural-pulse-lattice.svg">
-  <img src="./assets/neural-pulse-lattice.svg" width="1200" alt="Engineer profile: DUT software engineering, GPA 3.30/4.00, TOEIC 795/990, and FAU internship, connected by the original animated neural lattice.">
+  <img src="./assets/neural-pulse-lattice.svg" width="1200" alt="Engineering lens: TCP client-server systems, multithreaded Java, Flutter and Android interfaces, multimedia, and offline AI connected by an animated neural lattice.">
 </picture>
 
 | Engineering foundation | Details |
 | :--- | :--- |
-| **Education** | The University of Danang - University of Science and Technology (**DUT**) |
-| **Degree** | Engineer's Degree in Software Engineering · **2023–Present** |
+| **Education** | The University of Danang - University of Science and Technology (**DUT**)<br>Engineer's Degree in Software Engineering · **2023-Present** |
 | **GPA** | **3.30/4.00** |
-| **English** | **TOEIC Listening & Reading: 795/990** · December 2026 · Listening **410/495**, Reading **385/495** |
-| **Experience** | **Mobile Developer Intern at FAU** · September 2025–Present |
-| **Engineering interests** | Mobile development · Java client-server systems · Computer networking · Concurrent programming · Multimedia processing · AI-integrated applications · Software engineering |
+| **English** | **TOEIC Listening & Reading: 795/990 (December 2026)** |
 
 ## 02 / Technology orbit
 
-Tools connected by practical projects. The orbits group engineering domains; their positions represent no proficiency or tenure ranking.
+A technical toolkit shaped by hands-on engineering projects.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/still/mobile-tech-sphere.svg">
@@ -44,7 +41,7 @@ Tools connected by practical projects. The orbits group engineering domains; the
 
 | Domain | Technologies & concepts |
 | :--- | :--- |
-| **Languages** | Java · Dart · Python · SQL |
+| **Programming Languages** | Java · Dart · Python · SQL |
 | **Mobile** | Flutter · Android · BLoC · Android Native APIs |
 | **Backend & data** | REST APIs · TCP/IP · TCP Sockets · JDBC · MySQL · Firebase |
 | **AI & multimedia** | YOLO · Whisper.cpp · MediaProjection · MediaCodec · MediaStore / SAF |
@@ -52,15 +49,13 @@ Tools connected by practical projects. The orbits group engineering domains; the
 
 ## 03 / Selected missions
 
-Four projects at the intersection of interfaces, protocols, and processing.
-
 <table>
   <tr>
     <td>
       <img src="./assets/mission-storage.svg" width="1200" alt="Mission 01 / Network systems">
       <h3>01 · File Storage &amp; Sharing System</h3>
-      <p><strong>Java · JavaFX · TCP Sockets · Multithreading · MySQL / JDBC</strong></p>
-      <p>Built a multithreaded client-server file system with a custom TCP protocol, authentication, user/group sharing, and password-protected public links with expiration. Implemented file versioning, rollback, and pessimistic locking across personal and shared workspaces.</p>
+      <p><strong>Sole Software Developer (Team Project)</strong><br><sub>Java · JavaFX · TCP Sockets · Multithreading · MySQL / JDBC</sub></p>
+      <p>Implemented the JavaFX client, multithreaded Java server, custom TCP protocol, and database integration. Built authentication, sharing, versioning, rollback, and pessimistic locking.</p>
       <p><a href="https://github.com/justinbiahoi05/file-storage-socket"><strong>Explore repository →</strong></a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/file-storage">Case study</a></p>
     </td>
   </tr>
@@ -71,9 +66,9 @@ Four projects at the intersection of interfaces, protocols, and processing.
     <td>
       <img src="./assets/mission-recorder.svg" width="1200" alt="Mission 02 / Mobile and multimedia">
       <h3>02 · 3HRecorder</h3>
-      <p><strong>Flutter · Android Native APIs · MediaProjection · MediaCodec · Whisper.cpp</strong></p>
-      <p>Implemented configurable screen recording with audio, floating controls, and facecam support. Developed video/photo editing, audio effects, background MP4/GIF export, and offline AI subtitles with Whisper.cpp, including subtitle editing, SRT export, and burn-in.</p>
-      <p><a href="https://danghoanghuy-portfolio.vercel.app/en/projects/3hrecorder"><strong>Read case study →</strong></a> · <a href="https://github.com/duyhoang17930/XRecorder">Repository</a> <sub>(currently unavailable publicly)</sub></p>
+      <p><strong>Team Lead &amp; Developer</strong><br><sub>Flutter · Android Native APIs · MediaProjection · MediaCodec · Whisper.cpp</sub></p>
+      <p>Led the team and developed recording, editing, and background MP4/GIF export. Integrated Whisper.cpp for offline recognition, subtitle editing, SRT export, and burn-in.</p>
+      <p><a href="https://danghoanghuy-portfolio.vercel.app/en/projects/3hrecorder"><strong>Read case study →</strong></a></p>
     </td>
   </tr>
 </table>
@@ -83,9 +78,9 @@ Four projects at the intersection of interfaces, protocols, and processing.
     <td>
       <img src="./assets/mission-vnc.svg" width="1200" alt="Mission 03 / Remote connectivity">
       <h3>03 · VNC Viewer</h3>
-      <p><strong>Android · VNC Protocol · Networking · UI/UX</strong></p>
-      <p>Contributed to a published Android remote desktop application with <strong>50K+ downloads on Google Play</strong>. Evaluated VNC libraries, implemented connection functionality, developed remote-control interfaces and connection workflows, and designed store promotional assets.</p>
-      <p><a href="https://play.google.com/store/apps/details?id=org.termuxstudio.vncviewer"><strong>View on Google Play →</strong></a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/vnc-viewer">Case study</a> · <sub>Source is private and proprietary. Downloads checked December 2026.</sub></p>
+      <p><strong>Software Developer / Contributor</strong><br><sub>Android · VNC Protocol · Networking · UI/UX</sub></p>
+      <p>Implemented VNC connections and remote-control interfaces, evaluated core libraries, and refined connection workflows for a published Android app with <strong>50K+ downloads on Google Play</strong>.</p>
+      <p><a href="https://play.google.com/store/apps/details?id=org.termuxstudio.vncviewer"><strong>View on Google Play →</strong></a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/vnc-viewer">Case study</a> · <sub>Source is private and proprietary.</sub></p>
     </td>
   </tr>
 </table>
@@ -95,14 +90,14 @@ Four projects at the intersection of interfaces, protocols, and processing.
     <td>
       <img src="./assets/mission-news.svg" width="1200" alt="Mission 04 / Backend pipelines">
       <h3>04 · News Aggregator</h3>
-      <p><strong>Java · Servlet / JSP · MySQL · Jsoup · MVC</strong></p>
-      <p>A topic-oriented news collection web application with server-side HTML parsing, database persistence, background workers, and scheduled crawling. Explores the boundary between web requests and asynchronous collection work.</p>
+      <p><strong>End-to-End Developer</strong><br><sub>Java · Servlet / JSP · MySQL · Jsoup · MVC</sub></p>
+      <p>Implemented the web interface, server-side processing, Jsoup extraction, MySQL persistence, background workers, and scheduled topic-based crawling.</p>
       <p><a href="https://github.com/justinbiahoi05/NewsAggregator-Project"><strong>Explore repository →</strong></a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/news-aggregator">Case study</a></p>
     </td>
   </tr>
 </table>
 
-**Further exploration:** [Smart Trash](https://github.com/justinbiahoi05/Smart_Trash) — ESP32 / ESP32-CAM, Python, YOLO, Firebase, and a Flutter dashboard for an academic waste-sorting prototype. [SafeBite](https://github.com/justinbiahoi05/SafeBite) — additional project repository.
+**Further exploration:** [Smart Trash](https://github.com/justinbiahoi05/Smart_Trash) - Python/YOLO and ESP32 waste-sorting prototype. [SafeBite](https://github.com/justinbiahoi05/SafeBite) - Flutter prototype for AI-assisted ingredient analysis.
 
 ## 04 / Professional experience
 
@@ -112,15 +107,14 @@ Four projects at the intersection of interfaces, protocols, and processing.
     <td>
       <h3>Mobile Developer Intern</h3>
       <p><strong>Flutter · BLoC · Interface engineering</strong></p>
-      <p>Implement UI components, responsive layouts, navigation, and interactive animations for Flutter applications using BLoC state management.</p>
-      <p>Contribute to UI/UX design, debugging, testing, technical documentation, and performance refinement to improve usability and stability.</p>
+      <p>Build responsive UI components, navigation, and interactive animations using BLoC state management. Contribute to UI/UX design, debugging, testing, technical documentation, and performance refinement.</p>
     </td>
   </tr>
 </table>
 
 ## 05 / Contribution arcade
 
-Real GitHub contributions, one orbital detour. Refreshed daily by GitHub Actions.
+A daily orbit through my GitHub contributions.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph-dark.svg">

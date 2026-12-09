@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 60 1200 360" width="1200" height="360" role="img" aria-labelledby="title description">
 <!-- Adapted from Awesome GitHub Profile b065d891d661cdaacff4e6a0be643199698931c1. MIT: ../licenses/awesome-github-profile-MIT.txt -->
-<title id="title">Dang Hoang Huy — Cosmic Engineer</title><desc id="description">Animated cyan and violet aurora over the original mountain horizon. Software Engineering Student | Software Developer. Da Nang, Vietnam.</desc>
+<title id="title">Dang Hoang Huy - Cosmic Engineer</title><desc id="description">Animated cyan and violet aurora over the original mountain horizon. Software Engineering Student | Software Developer. Da Nang, Vietnam.</desc>
   <defs>
     <!-- Sky -->
     <radialGradient id="av-sky" cx="0.5" cy="1" r="1.1">
@@ -116,12 +116,12 @@
   <path d="M0,300 L80,272 L150,288 L210,250 L280,280 L340,238 L420,272 L490,250 L580,290 L640,260 L720,295 L800,258 L880,288 L950,266 L1030,302 L1100,278 L1170,294 L1200,280" fill="none" stroke="#3fffe6" stroke-width="0.6" opacity="0.5"/>
 
 
-  <g font-family="'Segoe UI', system-ui, sans-serif">
+  <rect x="0" y="60" width="1200" height="48" fill="#080E1C" opacity="0.8"/><g font-family="'Segoe UI', system-ui, sans-serif">
     <text x="64" y="342" font-size="64" fill="#EDF4FF" data-slot="name" data-max="28" font-weight="650" letter-spacing="-2">Dang Hoang Huy</text>
   </g>
   <g font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace">
     <text x="66" y="376" font-size="20" fill="#3FFFE6" data-slot="tagline" data-max="52" >Software Engineering Student | Software Developer</text>
     <text x="66" y="402" font-size="16" fill="#CAD5E8" data-slot="coordinates" data-max="36" >Da Nang, Vietnam</text>
-    <text x="64" y="44" font-size="14" fill="#3FFFE6" letter-spacing="3">DHH / COSMIC ENGINEER</text>
-    <text x="1136" y="44" font-size="13" fill="#CAD5E8" text-anchor="end" letter-spacing="2">BUILD · LEARN · EXPLORE</text>
-  </g><rect x="1" y="1" width="1198" height="418" rx="16" fill="none" stroke="#263550" stroke-width="2"/></svg>
+    <text x="64" y="86" font-size="14" fill="#3FFFE6" letter-spacing="3">DHH / COSMIC ENGINEER</text>
+    <text x="1136" y="86" font-size="13" fill="#CAD5E8" text-anchor="end" letter-spacing="2">BUILD · LEARN · EXPLORE</text>
+  </g><rect x="1" y="61" width="1198" height="358" rx="16" fill="none" stroke="#263550" stroke-width="2"/></svg>

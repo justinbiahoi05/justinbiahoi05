@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="title description">
 <!-- Adapted from Awesome GitHub Profile b065d891d661cdaacff4e6a0be643199698931c1. MIT: ../licenses/awesome-github-profile-MIT.txt -->
-<title id="title">Engineer profile — connected disciplines</title><desc id="description">Original neural paths carry nine animated signals between ten nodes. DUT education, GPA 3.30/4.00, TOEIC 795/990, and FAU internship.</desc>
+<title id="title">Engineering lens - connected disciplines</title><desc id="description">Original neural paths connect networking, concurrency, mobile development, multimedia, and offline AI.</desc>
   <defs>
     <!-- Edge paths (animateMotion targets) -->
     <path id="np-e1"  d="M 120 80  L 240 140"/>
@@ -152,12 +152,12 @@
   <text x="280" y="260" font-size="16" fill="#A78BFA" >CONCURRENCY</text>
   <text x="470" y="70" font-size="16" fill="#3FFFE6" >MOBILE</text>
   <text x="555" y="355" font-size="16" fill="#A78BFA" >AI + MEDIA</text>
-  <text x="42" y="395" font-size="14" fill="#CAD5E8" >UNDERSTAND THE SYSTEM. BUILD WITH INTENTION.</text>
-</g><g transform="translate(714,36)" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace">
-  <rect x="0" y="0" width="450" height="348" rx="12" fill="#0D1628" stroke="#263550"/>
+  <text x="42" y="342" font-size="14" fill="#CAD5E8" >UNDERSTAND THE SYSTEM. BUILD WITH INTENTION.</text>
+</g><g transform="translate(714,30)" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace">
+  <rect x="0" y="0" width="450" height="300" rx="12" fill="#0D1628" stroke="#263550"/>
   <text x="24" y="35" font-size="14" fill="#3FFFE6" letter-spacing="2">01 / ENGINEER PROFILE</text>
-  <g font-family="'Segoe UI', system-ui, sans-serif"><text x="24" y="80" font-size="32" fill="#EDF4FF" data-slot="name" data-max="20" font-weight="650">Engineer profile</text></g>
-  <text x="24" y="110" font-size="15" fill="#A78BFA" data-slot="role" data-max="31" >Software across boundaries</text>
+  <g font-family="'Segoe UI', system-ui, sans-serif"><text x="24" y="80" font-size="32" fill="#EDF4FF" data-slot="name" data-max="20" font-weight="650">Engineering lens</text></g>
+  <text x="24" y="110" font-size="15" fill="#A78BFA" data-slot="role" data-max="31" >From interface to protocol</text>
   <path d="M24 130H426" stroke="#263550"/>
-  <text x="24" y="162" font-size="15" fill="#CAD5E8" data-slot="stat_one_label" data-max="20" >Education</text><text x="426" y="162" font-size="16" fill="#EDF4FF" data-slot="stat_one_value" data-max="24" text-anchor="end">DUT / 2023–Present</text><text x="24" y="198" font-size="15" fill="#CAD5E8" data-slot="stat_two_label" data-max="20" >Degree</text><text x="426" y="198" font-size="16" fill="#EDF4FF" data-slot="stat_two_value" data-max="24" text-anchor="end">Software Engineering</text><text x="24" y="234" font-size="15" fill="#CAD5E8" data-slot="stat_three_label" data-max="20" >GPA</text><text x="426" y="234" font-size="16" fill="#EDF4FF" data-slot="stat_three_value" data-max="24" text-anchor="end">3.30 / 4.00</text><text x="24" y="270" font-size="15" fill="#CAD5E8" data-slot="stat_four_label" data-max="20" >TOEIC L&amp;R</text><text x="426" y="270" font-size="16" fill="#EDF4FF" data-slot="stat_four_value" data-max="24" text-anchor="end">795 / 990</text><text x="24" y="306" font-size="15" fill="#CAD5E8" data-slot="stat_five_label" data-max="20" >Experience</text><text x="426" y="306" font-size="16" fill="#EDF4FF" data-slot="stat_five_value" data-max="24" text-anchor="end">FAU / Mobile Intern</text>
-</g><rect x="1" y="1" width="1198" height="418" rx="16" fill="none" stroke="#263550" stroke-width="2"/></svg>
+  <text x="24" y="158" font-size="15" fill="#CAD5E8" data-slot="stat_one_label" data-max="20" >Systems</text><text x="426" y="158" font-size="16" fill="#EDF4FF" data-slot="stat_one_value" data-max="24" text-anchor="end">TCP client-server</text><text x="24" y="186" font-size="15" fill="#CAD5E8" data-slot="stat_two_label" data-max="20" >Concurrency</text><text x="426" y="186" font-size="16" fill="#EDF4FF" data-slot="stat_two_value" data-max="24" text-anchor="end">Multithreaded Java</text><text x="24" y="214" font-size="15" fill="#CAD5E8" data-slot="stat_three_label" data-max="20" >Interfaces</text><text x="426" y="214" font-size="16" fill="#EDF4FF" data-slot="stat_three_value" data-max="24" text-anchor="end">Flutter + Android</text><text x="24" y="242" font-size="15" fill="#CAD5E8" data-slot="stat_four_label" data-max="20" >Processing</text><text x="426" y="242" font-size="16" fill="#EDF4FF" data-slot="stat_four_value" data-max="24" text-anchor="end">Media + offline AI</text><text x="24" y="270" font-size="15" fill="#CAD5E8" data-slot="stat_five_label" data-max="20" >Practice</text><text x="426" y="270" font-size="16" fill="#EDF4FF" data-slot="stat_five_value" data-max="24" text-anchor="end">Build, debug, refine</text>
+</g><rect x="1" y="1" width="1198" height="358" rx="16" fill="none" stroke="#263550" stroke-width="2"/></svg>
