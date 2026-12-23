@@ -77,16 +77,16 @@ I led the team and built the Flutter app, including ingredient scanning and offl
 
 I built the Flutter UI for PIN setup, one-time codes and password settings. [Source ↗](https://github.com/duyhoang17930/authenticator)
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-reports.svg">
-  <img src="./assets/mission-reports.svg" width="100%" alt="Follower Reports">
-</picture>
+<p>
+  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/follower-reports" title="View project and screenshots">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-reports.svg">
+      <img src="./assets/mission-reports.svg" width="100%" alt="Follower Reports">
+    </picture>
+  </a>
+</p>
 
-**Follower Reports** · Flutter UI developer
-
-I built the screens that take users from follower counts to the accounts behind each number.
-
-[Repository](https://github.com/duyhoang17930/reports_instagram) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/follower-reports)
+I built the Flutter screens that link follower counts to individual accounts. [Source ↗](https://github.com/duyhoang17930/reports_instagram)
 
 </details>
 
