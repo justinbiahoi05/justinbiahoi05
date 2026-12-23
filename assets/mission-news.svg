@@ -1,7 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 96" width="1200" height="96" role="img" aria-label="Mission 04: backend pipelines">
-    <rect x="1" y="1" width="1198" height="94" rx="12" fill="#080E1C" stroke="#263550" stroke-width="2"/>
-    <circle cx="62" cy="48" r="27" fill="none" stroke="#3FFFE6" stroke-opacity="0.35"/>
-    <g font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace"><text x="62" y="58" font-size="28" fill="#3FFFE6" text-anchor="middle">04</text><text x="116" y="57" font-size="25" fill="#CAD5E8" letter-spacing="3">BACKEND PIPELINES</text></g>
-    <path d="M700 48h160l40-20 48 40h40" fill="none" stroke="#263550"/>
-    <g fill="none" stroke="#A78BFA" stroke-width="2"><rect x="1008" y="30" width="30" height="36" rx="4"/><rect x="1060" y="30" width="30" height="36" rx="4"/><path d="M1038 48h22m30 0h26m-9-7 9 7-9 7"/></g>
-  </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 128" width="840" height="128" role="img" aria-labelledby="title desc" color="#88DAFF">
+  <title id="title">07 · News Aggregator</title><desc id="desc">Scheduled news collection</desc>
+  <defs>
+    <linearGradient id="tint" x2="1" y2="1"><stop stop-color="#88DAFF"/><stop offset="1" stop-color="#88DAFF" stop-opacity=".58"/></linearGradient>
+    <linearGradient id="screen" x2=".7" y2="1"><stop stop-color="#88DAFF"/><stop offset="1" stop-color="#4257A8"/></linearGradient>
+    <radialGradient id="sky" cx=".79" cy=".47" r=".59"><stop stop-color="#88DAFF" stop-opacity=".26"/><stop offset="1" stop-color="#253662" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.85" fill="#B0CBFF"/></pattern>
+  </defs>
+  <rect x="1" y="1" width="838" height="126" rx="12" fill="#080F21" stroke="#263550" stroke-width="1.6"/>
+  <rect x="2" y="2" width="836" height="124" rx="11" fill="url(#sky)" stroke="none" stroke-width="1.6"/>
+  <g opacity=".23"><rect x="413" y="3" width="424" height="122" rx="10" fill="url(#dots)" stroke="none" stroke-width="1.6"/></g>
+  <g font-family="'Segoe UI', system-ui, sans-serif">
+    <path d="M31 23h20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="64" y="29" fill="#88DAFF" font-size="16" font-weight="600" letter-spacing="2">07 / JAVA WEB</text>
+    <text x="28" y="76" fill="#F2F7FF" font-size="39" font-weight="650" letter-spacing="-1.3">News Aggregator</text>
+    <text x="31" y="108" fill="#C2D1E9" font-size="20">Scheduled news collection</text>
+  </g>
+  <g transform="translate(560 0) scale(.666667)"><g transform="translate(150 96)">
+  <circle r="82" stroke="currentColor" fill="none" opacity=".16"/>
+  <ellipse rx="149" ry="57" transform="rotate(-17)" stroke="currentColor" fill="none" opacity=".28"/>
+  <ellipse rx="149" ry="57" transform="rotate(17)" stroke="currentColor" fill="none" opacity=".12"/>
+</g><rect x="55" y="28" width="190" height="136" rx="9" fill="#0B1429" stroke="currentColor" stroke-width="1.6"/><circle cx="70" cy="41" r="2.5" fill="#FF929B"/><circle cx="79" cy="41" r="2.5" fill="#FFD18D"/><circle cx="88" cy="41" r="2.5" fill="#75F4CE"/>
+    <path d="M63 53h172" fill="none" stroke="#354766" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(70 61)">
+      <rect x="0" y="0" width="32" height="24" rx="3" fill="url(#tint)" stroke="none" stroke-width="1.6"/><path d="M44 6h97m-97 12h72" fill="none" stroke="#A8BEE6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(70 93)">
+      <rect x="0" y="0" width="32" height="24" rx="3" fill="url(#tint)" stroke="none" stroke-width="1.6"/><path d="M44 6h97m-97 12h72" fill="none" stroke="#A8BEE6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(70 125)">
+      <rect x="0" y="0" width="32" height="24" rx="3" fill="url(#tint)" stroke="none" stroke-width="1.6"/><path d="M44 6h97m-97 12h72" fill="none" stroke="#A8BEE6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 32;0 64;0 32;0 0" dur="8s" repeatCount="indefinite"/>
+      <rect x="65" y="57" width="170" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/></g></g>
+</svg>
