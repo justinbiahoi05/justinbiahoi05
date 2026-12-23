@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 128" width="840" height="128" role="img" aria-labelledby="title desc" color="#67F3AC">
+  <title id="title">04 · SafeBite</title><desc id="desc">Food label analysis</desc>
+  <defs>
+    <linearGradient id="tint" x2="1" y2="1"><stop stop-color="#67F3AC"/><stop offset="1" stop-color="#67F3AC" stop-opacity=".58"/></linearGradient>
+    <linearGradient id="screen" x2=".7" y2="1"><stop stop-color="#67F3AC"/><stop offset="1" stop-color="#4257A8"/></linearGradient>
+    <radialGradient id="sky" cx=".79" cy=".47" r=".59"><stop stop-color="#67F3AC" stop-opacity=".26"/><stop offset="1" stop-color="#253662" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.85" fill="#B0CBFF"/></pattern>
+  </defs>
+  <rect x="1" y="1" width="838" height="126" rx="12" fill="#080F21" stroke="#263550" stroke-width="1.6"/>
+  <rect x="2" y="2" width="836" height="124" rx="11" fill="url(#sky)" stroke="none" stroke-width="1.6"/>
+  <g opacity=".23"><rect x="413" y="3" width="424" height="122" rx="10" fill="url(#dots)" stroke="none" stroke-width="1.6"/></g>
+  <g font-family="'Segoe UI', system-ui, sans-serif">
+    <path d="M31 23h20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="64" y="29" fill="#67F3AC" font-size="16" font-weight="600" letter-spacing="2">04 / FLUTTER</text>
+    <text x="28" y="76" fill="#F2F7FF" font-size="39" font-weight="650" letter-spacing="-1.3">SafeBite</text>
+    <text x="31" y="108" fill="#C2D1E9" font-size="20">Food label analysis</text>
+  </g>
+  <g transform="translate(560 0) scale(.666667)"><g transform="translate(150 96)">
+  <circle r="82" stroke="currentColor" fill="none" opacity=".16"/>
+  <ellipse rx="149" ry="57" transform="rotate(-17)" stroke="currentColor" fill="none" opacity=".28"/>
+  <ellipse rx="149" ry="57" transform="rotate(17)" stroke="currentColor" fill="none" opacity=".12"/>
+</g><rect x="96" y="32" width="108" height="128" rx="12" fill="#0B1429" stroke="currentColor" stroke-width="1.6"/>
+    <rect x="105" y="41" width="90" height="110" rx="6" fill="url(#screen)" stroke="none" stroke-width="1.6"/>
+    <path d="M148 93Q114 85 124 60Q154 60 148 93M152 96Q150 66 178 68Q184 94 152 96" fill="#143950"/>
+    <path d="M150 83v19" fill="none" stroke="#143950" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M119 116h61m-61 10h51m-51 10h33" fill="none" stroke="#0B1429" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M72 59V35h18m120 0h18v24m0 74v24h-18m-120 0H72v-24" fill="none" stroke="#F2F7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 78;0 0" dur="5s" repeatCount="indefinite"/>
+  <path d="M68 58h164" fill="none" stroke="#F2F7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g opacity=".22"><path d="M68 58h164" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+</svg>
