@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 128" width="840" height="128" role="img" aria-labelledby="title desc" color="#84BDFF">
+  <title id="title">03 · DocumentApp</title><desc id="desc">Tools and templates</desc>
+  <defs>
+    <linearGradient id="tint" x2="1" y2="1"><stop stop-color="#84BDFF"/><stop offset="1" stop-color="#84BDFF" stop-opacity=".58"/></linearGradient>
+    <linearGradient id="screen" x2=".7" y2="1"><stop stop-color="#84BDFF"/><stop offset="1" stop-color="#4257A8"/></linearGradient>
+    <radialGradient id="sky" cx=".79" cy=".47" r=".59"><stop stop-color="#84BDFF" stop-opacity=".26"/><stop offset="1" stop-color="#253662" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.85" fill="#B0CBFF"/></pattern>
+  </defs>
+  <rect x="1" y="1" width="838" height="126" rx="12" fill="#080F21" stroke="#263550" stroke-width="1.6"/>
+  <rect x="2" y="2" width="836" height="124" rx="11" fill="url(#sky)" stroke="none" stroke-width="1.6"/>
+  <g opacity=".23"><rect x="413" y="3" width="424" height="122" rx="10" fill="url(#dots)" stroke="none" stroke-width="1.6"/></g>
+  <g font-family="'Segoe UI', system-ui, sans-serif">
+    <path d="M31 23h20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="64" y="29" fill="#84BDFF" font-size="16" font-weight="600" letter-spacing="2">03 / FLUTTER</text>
+    <text x="28" y="76" fill="#F2F7FF" font-size="39" font-weight="650" letter-spacing="-1.3">DocumentApp</text>
+    <text x="31" y="108" fill="#C2D1E9" font-size="20">Tools and templates</text>
+  </g>
+  <g transform="translate(560 0) scale(.666667)"><g transform="translate(150 96)">
+  <circle r="82" stroke="currentColor" fill="none" opacity=".16"/>
+  <ellipse rx="149" ry="57" transform="rotate(-17)" stroke="currentColor" fill="none" opacity=".28"/>
+  <ellipse rx="149" ry="57" transform="rotate(17)" stroke="currentColor" fill="none" opacity=".12"/>
+</g><g transform="translate(53 43) rotate(-13 44 59)">
+    <rect x="0" y="0" width="88" height="118" rx="7" fill="#142442" stroke="#A98AFF" stroke-width="1.6"/><rect x="10" y="11" width="68" height="32" rx="4" fill="#A98AFF" stroke="none" stroke-width="1.6"/>
+    <path d="M12 55h43m-43 11h62m-62 11h48m-48 11h54m-54 12h28" fill="none" stroke="#A98AFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(163 43) rotate(13 44 59)">
+    <rect x="0" y="0" width="88" height="118" rx="7" fill="#142442" stroke="#53EDD6" stroke-width="1.6"/><rect x="10" y="11" width="68" height="32" rx="4" fill="#53EDD6" stroke="none" stroke-width="1.6"/>
+    <path d="M12 55h43m-43 11h62m-62 11h48m-48 11h54m-54 12h28" fill="none" stroke="#53EDD6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g>
+    <rect x="103" y="28" width="94" height="130" rx="8" fill="#F2F7FF" stroke="none" stroke-width="1.6"/><rect x="114" y="40" width="72" height="37" rx="4" fill="url(#screen)" stroke="none" stroke-width="1.6"/>
+    <path d="M116 90h39m-39 12h65m-65 11h53m-53 11h62m-62 11h26" fill="none" stroke="#3C538D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="192" cy="138" r="17" fill="currentColor"/><path d="M185 138l5 5 10-11" fill="none" stroke="#0B1429" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g></g>
+</svg>
