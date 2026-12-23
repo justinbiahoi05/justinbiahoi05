@@ -7,28 +7,161 @@
   </picture>
 </p>
 
-<table align="center" width="80%" border="0">
-  <tr>
-    <td valign="top" align="left">
-      <p><strong><a href="#01--engineer-profile">currently</a></strong></p>
-      <p>Studying Software Engineering at DUT.</p>
-      <p><strong><a href="#03--selected-missions">building</a></strong></p>
-      <p>Java systems, Flutter applications, and offline AI workflows.</p>
-    </td>
-    <td valign="top" align="right" width="36%">
-      <em>Build. Learn. Explore.</em><br>
-      <sub>Da Nang, Vietnam</sub><br><br>
-      <a href="https://danghoanghuy-portfolio.vercel.app/">Portfolio</a><br>
-      <a href="https://danghoanghuy-portfolio.vercel.app/resume.pdf">Resume</a><br>
-      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=danghoangdanghoang2018@gmail.com">Email</a><br>
-      <a href="https://github.com/justinbiahoi05">GitHub</a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <strong>Flutter &amp; Android developer · Software Engineering at DUT</strong><br>
+  <a href="https://danghoanghuy-portfolio.vercel.app/en">Portfolio</a> ·
+  <a href="https://danghoanghuy-portfolio.vercel.app/vi">Tiếng Việt</a> ·
+  <a href="https://danghoanghuy-portfolio.vercel.app/resume.pdf">Resume</a> ·
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=danghoangdanghoang2018@gmail.com">Email</a>
+</p>
 
-## 01 / Engineer profile
+I build apps that let people control a PC from a phone, record their screen and generate subtitles offline.
 
-I build practical software across mobile, Java client-server systems, networking, multimedia, and AI - with an interest in what happens beneath the interface.
+<p align="center">
+  <a href="#01--projects">Projects</a> ·
+  <a href="#02--experience">Experience</a> ·
+  <a href="#03--engineer-profile">Education</a> ·
+  <a href="#04--technology-orbit">Skills</a> ·
+  <a href="#05--contribution-arcade">Contributions</a>
+</p>
+
+## 01 / Projects
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-vnc.svg">
+  <img src="./assets/mission-vnc.svg" width="100%" alt="VNC Viewer">
+</picture>
+
+**VNC Viewer** · Contributor
+
+I implemented VNC connections and touch controls for remote desktops on Android. The app has **50K+ downloads on Google Play**.
+
+[Google Play](https://play.google.com/store/apps/details?id=org.termuxstudio.vncviewer) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/vnc-viewer) · Closed source
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-recorder.svg">
+  <img src="./assets/mission-recorder.svg" width="100%" alt="3HRecorder">
+</picture>
+
+**3HRecorder** · Team lead & developer
+
+I built screen recording, editing and background MP4/GIF export. I integrated Whisper.cpp so users can generate, edit and export subtitles offline.
+
+[Repository](https://github.com/duyhoang17930/XRecorder) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/3hrecorder)
+
+<details>
+  <summary><strong>Flutter · DocumentApp, SafeBite, Authenticator &amp; Follower Reports</strong></summary>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-documents.svg">
+  <img src="./assets/mission-documents.svg" width="100%" alt="DocumentApp">
+</picture>
+
+**DocumentApp** · Flutter developer
+
+I worked on **Tools** and **Templates**, where users pick an action for an existing document or start a new one from a template.
+
+[Repository](https://github.com/duyhoang17930/document_app) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/document-app)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-safebite.svg">
+  <img src="./assets/mission-safebite.svg" width="100%" alt="SafeBite">
+</picture>
+
+**SafeBite** · Team lead & sole software developer
+
+I built and tested the Flutter app, connected the camera to ingredient analysis and added an on-device TFLite fallback.
+
+[Repository](https://github.com/justinbiahoi05/SafeBite) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/safebite)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-authenticator.svg">
+  <img src="./assets/mission-authenticator.svg" width="100%" alt="Authenticator">
+</picture>
+
+**Authenticator** · Flutter UI developer
+
+I built the PIN setup, one-time code and password settings screens, keeping each account next to its code.
+
+[Repository](https://github.com/duyhoang17930/authenticator) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/authenticator)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-reports.svg">
+  <img src="./assets/mission-reports.svg" width="100%" alt="Follower Reports">
+</picture>
+
+**Follower Reports** · Flutter UI developer
+
+I built the screens that take users from follower counts to the accounts behind each number.
+
+[Repository](https://github.com/duyhoang17930/reports_instagram) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/follower-reports)
+
+</details>
+
+<details>
+  <summary><strong>Web &amp; networking · News Aggregator, File Storage</strong></summary>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-news.svg">
+  <img src="./assets/mission-news.svg" width="100%" alt="News Aggregator">
+</picture>
+
+**News Aggregator** · Full-stack developer
+
+I built the Java web app, from scheduled Jsoup crawlers and MySQL storage to topic feeds in JSP.
+
+[Repository](https://github.com/justinbiahoi05/NewsAggregator-Project) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/news-aggregator)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-storage.svg">
+  <img src="./assets/mission-storage.svg" width="100%" alt="File Storage &amp; Sharing">
+</picture>
+
+**File Storage & Sharing** · Sole software developer on a team project
+
+I wrote the JavaFX client, multithreaded server and TCP protocol for shared files, version rollback and locking.
+
+[Repository](https://github.com/justinbiahoi05/file-storage-socket) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/file-storage)
+
+</details>
+
+<details>
+  <summary><strong>IoT · Smart Farm, Smart Trash</strong></summary>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-farm.svg">
+  <img src="./assets/mission-farm.svg" width="100%" alt="Smart Farm">
+</picture>
+
+**Smart Farm** · Team lead & embedded AI developer
+
+I developed ESP32-CAM firmware and server-side YOLO processing to detect signs of plant disease.
+
+[Repository](https://github.com/phanpdat/smart_farm) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/smart-farm)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-trash.svg">
+  <img src="./assets/mission-trash.svg" width="100%" alt="Smart Trash">
+</picture>
+
+**Smart Trash** · Team lead & embedded AI developer
+
+I integrated the ESP32 hardware and camera with a YOLO server to classify waste for sorting.
+
+[Repository](https://github.com/justinbiahoi05/Smart_Trash) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/smart-trash)
+
+</details>
+
+[Browse all 10 projects →](https://danghoanghuy-portfolio.vercel.app/en/projects)
+
+## 02 / Experience
+
+**Mobile Developer Intern · FAU**<br>
+Da Nang, Vietnam · Sep 2025 – Dec 2026
+
+I built responsive Flutter components, navigation and animations with BLoC. I also tested screen flows, fixed UI bugs and documented the components for the team.
+
+## 03 / Engineer profile
 
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/still/mobile-neural-pulse-lattice.svg">
@@ -43,9 +176,7 @@ I build practical software across mobile, Java client-server systems, networking
 | **GPA** | **3.30/4.00** |
 | **English** | **TOEIC Listening & Reading: 795/990 (December 2026)** |
 
-## 02 / Technology orbit
-
-A technical toolkit shaped by hands-on engineering projects.
+## 04 / Technology orbit
 
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/still/mobile-tech-sphere.svg">
@@ -61,105 +192,6 @@ A technical toolkit shaped by hands-on engineering projects.
 | **Backend & data** | REST APIs · TCP/IP · TCP Sockets · JDBC · MySQL · Firebase |
 | **AI & multimedia** | YOLO · Whisper.cpp · MediaProjection · MediaCodec · MediaStore / SAF |
 | **Engineering & tools** | Git · GitHub · OOP · Data Structures · MVC · Multithreading · Client-server architecture · JavaFX · Android Studio · VS Code |
-
-## 03 / Selected missions
-
-<details open>
-  <summary><strong>01 · File Storage &amp; Sharing System</strong></summary>
-
-<table>
-  <tr>
-    <td>
-      <p><img src="./assets/mission-storage.svg" width="1200" alt="Mission 01 / Network systems"></p>
-      <p><strong>Sole Software Developer (Team Project)</strong><br><sub>Java · JavaFX · TCP Sockets · Multithreading · MySQL / JDBC</sub></p>
-      <p>Implemented the JavaFX client, multithreaded Java server, custom TCP protocol, and database integration. Built authentication, sharing, versioning, rollback, and pessimistic locking.</p>
-      <p><a href="https://github.com/justinbiahoi05/file-storage-socket"><strong>Explore repository →</strong></a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/file-storage">Case study</a></p>
-    </td>
-  </tr>
-</table>
-
-</details>
-
-<details open>
-  <summary><strong>02 · 3HRecorder</strong></summary>
-
-<table>
-  <tr>
-    <td>
-      <p><img src="./assets/mission-recorder.svg" width="1200" alt="Mission 02 / Mobile and multimedia"></p>
-      <p><strong>Team Lead &amp; Developer</strong><br><sub>Flutter · Android Native APIs · MediaProjection · MediaCodec · Whisper.cpp</sub></p>
-      <p>Led the team and developed recording, editing, and background MP4/GIF export. Integrated Whisper.cpp for offline recognition, subtitle editing, SRT export, and burn-in.</p>
-      <p><a href="https://danghoanghuy-portfolio.vercel.app/en/projects/3hrecorder"><strong>Read case study →</strong></a> · <a href="https://github.com/duyhoang17930/XRecorder">Repository</a></p>
-    </td>
-  </tr>
-</table>
-
-</details>
-
-<details open>
-  <summary><strong>03 · VNC Viewer</strong></summary>
-
-<table>
-  <tr>
-    <td>
-      <p><img src="./assets/mission-vnc.svg" width="1200" alt="Mission 03 / Remote connectivity"></p>
-      <p><strong>Software Developer / Contributor</strong><br><sub>Android · VNC Protocol · Networking · UI/UX</sub></p>
-      <p>Implemented VNC connections and remote-control interfaces, evaluated core libraries, and refined connection workflows for a published Android app with <strong>50K+ downloads on Google Play</strong>.</p>
-      <p><a href="https://play.google.com/store/apps/details?id=org.termuxstudio.vncviewer"><strong>View on Google Play →</strong></a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/vnc-viewer">Case study</a> · <sub>Source is private and proprietary.</sub></p>
-    </td>
-  </tr>
-</table>
-
-</details>
-
-<details>
-  <summary><strong>Further Missions</strong> - News Aggregator, Smart Trash &amp; SafeBite</summary>
-
-<table>
-  <tr>
-    <td>
-      <img src="./assets/mission-news.svg" width="1200" alt="Mission 04 / Backend pipelines">
-      <h3>04 · News Aggregator</h3>
-      <p><strong>End-to-End Developer</strong><br><sub>Java · Servlet / JSP · MySQL · Jsoup · MVC</sub></p>
-      <p>Implemented the web interface, server-side processing, Jsoup extraction, MySQL persistence, background workers, and scheduled topic-based crawling.</p>
-      <p><a href="https://github.com/justinbiahoi05/NewsAggregator-Project"><strong>Explore repository →</strong></a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/news-aggregator">Case study</a></p>
-    </td>
-  </tr>
-</table>
-
-<table>
-  <tr>
-    <td>
-      <h3>05 · Smart Trash</h3>
-      <p><strong>Team Lead &amp; AI/Embedded Developer</strong><br><sub>ESP32 · ESP32-CAM · Python · YOLO · Firebase</sub></p>
-      <p>Developed camera and embedded components, hardware integration, and AI/server functionality for a waste-sorting prototype.</p>
-      <p><a href="https://github.com/justinbiahoi05/Smart_Trash">Repository</a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/smart-trash">Case study</a></p>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <h3>06 · SafeBite</h3>
-      <p><strong>Team Lead &amp; Sole Software Developer</strong><br><sub>Flutter · Firebase · AI integration · TFLite</sub></p>
-      <p>Implemented the Flutter application, AI integration, interfaces, and testing for an ingredient-analysis prototype.</p>
-      <p><a href="https://github.com/justinbiahoi05/SafeBite">Repository</a> · <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/safebite">Case study</a></p>
-    </td>
-  </tr>
-</table>
-
-</details>
-
-## 04 / Professional experience
-
-<table>
-  <tr>
-    <td width="24%"><strong>FAU</strong><br><sub>Da Nang, Vietnam</sub><br><br><strong>Sep 2025<br>- Dec 2026</strong></td>
-    <td>
-      <h3>Mobile Developer Intern</h3>
-      <p><strong>Flutter · BLoC · Interface engineering</strong></p>
-      <p>Built responsive UI components, navigation, and interactive animations using BLoC state management. Contributed to UI/UX design, debugging, testing, technical documentation, and performance refinement.</p>
-    </td>
-  </tr>
-</table>
 
 ## 05 / Contribution arcade
 

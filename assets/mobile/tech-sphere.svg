@@ -40,7 +40,7 @@
   </g>
 
   <g transform="translate(60,55)" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace">
-  <text x="0" y="0" font-size="14" fill="#3FFFE6" letter-spacing="2">02 / TECHNOLOGY ORBIT</text>
+  <text x="0" y="0" font-size="14" fill="#3FFFE6" letter-spacing="2">04 / TECHNOLOGY ORBIT</text>
   <g font-family="'Segoe UI', system-ui, sans-serif"><text x="0" y="58" font-size="40" fill="#EDF4FF" data-slot="name" data-max="20" font-weight="650">Technology orbit</text></g>
   <text x="0" y="91" font-size="16" fill="#A78BFA" data-slot="role" data-max="37" >Code · Platforms · Data</text>
   <path d="M0 115H420" stroke="#263550"/>
