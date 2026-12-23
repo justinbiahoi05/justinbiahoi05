@@ -32,8 +32,9 @@ disclosures also follow the original **Light / Dark Switcher** and
 **Collapsible Projects** templates from the same reviewed revision:
 [Light / Dark Switcher](https://github.com/beydemirfurkan/awesome-github-profile/tree/b065d891d661cdaacff4e6a0be643199698931c1/templates/08-markdown-tricks/light-dark-switcher),
 [Collapsible Projects](https://github.com/beydemirfurkan/awesome-github-profile/tree/b065d891d661cdaacff4e6a0be643199698931c1/templates/08-markdown-tricks/collapsible-projects).
-The Aurora Veil copy block's centered image and two-column personal notes are
-adapted with this profile's confirmed background, focus, and contact links.
+The Aurora Veil header is followed by a short introduction and contact links.
+The ten project illustrations in `tools/project-banners.mjs` are original SVG
+artwork. Each one has an animated version and a matching still in `assets/still/`.
 No sample employer, writing activity, journal quotation, or social handle is used.
 
 Pac-Man Graph uses the official workflow's generation/publication design,
