@@ -120,16 +120,16 @@ I wrote the JavaFX client and TCP server for file sharing, version history and l
 <details>
   <summary><strong>IoT · Smart Farm, Smart Trash</strong></summary>
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-farm.svg">
-  <img src="./assets/mission-farm.svg" width="100%" alt="Smart Farm">
-</picture>
+<p>
+  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/smart-farm" title="View project and screenshots">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-farm.svg">
+      <img src="./assets/mission-farm.svg" width="100%" alt="Smart Farm">
+    </picture>
+  </a>
+</p>
 
-**Smart Farm** · Team lead & embedded AI developer
-
-I developed ESP32-CAM firmware and server-side YOLO processing to detect signs of plant disease.
-
-[Repository](https://github.com/phanpdat/smart_farm) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/smart-farm)
+I led the team and built plant disease detection with ESP32-CAM and YOLO. [Source ↗](https://github.com/phanpdat/smart_farm)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-trash.svg">
