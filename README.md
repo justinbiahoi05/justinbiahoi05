@@ -19,16 +19,16 @@
 
 ## 01 / Projects
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-vnc.svg">
-  <img src="./assets/mission-vnc.svg" width="100%" alt="VNC Viewer">
-</picture>
+<p>
+  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/vnc-viewer" title="View project and screenshots">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-vnc.svg">
+      <img src="./assets/mission-vnc.svg" width="100%" alt="VNC Viewer">
+    </picture>
+  </a>
+</p>
 
-**VNC Viewer** · Contributor
-
-I implemented VNC connections and touch controls for remote desktops on Android. The app has **50K+ downloads on Google Play**.
-
-[Google Play](https://play.google.com/store/apps/details?id=org.termuxstudio.vncviewer) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/vnc-viewer) · Closed source
+I built the VNC connection flow and touch controls. [50K+ downloads on Google Play ↗](https://play.google.com/store/apps/details?id=org.termuxstudio.vncviewer)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-recorder.svg">
