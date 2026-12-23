@@ -30,16 +30,16 @@
 
 I built the VNC connection flow and touch controls. [50K+ downloads on Google Play ↗](https://play.google.com/store/apps/details?id=org.termuxstudio.vncviewer)
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-recorder.svg">
-  <img src="./assets/mission-recorder.svg" width="100%" alt="3HRecorder">
-</picture>
+<p>
+  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/3hrecorder" title="View project and screenshots">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-recorder.svg">
+      <img src="./assets/mission-recorder.svg" width="100%" alt="3HRecorder">
+    </picture>
+  </a>
+</p>
 
-**3HRecorder** · Team lead & developer
-
-I built screen recording, editing and background MP4/GIF export. I integrated Whisper.cpp so users can generate, edit and export subtitles offline.
-
-[Repository](https://github.com/duyhoang17930/XRecorder) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/3hrecorder)
+I led the team and built the recorder, editor and offline subtitling tools. [Source ↗](https://github.com/duyhoang17930/XRecorder)
 
 <details>
   <summary><strong>Flutter · DocumentApp, SafeBite, Authenticator &amp; Follower Reports</strong></summary>
