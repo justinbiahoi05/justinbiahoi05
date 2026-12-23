@@ -131,16 +131,16 @@ I wrote the JavaFX client and TCP server for file sharing, version history and l
 
 I led the team and built plant disease detection with ESP32-CAM and YOLO. [Source ↗](https://github.com/phanpdat/smart_farm)
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-trash.svg">
-  <img src="./assets/mission-trash.svg" width="100%" alt="Smart Trash">
-</picture>
+<p>
+  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/smart-trash" title="View project and screenshots">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-trash.svg">
+      <img src="./assets/mission-trash.svg" width="100%" alt="Smart Trash">
+    </picture>
+  </a>
+</p>
 
-**Smart Trash** · Team lead & embedded AI developer
-
-I integrated the ESP32 hardware and camera with a YOLO server to classify waste for sorting.
-
-[Repository](https://github.com/justinbiahoi05/Smart_Trash) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/smart-trash)
+I led the team and integrated ESP32 cameras with YOLO to sort waste. [Source ↗](https://github.com/justinbiahoi05/Smart_Trash)
 
 </details>
 
