@@ -66,16 +66,16 @@ I developed the Tools and Templates sections for editing files and starting new 
 
 I led the team and built the Flutter app, including ingredient scanning and offline classification. [Source ↗](https://github.com/justinbiahoi05/SafeBite)
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-authenticator.svg">
-  <img src="./assets/mission-authenticator.svg" width="100%" alt="Authenticator">
-</picture>
+<p>
+  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/authenticator" title="View project and screenshots">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-authenticator.svg">
+      <img src="./assets/mission-authenticator.svg" width="100%" alt="Authenticator">
+    </picture>
+  </a>
+</p>
 
-**Authenticator** · Flutter UI developer
-
-I built the PIN setup, one-time code and password settings screens, keeping each account next to its code.
-
-[Repository](https://github.com/duyhoang17930/authenticator) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/authenticator)
+I built the Flutter UI for PIN setup, one-time codes and password settings. [Source ↗](https://github.com/duyhoang17930/authenticator)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-reports.svg">
