@@ -44,16 +44,16 @@ I led the team and built the recorder, editor and offline subtitling tools. [Sou
 <details>
   <summary><strong>Flutter · DocumentApp, SafeBite, Authenticator &amp; Follower Reports</strong></summary>
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-documents.svg">
-  <img src="./assets/mission-documents.svg" width="100%" alt="DocumentApp">
-</picture>
+<p>
+  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/document-app" title="View project and screenshots">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-documents.svg">
+      <img src="./assets/mission-documents.svg" width="100%" alt="DocumentApp">
+    </picture>
+  </a>
+</p>
 
-**DocumentApp** · Flutter developer
-
-I worked on **Tools** and **Templates**, where users pick an action for an existing document or start a new one from a template.
-
-[Repository](https://github.com/duyhoang17930/document_app) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/document-app)
+I developed the Tools and Templates sections for editing files and starting new documents. [Source ↗](https://github.com/duyhoang17930/document_app)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-safebite.svg">
