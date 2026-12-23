@@ -1,7 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 96" width="1200" height="96" role="img" aria-label="Mission 03: remote connectivity">
-    <rect x="1" y="1" width="1198" height="94" rx="12" fill="#080E1C" stroke="#263550" stroke-width="2"/>
-    <circle cx="62" cy="48" r="27" fill="none" stroke="#3FFFE6" stroke-opacity="0.35"/>
-    <g font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace"><text x="62" y="58" font-size="28" fill="#3FFFE6" text-anchor="middle">03</text><text x="116" y="57" font-size="25" fill="#CAD5E8" letter-spacing="3">REMOTE CONNECTIVITY</text></g>
-    <path d="M700 48h160l40-20 48 40h40" fill="none" stroke="#263550"/>
-    <g fill="none" stroke="#A78BFA" stroke-width="2"><rect x="1024" y="24" width="62" height="42" rx="4"/><rect x="1090" y="40" width="22" height="36" rx="3"/><path d="M1044 76h24m-12-10v10M1082 36l12-8"/></g>
-  </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 128" width="840" height="128" role="img" aria-labelledby="title desc" color="#59F2EB">
+  <title id="title">01 · VNC Viewer</title><desc id="desc">Remote desktop control</desc>
+  <defs>
+    <linearGradient id="tint" x2="1" y2="1"><stop stop-color="#59F2EB"/><stop offset="1" stop-color="#59F2EB" stop-opacity=".58"/></linearGradient>
+    <linearGradient id="screen" x2=".7" y2="1"><stop stop-color="#59F2EB"/><stop offset="1" stop-color="#4257A8"/></linearGradient>
+    <radialGradient id="sky" cx=".79" cy=".47" r=".59"><stop stop-color="#59F2EB" stop-opacity=".26"/><stop offset="1" stop-color="#253662" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.85" fill="#B0CBFF"/></pattern>
+  </defs>
+  <rect x="1" y="1" width="838" height="126" rx="12" fill="#080F21" stroke="#263550" stroke-width="1.6"/>
+  <rect x="2" y="2" width="836" height="124" rx="11" fill="url(#sky)" stroke="none" stroke-width="1.6"/>
+  <g opacity=".23"><rect x="413" y="3" width="424" height="122" rx="10" fill="url(#dots)" stroke="none" stroke-width="1.6"/></g>
+  <g font-family="'Segoe UI', system-ui, sans-serif">
+    <path d="M31 23h20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="64" y="29" fill="#59F2EB" font-size="16" font-weight="600" letter-spacing="2">01 / ANDROID</text>
+    <text x="28" y="76" fill="#F2F7FF" font-size="39" font-weight="650" letter-spacing="-1.3">VNC Viewer</text>
+    <text x="31" y="108" fill="#C2D1E9" font-size="20">Remote desktop control</text>
+  </g>
+  <g transform="translate(560 0) scale(.666667)"><g transform="translate(150 96)">
+  <circle r="82" stroke="currentColor" fill="none" opacity=".16"/>
+  <ellipse rx="149" ry="57" transform="rotate(-17)" stroke="currentColor" fill="none" opacity=".28"/>
+  <ellipse rx="149" ry="57" transform="rotate(17)" stroke="currentColor" fill="none" opacity=".12"/>
+</g><rect x="35" y="25" width="186" height="119" rx="10" fill="#0B1429" stroke="currentColor" stroke-width="1.6"/>
+    <rect x="42" y="32" width="172" height="96" rx="5" fill="url(#screen)" stroke="none" stroke-width="1.6"/><circle cx="53" cy="42" r="2.5" fill="#FF929B"/><circle cx="62" cy="42" r="2.5" fill="#FFD18D"/><circle cx="71" cy="42" r="2.5" fill="#75F4CE"/>
+    <path fill="#1E2F62" d="M42 112l44-40 27 21 30-31 71 49v17H42Z"/>
+    <path fill="#131E42" d="M42 115l35-18 34 14 48-21 55 22v16H42Z"/>
+    <circle cx="128" cy="136" r="2.5" fill="currentColor"/><path d="M111 145l-3 16h40l-3-16M91 162h74" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;32 -21;32 -21;7 13;0 0" dur="8s" repeatCount="indefinite"/>
+      <path d="M106 65l4 25 6-7 7 10 5-4-7-10 9-3Z" fill="#F9FCFF" stroke="#223257" stroke-width="1.6"/>
+    </g>
+    <rect x="201" y="58" width="57" height="111" rx="10" fill="#0B1429" stroke="currentColor" stroke-width="1.6"/><rect x="206" y="64" width="47" height="99" rx="6" fill="url(#screen)" stroke="none" stroke-width="1.6"/>
+    <path d="M223 68h13M223 158h13" fill="none" stroke="#0B1429" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="210" y="89" width="39" height="29" rx="3" fill="#0B1429" stroke="none" stroke-width="1.6"/><path d="M216 97h17m-17 6h26m-26 6h12" fill="none" stroke="#F2F7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="229" cy="139" r="8" fill="currentColor"/><path d="M226 139h6m-3-3v6" fill="none" stroke="#0B1429" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M147 102C175 102 167 70 200 70" fill="none" stroke="#E6FFFF" stroke-width="3" stroke-dasharray="3 8">
+      <animate attributeName="stroke-dashoffset" values="0;-44" dur="3s" repeatCount="indefinite"/>
+    </path></g>
+</svg>
