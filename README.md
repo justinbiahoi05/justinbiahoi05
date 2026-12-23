@@ -93,16 +93,16 @@ I built the Flutter screens that link follower counts to individual accounts. [S
 <details>
   <summary><strong>Web &amp; networking · News Aggregator, File Storage</strong></summary>
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-news.svg">
-  <img src="./assets/mission-news.svg" width="100%" alt="News Aggregator">
-</picture>
+<p>
+  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/news-aggregator" title="View project and screenshots">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-news.svg">
+      <img src="./assets/mission-news.svg" width="100%" alt="News Aggregator">
+    </picture>
+  </a>
+</p>
 
-**News Aggregator** · Full-stack developer
-
-I built the Java web app, from scheduled Jsoup crawlers and MySQL storage to topic feeds in JSP.
-
-[Repository](https://github.com/justinbiahoi05/NewsAggregator-Project) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/news-aggregator)
+I built the Java web app, from scheduled news collection to topic feeds. [Source ↗](https://github.com/justinbiahoi05/NewsAggregator-Project)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-storage.svg">
