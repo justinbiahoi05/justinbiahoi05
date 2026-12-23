@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
+import { projectBanners } from './project-banners.mjs';
 import { fillSvg, svgFields, slotProblems } from './vendor/fill-core.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,8 +44,8 @@ function fill(svg, data) {
 // SMIL cannot reliably be paused with CSS. Supply truly animation-free images
 // through README <picture> media selection, instead of a cosmetic pause rule.
 function still(svg) {
-  return svg.replace(/<animateMotion\b[^>]*>[\s\S]*?<\/animateMotion>/g, '')
-    .replace(/<animate(?:Transform|Motion)?\b[^>]*\/\s*>/g, '');
+  return svg.replace(/<animate(?:Transform|Motion)?\b[^>]*\/\s*>/g, '')
+    .replace(/<animateMotion\b[^>]*>[\s\S]*?<\/animateMotion>/g, '');
 }
 
 function write(name, svg) {
@@ -107,7 +108,7 @@ const nodeLabels = `<g font-family="${mono}" font-size="16" fill="#CAD5E8">
 </g>`;
 const profilePanel = (x, y, width) => `<g transform="translate(${x},${y})" font-family="${mono}">
   <rect x="0" y="0" width="${width}" height="300" rx="12" fill="#0D1628" stroke="#263550"/>
-  ${text(24, 35, 14, '01 / ENGINEER PROFILE', '#3FFFE6', 'letter-spacing="2"')}
+  ${text(24, 35, 14, '03 / ENGINEER PROFILE', '#3FFFE6', 'letter-spacing="2"')}
   <g font-family="${sans}">${slot(24, 80, 32, 'name', 20, '#EDF4FF', 'font-weight="650"')}</g>
   ${slot(24, 110, 15, 'role', 31, '#A78BFA')}
   <path d="M24 130H${width - 24}" stroke="#263550"/>
@@ -133,7 +134,7 @@ let sphere = read('tech-sphere.svg').replaceAll('#040614', '#080E1C')
 const left = sphere.indexOf('<!-- Side panel — left -->');
 const right = sphere.indexOf('<!-- Sphere — right -->');
 const intro = `<g transform="translate(60,55)" font-family="${mono}">
-  ${text(0, 0, 14, '02 / TECHNOLOGY ORBIT', '#3FFFE6', 'letter-spacing="2"')}
+  ${text(0, 0, 14, '04 / TECHNOLOGY ORBIT', '#3FFFE6', 'letter-spacing="2"')}
   <g font-family="${sans}">${slot(0, 58, 40, 'name', 20, '#EDF4FF', 'font-weight="650"')}</g>
   ${slot(0, 91, 16, 'role', 37, '#A78BFA')}
   <path d="M0 115H420" stroke="#263550"/>
@@ -172,20 +173,9 @@ const compactSphere = sphere.replace('viewBox="0 0 1200 420" width="1200" height
   .replace('width="1198" height="418"', 'width="1198" height="398"');
 variants('tech-sphere', roundedPanel(compactSphere, 'ts-canvas'), roundedPanel(sphereMobile, 'ts-canvas'));
 
-// Static mission panels echo the neural paths and orbital geometry. Project
-// names, contributions, and links live in the surrounding accessible HTML.
-for (const [number, name, label, shape] of [
-  ['01', 'storage', 'NETWORK SYSTEMS', '<ellipse cx="1070" cy="30" rx="38" ry="12"/><path d="M1032 30v38c0 16 76 16 76 0V30M1032 49c0 16 76 16 76 0"/>'],
-  ['02', 'recorder', 'MOBILE + MULTIMEDIA', '<circle cx="1070" cy="48" r="30"/><path d="m1062 33 23 15-23 15ZM996 48h24m100 0h24"/>'],
-  ['03', 'vnc', 'REMOTE CONNECTIVITY', '<rect x="1024" y="24" width="62" height="42" rx="4"/><rect x="1090" y="40" width="22" height="36" rx="3"/><path d="M1044 76h24m-12-10v10M1082 36l12-8"/>'],
-  ['04', 'news', 'BACKEND PIPELINES', '<rect x="1008" y="30" width="30" height="36" rx="4"/><rect x="1060" y="30" width="30" height="36" rx="4"/><path d="M1038 48h22m30 0h26m-9-7 9 7-9 7"/>']
-]) {
-  write(`mission-${name}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 96" width="1200" height="96" role="img" aria-label="Mission ${number}: ${label.toLowerCase()}">
-    <rect x="1" y="1" width="1198" height="94" rx="12" fill="#080E1C" stroke="#263550" stroke-width="2"/>
-    <circle cx="62" cy="48" r="27" fill="none" stroke="#3FFFE6" stroke-opacity="0.35"/>
-    <g font-family="${mono}">${text(62, 58, 28, number, '#3FFFE6', 'text-anchor="middle"')}${text(116, 57, 25, label, '#CAD5E8', 'letter-spacing="3"')}</g>
-    <path d="M700 48h160l40-20 48 40h40" fill="none" stroke="#263550"/>
-    <g fill="none" stroke="#A78BFA" stroke-width="2">${shape}</g>
-  </svg>`);
+const banners = projectBanners();
+for (const [name, svg] of banners) {
+  write(`${name}.svg`, svg);
+  write(`still/${name}.svg`, still(svg));
 }
-console.log('Built 3 adapted template families (desktop, mobile, reduced motion) and 4 mission panels.');
+console.log(`Built 3 responsive template families and ${banners.length} project banners with reduced-motion variants.`);
