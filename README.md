@@ -104,16 +104,16 @@ I built the Flutter screens that link follower counts to individual accounts. [S
 
 I built the Java web app, from scheduled news collection to topic feeds. [Source ↗](https://github.com/justinbiahoi05/NewsAggregator-Project)
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-storage.svg">
-  <img src="./assets/mission-storage.svg" width="100%" alt="File Storage &amp; Sharing">
-</picture>
+<p>
+  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/file-storage" title="View project and screenshots">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-storage.svg">
+      <img src="./assets/mission-storage.svg" width="100%" alt="File Storage &amp; Sharing">
+    </picture>
+  </a>
+</p>
 
-**File Storage & Sharing** · Sole software developer on a team project
-
-I wrote the JavaFX client, multithreaded server and TCP protocol for shared files, version rollback and locking.
-
-[Repository](https://github.com/justinbiahoi05/file-storage-socket) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/file-storage)
+I wrote the JavaFX client and TCP server for file sharing, version history and locking. [Source ↗](https://github.com/justinbiahoi05/file-storage-socket)
 
 </details>
 
