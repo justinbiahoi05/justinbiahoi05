@@ -8,21 +8,13 @@
 </p>
 
 <p align="center">
-  <strong>Flutter &amp; Android developer · Software Engineering at DUT</strong><br>
-  <a href="https://danghoanghuy-portfolio.vercel.app/en">Portfolio</a> ·
-  <a href="https://danghoanghuy-portfolio.vercel.app/vi">Tiếng Việt</a> ·
-  <a href="https://danghoanghuy-portfolio.vercel.app/resume.pdf">Resume</a> ·
-  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=danghoangdanghoang2018@gmail.com">Email</a>
+  I build <strong>Flutter and Android apps</strong> for remote access, screen recording and offline transcription.
 </p>
 
-I build apps that let people control a PC from a phone, record their screen and generate subtitles offline.
-
 <p align="center">
-  <a href="#01--projects">Projects</a> ·
-  <a href="#02--experience">Experience</a> ·
-  <a href="#03--engineer-profile">Education</a> ·
-  <a href="#04--technology-orbit">Skills</a> ·
-  <a href="#05--contribution-arcade">Contributions</a>
+  <a href="https://danghoanghuy-portfolio.vercel.app/en"><img src="./assets/link-portfolio.svg" width="102" alt="Portfolio"></a>
+  <a href="https://danghoanghuy-portfolio.vercel.app/resume.pdf"><img src="./assets/link-resume.svg" width="94" alt="Resume"></a>
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=danghoangdanghoang2018@gmail.com"><img src="./assets/link-email.svg" width="78" alt="Email"></a>
 </p>
 
 ## 01 / Projects
