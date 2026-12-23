@@ -57,6 +57,8 @@ def main():
     record("Unresolved template placeholders", "FAIL" if bad else "PASS", bad or "No sample identities or unfilled fields in published content")
 
     svg_errors, static_errors = [], []
+    animated = set()
+    stills = set()
     files = list((ROOT / "assets").rglob("*.svg"))
     for path in files:
         try:
@@ -65,6 +67,8 @@ def main():
             assert xml.get("viewBox"), "Missing viewBox"
             ids = [e.get("id") for e in xml.iter() if e.get("id")]
             assert len(ids) == len(set(ids)), "Duplicate SVG IDs"
+            if path.parent.name == "still":
+                stills.add(path.name)
             for e in xml.iter():
                 assert e.tag not in {SVG + "script", SVG + "foreignObject", SVG + "image"}, "External or executable SVG content"
                 for key, value in e.attrib.items():
@@ -73,12 +77,31 @@ def main():
                         assert value.startswith("#"), "External SVG reference"
                         refs.append(value[1:])
                     assert all(ref in ids for ref in refs), f"Missing internal reference: {refs}"
-                if path.parent.name == "still" and e.tag in {SVG + "animate", SVG + "animateTransform", SVG + "animateMotion"}:
-                    static_errors.append(str(path.relative_to(ROOT)))
+                if e.tag in {SVG + "animate", SVG + "animateTransform", SVG + "animateMotion"}:
+                    if path.parent.name == "still":
+                        static_errors.append(str(path.relative_to(ROOT)))
+                    else:
+                        animated.add(path.name)
         except (AssertionError, ET.ParseError) as exc:
             svg_errors.append(f"{path.relative_to(ROOT)}: {exc}")
     record("SVG XML, IDs and self-contained references", "FAIL" if svg_errors else "PASS", svg_errors or f"{len(files)} valid assets")
-    record("Reduced-motion assets", "FAIL" if static_errors else "PASS", static_errors or "6 static variants have no SMIL animations")
+    record("Reduced-motion assets", "FAIL" if static_errors else "PASS", static_errors or f"{len(stills)} static variants have no SMIL animations")
+
+    # Keep project artwork paired and in sync with the visible project order.
+    names = re.findall(r'<img src="\./assets/(mission-[a-z-]+\.svg)"', readme)
+    variants = re.findall(r'<source media="\(prefers-reduced-motion: reduce\)" srcset="\./assets/still/(mission-[a-z-]+\.svg)"', readme)
+    expected = {path.name for path in (ROOT / "assets").glob("mission-*.svg")}
+    project_errors = []
+    if names != variants or len(names) != len(expected) or set(names) != expected or not names:
+        project_errors.append("Check project banners and their reduced-motion sources")
+    for index, name in enumerate(names, 1):
+        if name not in animated or name not in stills:
+            project_errors.append(f"{name} needs an animation and a still")
+        for folder in ["assets", "assets/still"]:
+            path = ROOT / folder / name
+            if path.is_file() and f'<title id="title">{index:02d} · ' not in path.read_text(encoding="utf-8"):
+                project_errors.append(f"Unexpected project order in {folder}/{name}")
+    record("Project artwork", "FAIL" if project_errors else "PASS", project_errors or f"{len(names)} ordered animation and still pairs")
     try:
         import yaml
         wf = yaml.load((ROOT / ".github/workflows/pacman.yml").read_text(), Loader=yaml.BaseLoader)
