@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="78" height="34" viewBox="0 0 78 34" role="img" aria-label="Email">
+  <rect x=".5" y=".5" width="77" height="33" rx="8" fill="#101C31" stroke="#354760"/>
+  <path d="M2 4h16v12H2ZM2 5l8 6 8-6" transform="translate(10 9) scale(.8)" fill="none" stroke="#8FDFEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="22" text-anchor="middle" fill="#F0F6FF" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">Email</text>
+</svg>
