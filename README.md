@@ -55,16 +55,16 @@ I led the team and built the recorder, editor and offline subtitling tools. [Sou
 
 I developed the Tools and Templates sections for editing files and starting new documents. [Source ↗](https://github.com/duyhoang17930/document_app)
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-safebite.svg">
-  <img src="./assets/mission-safebite.svg" width="100%" alt="SafeBite">
-</picture>
+<p>
+  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/safebite" title="View project and screenshots">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-safebite.svg">
+      <img src="./assets/mission-safebite.svg" width="100%" alt="SafeBite">
+    </picture>
+  </a>
+</p>
 
-**SafeBite** · Team lead & sole software developer
-
-I built and tested the Flutter app, connected the camera to ingredient analysis and added an on-device TFLite fallback.
-
-[Repository](https://github.com/justinbiahoi05/SafeBite) · [Case study and gallery](https://danghoanghuy-portfolio.vercel.app/en/projects/safebite)
+I led the team and built the Flutter app, including ingredient scanning and offline classification. [Source ↗](https://github.com/justinbiahoi05/SafeBite)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-authenticator.svg">
