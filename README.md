@@ -42,7 +42,7 @@ I built the VNC connection flow and touch controls. [50K+ downloads on Google Pl
 I led the team and built the recorder, editor and offline subtitling tools. [Source ↗](https://github.com/duyhoang17930/XRecorder)
 
 <details>
-  <summary><strong>Flutter · DocumentApp, SafeBite, Authenticator &amp; Follower Reports</strong></summary>
+  <summary><strong>Flutter apps</strong> &nbsp; <sub>4 projects</sub></summary>
 
 <p>
   <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/document-app" title="View project and screenshots">
@@ -91,7 +91,7 @@ I built the Flutter screens that link follower counts to individual accounts. [S
 </details>
 
 <details>
-  <summary><strong>Web &amp; networking · News Aggregator, File Storage</strong></summary>
+  <summary><strong>Web &amp; networking</strong> &nbsp; <sub>2 projects</sub></summary>
 
 <p>
   <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/news-aggregator" title="View project and screenshots">
@@ -118,7 +118,7 @@ I wrote the JavaFX client and TCP server for file sharing, version history and l
 </details>
 
 <details>
-  <summary><strong>IoT · Smart Farm, Smart Trash</strong></summary>
+  <summary><strong>IoT</strong> &nbsp; <sub>2 projects</sub></summary>
 
 <p>
   <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/smart-farm" title="View project and screenshots">
@@ -144,7 +144,7 @@ I led the team and integrated ESP32 cameras with YOLO to sort waste. [Source ↗
 
 </details>
 
-[Browse all 10 projects →](https://danghoanghuy-portfolio.vercel.app/en/projects)
+[All projects and screenshots →](https://danghoanghuy-portfolio.vercel.app/en/projects)
 
 ## 02 / Experience
 
