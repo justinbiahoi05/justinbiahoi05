@@ -1,0 +1,150 @@
+{
+  "new-year": {
+    "label": "New Year",
+    "greeting": "A fresh start. A bright spark.",
+    "annual": [
+      "12-29",
+      "01-03"
+    ]
+  },
+  "tet": {
+    "label": "Tết · Lunar New Year",
+    "greeting": "Spring in bloom. Peace at home.",
+    "windows": [
+      [
+        "2026-02-10",
+        "2026-02-23"
+      ],
+      [
+        "2027-01-30",
+        "2027-02-12"
+      ],
+      [
+        "2028-01-19",
+        "2028-02-01"
+      ],
+      [
+        "2029-02-06",
+        "2029-02-19"
+      ],
+      [
+        "2030-01-26",
+        "2030-02-08"
+      ],
+      [
+        "2031-01-16",
+        "2031-01-29"
+      ],
+      [
+        "2032-02-04",
+        "2032-02-17"
+      ],
+      [
+        "2033-01-24",
+        "2033-02-06"
+      ],
+      [
+        "2034-02-12",
+        "2034-02-25"
+      ],
+      [
+        "2035-02-01",
+        "2035-02-14"
+      ],
+      [
+        "2036-01-21",
+        "2036-02-03"
+      ]
+    ]
+  },
+  "valentine": {
+    "label": "Valentine’s Day",
+    "greeting": "A little love, sent your way.",
+    "annual": [
+      "02-13",
+      "02-14"
+    ]
+  },
+  "reunification": {
+    "label": "30 April · 1 May",
+    "greeting": "Grateful for peace. Free to create.",
+    "annual": [
+      "04-30",
+      "05-01"
+    ]
+  },
+  "national-day": {
+    "label": "Vietnam’s National Day",
+    "greeting": "One flag. Countless stories.",
+    "annual": [
+      "09-01",
+      "09-02"
+    ]
+  },
+  "mid-autumn": {
+    "label": "Mid-Autumn Festival",
+    "greeting": "Full moon. Full hearts.",
+    "windows": [
+      [
+        "2026-09-22",
+        "2026-09-25"
+      ],
+      [
+        "2027-09-12",
+        "2027-09-15"
+      ],
+      [
+        "2028-09-30",
+        "2028-10-03"
+      ],
+      [
+        "2029-09-19",
+        "2029-09-22"
+      ],
+      [
+        "2030-09-09",
+        "2030-09-12"
+      ],
+      [
+        "2031-09-28",
+        "2031-10-01"
+      ],
+      [
+        "2032-09-16",
+        "2032-09-19"
+      ],
+      [
+        "2033-09-05",
+        "2033-09-08"
+      ],
+      [
+        "2034-09-23",
+        "2034-09-26"
+      ],
+      [
+        "2035-09-13",
+        "2035-09-16"
+      ],
+      [
+        "2036-10-01",
+        "2036-10-04"
+      ]
+    ]
+  },
+  "halloween": {
+    "label": "Halloween",
+    "greeting": "A little mischief. A lot of magic.",
+    "annual": [
+      "10-28",
+      "10-31"
+    ]
+  },
+  "christmas": {
+    "label": "Christmas",
+    "greeting": "Warm lights. Quiet joys.",
+    "annual": [
+      "12-20",
+      "12-26"
+    ]
+  }
+}
