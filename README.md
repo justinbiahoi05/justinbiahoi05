@@ -1,9 +1,9 @@
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/still/mobile-aurora-veil.svg">
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/aurora-veil.svg">
-    <source media="(max-width: 600px)" srcset="./assets/mobile/aurora-veil.svg">
-    <img src="./assets/aurora-veil.svg" width="100%" alt="Dang Hoang Huy - Software Engineering Student | Software Developer, Da Nang, Vietnam. Cyan and violet aurora above a mountain horizon.">
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/holidays/still/mobile-new-year.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/holidays/still/new-year.svg">
+    <source media="(max-width: 600px)" srcset="./assets/holidays/mobile-new-year.svg">
+    <img src="./assets/holidays/new-year.svg" width="100%" alt="Dang Hoang Huy - Software Engineering Student | Software Developer, Da Nang, Vietnam. New Year. A fresh start. A bright spark.">
   </picture>
 </p>
 
