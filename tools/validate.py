@@ -11,7 +11,7 @@ results = []
 
 def record(name, status, details):
     results.append(dict(check=name, status=status, details=details))
-    print(f"{status}: {name} — {details}")
+    print(f"{status}: {name} - {details}")
 
 
 class ProfileHTML(HTMLParser):
@@ -36,7 +36,9 @@ class ProfileHTML(HTMLParser):
                     self.paths.append(value)
                 elif value.startswith("https://"):
                     self.external.append(value)
-        if tag == "img" and not attr.get("alt"):
+        # The small contact icons share links with their text labels.
+        decorative = attr.get("src") in {f"./assets/pixels/{name}.svg" for name in ("portfolio", "resume", "email")}
+        if tag == "img" and ("alt" not in attr or (not decorative and not attr["alt"])):
             self.errors.append("Image missing meaningful alt text")
 
     def handle_endtag(self, tag):

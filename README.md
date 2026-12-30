@@ -5,15 +5,9 @@
 </picture>
 </p>
 
-<p align="center">
-  I build <strong>Flutter and Android apps</strong> for remote access, screen recording and offline transcription.
-</p>
+**Hi, I’m Huy.** I’m a software engineering student in Da Nang. I build **Flutter and Android apps**, and I like seeing how much I can get a phone to do in airplane mode.
 
-<p align="center">
-  <a href="https://danghoanghuy-portfolio.vercel.app/en"><img src="./assets/link-portfolio.svg" width="102" alt="Portfolio"></a>
-  <a href="https://danghoanghuy-portfolio.vercel.app/resume.pdf"><img src="./assets/link-resume.svg" width="94" alt="Resume"></a>
-  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=danghoangdanghoang2018@gmail.com"><img src="./assets/link-email.svg" width="78" alt="Email"></a>
-</p>
+<a href="https://danghoanghuy-portfolio.vercel.app/en"><img src="./assets/pixels/portfolio.svg" width="20" alt=""> Portfolio</a> &nbsp; &nbsp; <a href="https://danghoanghuy-portfolio.vercel.app/resume.pdf"><img src="./assets/pixels/resume.svg" width="20" alt=""> Résumé</a> &nbsp; &nbsp; <a href="mailto:danghoangdanghoang2018@gmail.com"><img src="./assets/pixels/email.svg" width="20" alt=""> Email</a>
 
 ## 01 / Projects
 
