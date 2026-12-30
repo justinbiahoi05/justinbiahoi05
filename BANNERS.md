@@ -1,6 +1,8 @@
 # Profile banners
 
-The [profile](https://github.com/justinbiahoi05) uses the original [Aurora Veil](./assets/aurora-veil.svg) between holidays. The dates below follow Vietnam time, including the first and last day. Tết takes priority when it overlaps Valentine's Day.
+The [desktop](./assets/han-river.svg) and [mobile](./assets/mobile/han-river.svg) scenes show Dragon Bridge in the morning (05:00), afternoon (12:00) and at night (18:00), in Vietnam time. Decorations change with the Vietnamese holiday calendar. Motion is enabled only when the viewer allows it.
+
+The gallery below preserves the previous portfolio illustrations and shows the dates used by the new pixel art. Both endpoints follow Vietnam time. Tết takes priority over Valentine’s Day.
 
 ## New Year
 
@@ -26,7 +28,7 @@ Seven days before Tết through the seventh day of the lunar year · [Mobile](./
 
 ## Valentine’s Day
 
-February 13–14 · [Mobile](./assets/holidays/mobile-valentine.svg) · [Still](./assets/holidays/still/valentine.svg)
+February 13-14 · [Mobile](./assets/holidays/mobile-valentine.svg) · [Still](./assets/holidays/still/valentine.svg)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/holidays/still/mobile-valentine.svg">
@@ -48,7 +50,7 @@ April 30 through May 1 · [Mobile](./assets/holidays/mobile-reunification.svg) �
 
 ## Vietnam’s National Day
 
-September 1–2 · [Mobile](./assets/holidays/mobile-national-day.svg) · [Still](./assets/holidays/still/national-day.svg)
+September 1-2 · [Mobile](./assets/holidays/mobile-national-day.svg) · [Still](./assets/holidays/still/national-day.svg)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/holidays/still/mobile-national-day.svg">
@@ -70,7 +72,7 @@ Three days before the festival through the festival evening · [Mobile](./assets
 
 ## Halloween
 
-October 28–31 · [Mobile](./assets/holidays/mobile-halloween.svg) · [Still](./assets/holidays/still/halloween.svg)
+October 28-31 · [Mobile](./assets/holidays/mobile-halloween.svg) · [Still](./assets/holidays/still/halloween.svg)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/holidays/still/mobile-halloween.svg">
@@ -81,7 +83,7 @@ October 28–31 · [Mobile](./assets/holidays/mobile-halloween.svg) · [Still](.
 
 ## Christmas
 
-December 20–26 · [Mobile](./assets/holidays/mobile-christmas.svg) · [Still](./assets/holidays/still/christmas.svg)
+December 20-26 · [Mobile](./assets/holidays/mobile-christmas.svg) · [Still](./assets/holidays/still/christmas.svg)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/holidays/still/mobile-christmas.svg">
@@ -92,10 +94,12 @@ December 20–26 · [Mobile](./assets/holidays/mobile-christmas.svg) · [Still](
 
 ## How it works
 
-[Seasonal profile banner](./.github/workflows/profile-banner.yml) checks the date at 00:03 and 01:27 in Vietnam. GitHub may queue scheduled runs. The second check also catches a missed first run. Use **Run workflow** on master to check the actual date manually. The job edits only the first README picture and the four New Year editions, and skips commits when nothing changed.
+[Seasonal profile banner](./.github/workflows/profile-banner.yml) checks for changes at 00:03, 05:03, 12:03 and 18:03 in Vietnam. A second check follows each transition 84 minutes later. GitHub may queue runs or cache the previous image. Use **Run workflow** on master to check the actual date manually. The job renders the two river images with [river.py](./tools/river.py) and updates the year in the four New Year gallery images. It skips commits when nothing changes. The README always uses the same two image paths.
+
+Run `python3 tools/preview.py` with markdown-it-py installed to build the offline preview. Choose the time and holiday independently in `docs/preview.html`. The HTML uses the latest locally fetched river lights graph or a saved public calendar from 31 December 2026.
 
 Run `python3 tools/test_profile_banner.py` to check switching without modifying the profile. Run `python3 tools/profile_banner.py` to apply today's selection locally.
 
 The [illustrations and calendar](https://github.com/justinbiahoi05/portfolio/tree/63d76bccdc1fa5c2e955d8623e29c79b19dbe644/src) come from my portfolio under its [MIT license](./licenses/portfolio-MIT.txt). The profile includes its own assets so the daily job needs no external calendar or rendering service.
 
-To refresh the exported artwork and dates, use Node 24 with a trusted local portfolio checkout and its dependencies installed. Run `node tools/build-holidays.mjs ../portfolio 2027` from this repository, replacing the last argument with the target New Year. The scheduled job updates the year during each New Year window. Extend [the lunar dates](https://github.com/justinbiahoi05/portfolio/blob/main/docs/seasonal-experience.md) in the portfolio before 2037 and regenerate. Gregorian holidays recur automatically.
+To refresh the archived portfolio illustrations and dates, use Node 24 with a trusted local portfolio checkout and its dependencies installed. Run `node tools/build-holidays.mjs ../portfolio 2027` from this repository, replacing the last argument with the target New Year. The scheduled job updates the year during each New Year window. Extend [the lunar dates](https://github.com/justinbiahoi05/portfolio/blob/main/docs/seasonal-experience.md) in the portfolio before 2037 and regenerate. Gregorian holidays recur automatically.
