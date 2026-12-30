@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="166" viewBox="0 0 96 83">
+<title>Firebase</title>
+<rect width="96" height="77" rx="7" fill="#ffe1d3"/>
+<g transform="translate(18 3) scale(3)" shape-rendering="crispEdges"><path fill="#ff9136" d="M6 1h1v1h-1ZM6 2h2v1h-2ZM6 3h3v1h-3ZM6 4h4v1h-4ZM5 5h4v1h-4ZM5 6h3v1h-3ZM5 7h2v1h-2ZM5 8h1v1h-1ZM4 9h1v1h-1Z"/>
+<path fill="#ffcb39" d="M13 2h1v1h-1ZM12 3h2v1h-2ZM11 4h3v1h-3ZM11 5h4v2h-4ZM10 7h5v1h-5ZM9 8h6v1h-6ZM8 9h8v1h-8ZM7 10h9v1h-9ZM6 11h10v1h-10ZM5 12h11v1h-11ZM6 13h8v1h-8ZM7 14h6v1h-6ZM9 15h2v1h-2Z"/>
+<path fill="#ea5c39" d="M9 5h2v1h-2ZM8 6h3v1h-3ZM7 7h3v1h-3ZM6 8h3v1h-3ZM5 9h3v1h-3ZM4 10h3v1h-3ZM4 11h2v1h-2ZM4 12h1v1h-1Z"/></g>
+<text x="48" y="66" text-anchor="middle" font-family="Consolas,monospace" font-weight="bold" font-size="14" fill="#171532">Firebase</text>
+</svg>
