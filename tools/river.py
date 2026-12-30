@@ -123,3 +123,132 @@ def skyline(p, rng, sun, water):
                         p.box(i, j, rng.choice([1, 2]), 1, rng.choice([GOLD, "#fa8780", "#eea0a2", "#a387c5"]))
             x += width + rng.randint(0, 2)
     p.box(0, water-2, w, 2, SHADOW)
+
+
+def bridge(p, rng, water):
+    # Head on the left, as viewed from across the river. Keep both ends inside the skyline, independent
+    # of the position of the sun. Each arch dips below the road at a pier.
+    compact = p.w < 300
+    deck = water - (9 if compact else 10)
+    if compact:
+        head, tail = 21, 224
+        spans = [(61, 105, 13), (115, 167, 16), (177, 209, 10)]
+        piers = [53, 110, 172, 214]
+    else:
+        head, tail = 43, 440
+        spans = [(116, 202, 21), (224, 328, 26), (348, 405, 15)]
+        piers = [96, 213, 338, 413]
+
+    amber, orange, gleam, edge = "#ffb225", "#ea6b17", "#fff28e", "#933843"
+    thickness = 3 if compact else 5
+
+    def spine(x, y):
+        p.box(x, y-1, 1, thickness+2, edge)
+        p.box(x, y, 1, thickness, orange)
+        p.box(x, y, 1, thickness-1, amber)
+        p.box(x, y, 1, 1, gleam)
+        if not compact:
+            p.box(x, y+2, 1, 1, "#cc581c")
+            p.box(x, y+3, 1, 1, GOLD)
+
+    for start, end, rise in spans:
+        for x in range(start, end+1):
+            t = (x-start)/(end-start)
+            y = deck-round(4*rise*t*(1-t))
+            if (x-start) % (4 if compact else 6) == 0:
+                p.box(x, y, 1, deck-y, "#a86161")
+                if .12 < t < .9:
+                    p.line(x, y, x+2, y-2, amber)
+                    p.box(x+2, y-2, 1, 1, gleam)
+            spine(x, y)
+
+    # Neck, horns, mane, eye, open jaws and beard.
+    length, rise = (28, 17) if compact else (48, 23)
+    for i in range(length+1):
+        y = deck-round(rise*(1-(i/length)**2))
+        if i%5 == 0 and i < length*.77:
+            p.line(head+i, y+1, head+i+5, y-2, amber)
+        spine(head+i, y)
+    palette = dict(o=orange, a=amber, h=gleam, b=edge, k=INK, w=LIGHT)
+    if compact:
+        face = """
+        .......hh...aha..
+        .....haaaaaoo....
+        .hh..aahaaaahaa..
+        haahaaawkaaooo...
+        aokaaaahaaaahhaa.
+        .baahaooooaaaao..
+        ..kkwkkwbaaoo....
+        .oaaaaaaaob.aa...
+        ..boaooabo...oa..
+        ....a.oa.oo......
+        """
+    else:
+        face = """
+        .............hhha.....hhha.....
+        ...........hhaaaaooaahaa.......
+        ..........haaaaaaaaaooo...hha..
+        ...hhh...haahoaaaaaaaahhaaa....
+        .hhaaahaahaahhhhaaaaaaaooo.....
+        haaaaaaaaahawwkhaaoaaaaahhhaaa.
+        aaokaaaaaaaawkkaaaaoaaaaaaaao..
+        baaoooaaahaaaaaaaooooaaaooo....
+        .boahaaahoooaaaaahhaooaahhaaa..
+        ...bwwbbbkkboooooaaaaaoo.......
+        ....kkkkkkwboaaaaaaoooaao......
+        ..haaaaaaaaooaooaaaa...oaa.....
+        .haaaaaaaaaoaaaob.ooaa...oo....
+        ..boaoooooaab.oaa...ooa........
+        ....aa.oaa.aa..oaa....o........
+        .....a..oa..aa...o.............
+        ..........a...o................
+        """
+    # A dark keyline keeps the gold face readable against the orange sky.
+    top = deck-rise-(3 if compact else 5)
+    outline = dict.fromkeys(palette, "#843049")
+    for dx, dy in [(0, -1), (-1, 0), (0, 1), (1, 0)]:
+        p.sprite(head-5+dx, top+dy, face, outline)
+    p.sprite(head-5, top, face, palette)
+
+    # The flared tail rises clear of the road beyond the last short arch.
+    length = 8 if compact else 14
+    for i in range(length+1):
+        y = deck-round((length+2)*sin(i*pi/(2*length)))
+        spine(tail-length+i, y)
+    fin = """
+        ..hh....hh..........
+        ...aa....aa..hhaa...
+        ...haaoo..aaoaa.....
+        ....haaaaooaaao.hhha
+        .....haaaaaaaooaa...
+        .....haaoaaaaoooo...
+        ....haaoboaaoaaahhaa
+        ...haaooo.baaaoo....
+        ..haaaoo...oaaaaa...
+        .haaaoo.....baaoaa..
+        haaaao.......boo.aa.
+        .oaao.........oo....
+    """
+    left, top = tail-9, deck-length-7
+    for dx, dy in [(0, -1), (-1, 0), (0, 1), (1, 0)]:
+        p.sprite(left+dx, top+dy, fin, outline)
+    p.sprite(left, top, fin, palette)
+
+    for x in piers:
+        radius = 3 if compact else 5
+        for j in range(5):
+            size = radius+5-j
+            p.box(x-size, deck+3+j, 2*size+1, 1, SHADOW)
+            p.box(x-size, deck+3+j, 2, 1, orange)
+            p.box(x+size-1, deck+3+j, 2, 1, amber)
+        p.box(x-radius, deck+6, 2*radius+1, water-deck-1, SHADOW)
+        p.box(x-radius, deck+6, radius, water-deck-2, "#925072")
+        p.box(x-radius-1, water+4, 2*radius+3, 1, INK)
+        for row in (6, 8, 11):
+            p.box(x-radius+(row%3), water+row, radius*2, 1, "#654070")
+    p.box(0, deck, p.w, 4, SHADOW)
+    p.box(0, deck+1, p.w, 1, "#eb6874")
+    for x in range(0, p.w, 9):
+        p.box(x, deck-2, 1, 2, "#a25771")
+        p.box(x, deck-2, 1, 1, LIGHT)
+        p.box(x, deck+1, rng.randint(1, 3), 1, LIGHT)
