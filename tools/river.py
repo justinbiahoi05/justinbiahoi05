@@ -737,3 +737,52 @@ def seasonal(p, sky, key, sun, high):
         star(p, 28, p.h-71+shift, 3, GOLD)
         for dx in range(8, p.w, 27):
             star(sky, dx, (dx*11) % 14+3, 1)
+
+
+def sky_colors(key, time):
+    base = {
+        "morning": ("#3373aa", "#5caccc", "#99dae2", "#ffe4a6"),
+        "afternoon": ("#30235d", "#704483", "#dc6b89", "#ffb578"),
+        "night": ("#10112e", "#202054", "#393879", "#654484"),
+    }[time]
+    hues = {
+        "new-year": ("#252273", "#964584"),
+        "mid-autumn": ("#302169", "#7179bb"),
+        "tet": ("#831a47", "#ef6043"),
+        "reunification": ("#185c87", "#ffb16d"),
+        "national-day": ("#a42637", "#e78944"),
+        "halloween": ("#260e3a", "#d15232"),
+        "christmas": ("#123665", "#40a196"),
+        "valentine": ("#912958", "#ec708e"),
+    }
+    if not key:
+        return base
+    first, last = hues[key]
+    if time == "morning":
+        return base[0], base[1], last, base[3]
+    if time == "night":
+        return base[0], base[1], first, last
+    return first, base[1], last, base[3]
+
+
+def tint(scene, time):
+    # Keep the warm bridge and the cat distinct as the distant scenery changes.
+    palette = {
+        "#ffdd91": ("#ffedc8", "#935381"), "#f28988": ("#78cad8", "#493b86"),
+        "#9f548e": ("#66a3c6", "#252353"), "#473a77": ("#487baa", "#17163e"),
+        "#fa9489": ("#ffeac9", "#514687"), "#ffcc94": ("#fff6db", "#7660a1"),
+        "#ffab86": ("#fff9dd", "#615593"), "#c27490": ("#87adbd", "#393469"),
+        "#965889": ("#698db1", "#2a2859"), "#784885": ("#536e9b", "#23224f"),
+        "#ad5980": ("#8386a6", "#484074"), "#43336b": ("#3c5081", "#1b1b43"),
+        "#684075": ("#6573a2", "#383064"), "#6f4685": ("#5884ad", "#38336b"),
+        "#b66696": ("#7cb9d4", "#403477"), "#764d98": ("#4379a1", "#2a265e"),
+        "#d47491": ("#9ad3de", "#544487"), "#fa8a7b": ("#aee4e1", "#7c73af"),
+        "#ffc67b": ("#ffdf91", "#a399cf"), "#ffae74": ("#ffedb8", "#827db7"),
+        "#ffb478": ("#ffd184", "#777ac1"), "#ffdc89": ("#ffdf8e", "#bcc6fa"),
+        "#fff4bb": ("#fff8d7", "#f1f3ff"), "#fff6d6": ("#172451", "#fff6d6"),
+        "#50295a": ("#c8eeef", "#50295a"), "#ad5171": ("#a8dbe3", "#ad5171"),
+    }
+    if time != "afternoon":
+        for color, pair in palette.items():
+            scene = scene.replace(color, pair[time == "night"])
+    return scene
