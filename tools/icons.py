@@ -144,8 +144,16 @@ def news(p):
     p.box(8, 27, 21, 2, SHADOW)
 
 
+def storage(p):
+    for y in (3, 14, 25):
+        panel(p, 5, y, 32, 13, BLUE, LILAC, SHADOW)
+        p.box(10, y+5, 9, 2, INK)
+        p.box(25, y+5, 3, 3, GOLD)
+        p.box(30, y+5, 3, 3, MINT)
+
+
 def extra_icons():
-    for draw in [document, lock, reports, news]:
+    for draw in [document, lock, reports, news, storage]:
         art = Pixels(46, 42)
         draw(art)
         save(draw.__name__, art, draw.__name__.title())
