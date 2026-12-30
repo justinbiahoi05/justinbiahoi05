@@ -1,6 +1,10 @@
-# Template credits and provenance
+# Artwork and credits
 
-The profile combines the original **Aurora Veil**, **Neural Pulse Lattice**,
+The river scene, lettering, cat and project icons are original pixel art for this profile. Run `python tools/profile_banner.py` to render today's [seasonal banner](./BANNERS.md) and `python tools/icons.py` to redraw the icons. The calendar comes from [the portfolio](./licenses/portfolio-MIT.txt).
+
+## Earlier templates and contribution graph
+
+The previous design combined the original **Aurora Veil**, **Neural Pulse Lattice**,
 **Tech Sphere**, and **Pac-Man Graph** templates from
 [Awesome GitHub Profile](https://github.com/beydemirfurkan/awesome-github-profile),
 reviewed at commit [`b065d891d661cdaacff4e6a0be643199698931c1`](https://github.com/beydemirfurkan/awesome-github-profile/tree/b065d891d661cdaacff4e6a0be643199698931c1).
@@ -37,20 +41,8 @@ The ten project illustrations in `tools/project-banners.mjs` are original SVG
 artwork. Each one has an animated version and a matching still in `assets/still/`.
 No sample employer, writing activity, journal quotation, or social handle is used.
 
-Pac-Man Graph uses the official workflow's generation/publication design,
-updated for `master` and the current generator contract. The gallery's arcade
-illustration and sample activity counts are not used as contribution data.
+## River lights
 
-GitHub Actions fetches these external actions at immutable reviewed commits:
+[River lights](./tools/river_lights.py) reads the public [GitHub calendar](https://github.com/users/justinbiahoi05/contributions) directly. The illustration uses GitHub's five daily activity levels. Each week starts on Sunday. The [offline sample](./tools/calendar-sample.json) contains the public levels from 1 January through 31 December 2026.
 
-| Action | Commit | Purpose |
-| --- | --- | --- |
-| [abozanona/pacman-contribution-graph](https://github.com/abozanona/pacman-contribution-graph) | `70945878b1118303b37b88060fc7145e1a57d7b1` | Fetch real GitHub contribution data; generate both themes |
-| [crazy-max/ghaction-github-pages](https://github.com/crazy-max/ghaction-github-pages) | `df5cc2bfa78282ded844b354faee141f06b41865` (`v4`) | Publish `dist/` to the `output` branch, preserving history |
-
-Upstream credits describe both actions as MIT. Their implementations are not
-vendored here. The generator's reviewed wrapper sends the public username and
-game statistics to its author's analytics/leaderboard service; it exposes no
-opt-out input at this revision. The workflow passes only the built-in
-`GITHUB_TOKEN`; no PAT or additional secret is required. The publisher is a
-branch publisher; this workflow does not enable GitHub Pages hosting.
+The [workflow](./.github/workflows/river-lights.yml) uses [actions/checkout](https://github.com/actions/checkout) and [crazy-max/ghaction-github-pages](https://github.com/crazy-max/ghaction-github-pages) to publish the generated SVG to the output branch. It replaces the earlier Pac-Man graph workflow. The GitHub token is only used by the checkout and publication steps.
