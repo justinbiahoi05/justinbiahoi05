@@ -126,8 +126,16 @@ def lock(p):
     star(p, 36, 7, 3, GOLD)
 
 
+def reports(p):
+    panel(p, 3, 6, 36, 30, LILAC, LIGHT, BLUE)
+    for x, height, color in [(8, 8, MINT), (16, 13, GOLD), (24, 18, PINK)]:
+        p.box(x, 31-height, 7, height, INK)
+        p.box(x+1, 32-height, 5, height-2, color)
+    p.sprite(25, 2, ".kk.kk. kppkppk kwppppk .kpppk. ..kpk.. ...k...", {"p": PINK, "w": LIGHT, "k": INK}, 2)
+
+
 def extra_icons():
-    for draw in [document, lock]:
+    for draw in [document, lock, reports]:
         art = Pixels(46, 42)
         draw(art)
         save(draw.__name__, art, draw.__name__.title())
