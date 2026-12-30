@@ -9,134 +9,54 @@
 
 <a href="https://danghoanghuy-portfolio.vercel.app/en"><img src="./assets/pixels/portfolio.svg" width="20" alt=""> Portfolio</a> &nbsp; &nbsp; <a href="https://danghoanghuy-portfolio.vercel.app/resume.pdf"><img src="./assets/pixels/resume.svg" width="20" alt=""> Résumé</a> &nbsp; &nbsp; <a href="mailto:danghoangdanghoang2018@gmail.com"><img src="./assets/pixels/email.svg" width="20" alt=""> Email</a>
 
-## 01 / Projects
+## Selected projects
 
-<p>
-  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/vnc-viewer" title="View project and screenshots">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-vnc.svg">
-      <img src="./assets/mission-vnc.svg" width="100%" alt="VNC Viewer">
-    </picture>
-  </a>
-</p>
+<a href="https://danghoanghuy-portfolio.vercel.app/en/projects/vnc-viewer"><img align="left" width="74" src="./assets/pixels/vnc.svg" alt="VNC Viewer"></a>
+**[VNC Viewer](https://danghoanghuy-portfolio.vercel.app/en/projects/vnc-viewer)** &nbsp; · &nbsp; [50K+ downloads ↗](https://play.google.com/store/apps/details?id=org.termuxstudio.vncviewer)<br>
+I built the connection flow and touch controls that let you use a remote desktop from an Android phone.<br clear="left">
 
-I built the VNC connection flow and touch controls. [50K+ downloads on Google Play ↗](https://play.google.com/store/apps/details?id=org.termuxstudio.vncviewer)
+<a href="https://danghoanghuy-portfolio.vercel.app/en/projects/3hrecorder"><img align="left" width="74" src="./assets/pixels/recorder.svg" alt="3HRecorder"></a>
+**[3HRecorder](https://danghoanghuy-portfolio.vercel.app/en/projects/3hrecorder)** &nbsp; · &nbsp; [Source ↗](https://github.com/duyhoang17930/XRecorder)<br>
+I led the team, built the screen recorder and editor, and integrated Whisper.cpp for offline subtitles.<br clear="left">
 
-<p>
-  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/3hrecorder" title="View project and screenshots">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-recorder.svg">
-      <img src="./assets/mission-recorder.svg" width="100%" alt="3HRecorder">
-    </picture>
-  </a>
-</p>
-
-I led the team and built the recorder, editor and offline subtitling tools. [Source ↗](https://github.com/duyhoang17930/XRecorder)
+<a href="https://danghoanghuy-portfolio.vercel.app/en/projects/safebite"><img align="left" width="74" src="./assets/pixels/safebite.svg" alt="SafeBite"></a>
+**[SafeBite](https://danghoanghuy-portfolio.vercel.app/en/projects/safebite)** &nbsp; · &nbsp; [Source ↗](https://github.com/justinbiahoi05/SafeBite)<br>
+My team built a food label scanner. I led development and added offline ingredient classification with TensorFlow Lite.<br clear="left">
 
 <details>
-  <summary><strong>Flutter apps</strong> &nbsp; <sub>4 projects</sub></summary>
+<summary><strong>More projects (7)</strong></summary>
 
-<p>
-  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/document-app" title="View project and screenshots">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-documents.svg">
-      <img src="./assets/mission-documents.svg" width="100%" alt="DocumentApp">
-    </picture>
-  </a>
-</p>
+<a href="https://danghoanghuy-portfolio.vercel.app/en/projects/document-app"><img align="left" width="48" src="./assets/pixels/document.svg" alt="DocumentApp"></a>
+**[DocumentApp](https://danghoanghuy-portfolio.vercel.app/en/projects/document-app)** · [Source ↗](https://github.com/duyhoang17930/document_app)<br>
+Editing tools and templates for new documents.<br clear="left">
 
-I developed the Tools and Templates sections for editing files and starting new documents. [Source ↗](https://github.com/duyhoang17930/document_app)
+<a href="https://danghoanghuy-portfolio.vercel.app/en/projects/authenticator"><img align="left" width="48" src="./assets/pixels/lock.svg" alt="Authenticator"></a>
+**[Authenticator](https://danghoanghuy-portfolio.vercel.app/en/projects/authenticator)** · [Source ↗](https://github.com/duyhoang17930/authenticator)<br>
+PIN setup and one-time code screens.<br clear="left">
 
-<p>
-  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/safebite" title="View project and screenshots">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-safebite.svg">
-      <img src="./assets/mission-safebite.svg" width="100%" alt="SafeBite">
-    </picture>
-  </a>
-</p>
+<a href="https://danghoanghuy-portfolio.vercel.app/en/projects/follower-reports"><img align="left" width="48" src="./assets/pixels/reports.svg" alt="Follower Reports"></a>
+**[Follower Reports](https://danghoanghuy-portfolio.vercel.app/en/projects/follower-reports)** · [Source ↗](https://github.com/duyhoang17930/reports_instagram)<br>
+Follower counts for individual accounts.<br clear="left">
 
-I led the team and built the Flutter app, including ingredient scanning and offline classification. [Source ↗](https://github.com/justinbiahoi05/SafeBite)
+<a href="https://danghoanghuy-portfolio.vercel.app/en/projects/news-aggregator"><img align="left" width="48" src="./assets/pixels/news.svg" alt="News Aggregator"></a>
+**[News Aggregator](https://danghoanghuy-portfolio.vercel.app/en/projects/news-aggregator)** · [Source ↗](https://github.com/justinbiahoi05/NewsAggregator-Project)<br>
+A Java web app that collects news on a schedule and groups stories by topic.<br clear="left">
 
-<p>
-  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/authenticator" title="View project and screenshots">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-authenticator.svg">
-      <img src="./assets/mission-authenticator.svg" width="100%" alt="Authenticator">
-    </picture>
-  </a>
-</p>
+<a href="https://danghoanghuy-portfolio.vercel.app/en/projects/file-storage"><img align="left" width="48" src="./assets/pixels/storage.svg" alt="File Storage &amp; Sharing"></a>
+**[File Storage & Sharing](https://danghoanghuy-portfolio.vercel.app/en/projects/file-storage)** · [Source ↗](https://github.com/justinbiahoi05/file-storage-socket)<br>
+A JavaFX client and TCP server with file locking and version history.<br clear="left">
 
-I built the Flutter UI for PIN setup, one-time codes and password settings. [Source ↗](https://github.com/duyhoang17930/authenticator)
+<a href="https://danghoanghuy-portfolio.vercel.app/en/projects/smart-farm"><img align="left" width="48" src="./assets/pixels/farm.svg" alt="Smart Farm"></a>
+**[Smart Farm](https://danghoanghuy-portfolio.vercel.app/en/projects/smart-farm)** · [Source ↗](https://github.com/phanpdat/smart_farm)<br>
+Plant disease detection with ESP32-CAM and YOLO.<br clear="left">
 
-<p>
-  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/follower-reports" title="View project and screenshots">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-reports.svg">
-      <img src="./assets/mission-reports.svg" width="100%" alt="Follower Reports">
-    </picture>
-  </a>
-</p>
-
-I built the Flutter screens that link follower counts to individual accounts. [Source ↗](https://github.com/duyhoang17930/reports_instagram)
+<a href="https://danghoanghuy-portfolio.vercel.app/en/projects/smart-trash"><img align="left" width="48" src="./assets/pixels/trash.svg" alt="Smart Trash"></a>
+**[Smart Trash](https://danghoanghuy-portfolio.vercel.app/en/projects/smart-trash)** · [Source ↗](https://github.com/justinbiahoi05/Smart_Trash)<br>
+Waste sorting with ESP32 cameras and YOLO.<br clear="left">
 
 </details>
 
-<details>
-  <summary><strong>Web &amp; networking</strong> &nbsp; <sub>2 projects</sub></summary>
-
-<p>
-  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/news-aggregator" title="View project and screenshots">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-news.svg">
-      <img src="./assets/mission-news.svg" width="100%" alt="News Aggregator">
-    </picture>
-  </a>
-</p>
-
-I built the Java web app, from scheduled news collection to topic feeds. [Source ↗](https://github.com/justinbiahoi05/NewsAggregator-Project)
-
-<p>
-  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/file-storage" title="View project and screenshots">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-storage.svg">
-      <img src="./assets/mission-storage.svg" width="100%" alt="File Storage &amp; Sharing">
-    </picture>
-  </a>
-</p>
-
-I wrote the JavaFX client and TCP server for file sharing, version history and locking. [Source ↗](https://github.com/justinbiahoi05/file-storage-socket)
-
-</details>
-
-<details>
-  <summary><strong>IoT</strong> &nbsp; <sub>2 projects</sub></summary>
-
-<p>
-  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/smart-farm" title="View project and screenshots">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-farm.svg">
-      <img src="./assets/mission-farm.svg" width="100%" alt="Smart Farm">
-    </picture>
-  </a>
-</p>
-
-I led the team and built plant disease detection with ESP32-CAM and YOLO. [Source ↗](https://github.com/phanpdat/smart_farm)
-
-<p>
-  <a href="https://danghoanghuy-portfolio.vercel.app/en/projects/smart-trash" title="View project and screenshots">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/mission-trash.svg">
-      <img src="./assets/mission-trash.svg" width="100%" alt="Smart Trash">
-    </picture>
-  </a>
-</p>
-
-I led the team and integrated ESP32 cameras with YOLO to sort waste. [Source ↗](https://github.com/justinbiahoi05/Smart_Trash)
-
-</details>
-
-[All projects and screenshots →](https://danghoanghuy-portfolio.vercel.app/en/projects)
+[Browse all projects and screenshots ↗](https://danghoanghuy-portfolio.vercel.app/en/projects)
 
 ## 02 / Experience
 

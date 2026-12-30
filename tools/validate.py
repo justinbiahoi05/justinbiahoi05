@@ -59,7 +59,6 @@ def main():
     record("Unresolved template placeholders", "FAIL" if bad else "PASS", bad or "No sample identities or unfilled fields in published content")
 
     svg_errors, static_errors = [], []
-    animated = set()
     stills = set()
     files = list((ROOT / "assets").rglob("*.svg"))
     for path in files:
@@ -82,28 +81,26 @@ def main():
                 if e.tag in {SVG + "animate", SVG + "animateTransform", SVG + "animateMotion"}:
                     if path.parent.name == "still":
                         static_errors.append(str(path.relative_to(ROOT)))
-                    else:
-                        animated.add(path.name)
         except (AssertionError, ET.ParseError) as exc:
             svg_errors.append(f"{path.relative_to(ROOT)}: {exc}")
     record("SVG XML, IDs and self-contained references", "FAIL" if svg_errors else "PASS", svg_errors or f"{len(files)} valid assets")
     record("Reduced-motion assets", "FAIL" if static_errors else "PASS", static_errors or f"{len(stills)} static variants have no SMIL animations")
 
-    # Keep project artwork paired and in sync with the visible project order.
-    names = re.findall(r'<img src="\./assets/(mission-[a-z-]+\.svg)"', readme)
-    variants = re.findall(r'<source media="\(prefers-reduced-motion: reduce\)" srcset="\./assets/still/(mission-[a-z-]+\.svg)"', readme)
-    expected = {path.name for path in (ROOT / "assets").glob("mission-*.svg")}
     project_errors = []
-    if names != variants or len(names) != len(expected) or set(names) != expected or not names:
-        project_errors.append("Check project banners and their reduced-motion sources")
-    for index, name in enumerate(names, 1):
-        if name not in animated or name not in stills:
-            project_errors.append(f"{name} needs an animation and a still")
-        for folder in ["assets", "assets/still"]:
-            path = ROOT / folder / name
-            if path.is_file() and f'<title id="title">{index:02d} · ' not in path.read_text(encoding="utf-8"):
-                project_errors.append(f"Unexpected project order in {folder}/{name}")
-    record("Project artwork", "FAIL" if project_errors else "PASS", project_errors or f"{len(names)} ordered animation and still pairs")
+    for slug, icon in [("vnc-viewer", "vnc"), ("3hrecorder", "recorder"), ("safebite", "safebite"),
+                       ("document-app", "document"), ("authenticator", "lock"), ("follower-reports", "reports"),
+                       ("news-aggregator", "news"), ("file-storage", "storage"), ("smart-farm", "farm"), ("smart-trash", "trash")]:
+        if not re.search(fr'/projects/{slug}"><img [^>]*src="\./assets/pixels/{icon}\.svg"', readme):
+            project_errors.append(f"Missing project illustration for {slug}")
+    projects = set(re.findall(r'/en/projects/([\w-]+)', readme))
+    if len(projects) != 10:
+        project_errors.append(f"Expected ten case studies, found {len(projects)}")
+    record("Projects", "FAIL" if project_errors else "PASS", project_errors or "Ten illustrations and ten case studies")
+    banners = ["./assets/mobile/han-river.svg", "./assets/han-river.svg"]
+    valid = paths[:2] == banners and all(
+        (ROOT / name).is_file() and "prefers-reduced-motion: no-preference" in (ROOT / name).read_text(encoding="utf-8")
+        for name in banners)
+    record("Profile banner", "PASS" if valid else "FAIL", "Desktop and mobile artwork with optional animation")
     try:
         import yaml
         wf = yaml.load((ROOT / ".github/workflows/pacman.yml").read_text(), Loader=yaml.BaseLoader)
