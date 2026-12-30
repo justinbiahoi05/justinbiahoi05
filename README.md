@@ -7,7 +7,7 @@
 
 **Hi, I’m Huy.** I’m a software engineering student in Da Nang. I build **Flutter and Android apps**, and I like seeing how much I can get a phone to do in airplane mode.
 
-<a href="https://danghoanghuy-portfolio.vercel.app/en"><img src="./assets/pixels/portfolio.svg" width="20" alt=""> Portfolio</a> &nbsp; &nbsp; <a href="https://danghoanghuy-portfolio.vercel.app/resume.pdf"><img src="./assets/pixels/resume.svg" width="20" alt=""> Résumé</a> &nbsp; &nbsp; <a href="mailto:danghoangdanghoang2018@gmail.com"><img src="./assets/pixels/email.svg" width="20" alt=""> Email</a>
+<a href="https://danghoanghuy-portfolio.vercel.app/en"><img src="./assets/pixels/portfolio.svg" width="20" alt=""> Portfolio</a> &nbsp; &nbsp; <a href="https://danghoanghuy-portfolio.vercel.app/resume.pdf"><img src="./assets/pixels/resume.svg" width="20" alt=""> Résumé</a> &nbsp; &nbsp; <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=danghoangdanghoang2018@gmail.com" title="Compose in Gmail"><img src="./assets/pixels/email.svg" width="20" alt=""> Email</a>
 
 ## Selected projects
 
