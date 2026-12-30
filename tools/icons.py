@@ -233,3 +233,4 @@ if __name__ == "__main__":
     skill("Dart", "#c6f0f2", ".....cccccc ....cccccccc ...cccccccccc ..cccccccccccc ..bddddddddccc ..bbdddddddbcc ..bbbddddddbbc ..bbbbdddddbbb ..bbbbbddddbbb ..bbbbbbdddbbb ...bbbbbbddbbb ....bbbbbbbdbb .....bbbbbbbbb ......bbbbbbbb ..........bbbb")
     skill("Android", "#d7f5db", ".k............k ..k..........k ...k........k ....kkkkkkkk ...kggggggggk ..kggggggggggk .kggggggggggggk .kggkkggggkkggk kgggkkggggkkgggk kggggggggggggggk kkkkkkkkkkkkkkkk .kggggggggggggk .kggggggggggggk ..kkkkkkkkkkkk")
     skill("Java", "#ffe6ce", ".........r .......rr ......rr..r .....rr.rr ......rrr .......r ..bbbbbbbbbbb ..bwwwwwwwwwbbb ..bwwwwwwwwwb.b ..bwwwwwwwwwbbb ...bwwwwwwwb ....bbbbbbb .bbbbbbbbbbbbb ...bbbbbbbbb")
+    skill("Python", "#fff0be", ".....bbbbbb ....bbbbbbbb ....bwbbbbbb ....bbbbbbbb ........bbbb .bbbbbbbbbbby bbbbbbbbbbbyyy bbbbbbyyyyyyyy bbbbyyyyyyyyyy .bbyyyyyyyyyy ...yyyyy ...yyyyyyyyy ...yyyyyywyy ...yyyyyyyyy ....yyyyyyy")
