@@ -43,6 +43,25 @@ def desktop(p):
     star(p, 38, 9, 2, GOLD)
 
 
+def recorder(p):
+    panel(p, 10, 5, 21, 11, PAPER, LIGHT, LILAC)
+    p.box(14, 9, 13, 4, INK)
+    panel(p, 2, 14, 13, 10, BLUE, LILAC, SHADOW)
+    panel(p, 7, 11, 28, 23, "#fc6572", "#ffbb88", "#ab3762")
+    panel(p, 11, 15, 17, 14, SHADOW, BLUE, INK)
+    p.sprite(17, 18, "w..... www... wwwww. wwwwww wwwww. www... w.....", {"w": LIGHT})
+    panel(p, 30, 14, 10, 17, "#837db9", LILAC, SHADOW)
+    p.box(36, 17, 2, 10, "#87d5da")
+    p.box(12, 30, 9, 1, SHADOW)
+    p.box(11, 33, 17, 2, INK)
+    p.box(15, 35, 10, 2, INK)
+    p.box(17, 35, 6, 1, LILAC)
+    p.disc(5, 7, 3, INK)
+    p.disc(5, 7, 2, "#ff445d")
+    p.box(4, 6, 1, 1, LIGHT)
+    star(p, 36, 6, 2, GOLD)
+
+
 def save(name, art, title):
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{art.w*4}" height="{art.h*4}" viewBox="0 0 {art.w} {art.h}" shape-rendering="crispEdges">
 <title>{title}</title>
@@ -55,7 +74,7 @@ def save(name, art, title):
 
 
 def main_icons():
-    for draw, name, title in [(desktop, "vnc", "Remote desktop")]:
+    for draw, name, title in [(desktop, "vnc", "Remote desktop"), (recorder, "recorder", "Camcorder")]:
         art = Pixels(46, 42)
         draw(art)
         save(name, art, title)
