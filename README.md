@@ -58,44 +58,37 @@ Waste sorting with ESP32 cameras and YOLO.<br clear="left">
 
 [Browse all projects and screenshots ↗](https://danghoanghuy-portfolio.vercel.app/en/projects)
 
-## 02 / Experience
+## Experience & education
 
-**Mobile Developer Intern · FAU**<br>
-Da Nang, Vietnam · Sep 2025 – Dec 2026
+<p>
+<img align="left" width="74" src="./assets/pixels/work.svg" alt="Work">
+<strong>Mobile Developer Intern at FAU</strong> · Sep 2025 - Dec 2026<br>
+I built Flutter components, navigation and animations with BLoC, tested screen flows and wrote usage notes for the team.<br clear="left">
+</p>
 
-I built responsive Flutter components, navigation and animations with BLoC. I also tested screen flows, fixed UI bugs and documented the components for the team.
+<p>
+<img align="left" width="74" src="./assets/pixels/study.svg" alt="Education">
+<strong>Software Engineering at DUT</strong> · 2023 - present<br>
+The University of Danang - University of Science and Technology<br>
+GPA 3.30/4.00 · TOEIC Listening & Reading 795/990 (Dec 2026)<br clear="left">
+</p>
 
-## 03 / Engineer profile
+## Languages and tools
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/still/mobile-neural-pulse-lattice.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/neural-pulse-lattice.svg">
-  <source media="(max-width: 600px)" srcset="./assets/mobile/neural-pulse-lattice.svg">
-  <img src="./assets/neural-pulse-lattice.svg" width="1200" alt="Engineering lens: TCP client-server systems, multithreaded Java, Flutter and Android interfaces, multimedia, and offline AI connected by an animated neural lattice.">
-</picture>
+<p align="center">
+  <img src="./assets/pixels/flutter.svg" width="80" alt="Flutter">
+  <img src="./assets/pixels/dart.svg" width="80" alt="Dart">
+  <img src="./assets/pixels/android.svg" width="80" alt="Android">
+  <img src="./assets/pixels/java.svg" width="80" alt="Java">
+  <img src="./assets/pixels/python.svg" width="80" alt="Python">
+  <img src="./assets/pixels/mysql.svg" width="80" alt="MySQL">
+  <img src="./assets/pixels/firebase.svg" width="80" alt="Firebase">
+  <img src="./assets/pixels/git.svg" width="80" alt="Git">
+</p>
 
-| Engineering foundation | Details |
-| :--- | :--- |
-| **Education** | The University of Danang - University of Science and Technology (**DUT**)<br>Engineer's Degree in Software Engineering · **2023-Present** |
-| **GPA** | **3.30/4.00** |
-| **English** | **TOEIC Listening & Reading: 795/990 (December 2026)** |
-
-## 04 / Technology orbit
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/still/mobile-tech-sphere.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/still/tech-sphere.svg">
-  <source media="(max-width: 600px)" srcset="./assets/mobile/tech-sphere.svg">
-  <img src="./assets/tech-sphere.svg" width="1200" alt="Eight technologies orbit a shaded sphere: Java, Dart, Python, Flutter, Android, MySQL, Firebase, and Git. Labels stay upright as they move.">
-</picture>
-
-| Domain | Technologies & concepts |
-| :--- | :--- |
-| **Programming Languages** | Java · Dart · Python · SQL |
-| **Mobile** | Flutter · Android · BLoC · Android Native APIs |
-| **Backend & data** | REST APIs · TCP/IP · TCP Sockets · JDBC · MySQL · Firebase |
-| **AI & multimedia** | YOLO · Whisper.cpp · MediaProjection · MediaCodec · MediaStore / SAF |
-| **Engineering & tools** | Git · GitHub · OOP · Data Structures · MVC · Multithreading · Client-server architecture · JavaFX · Android Studio · VS Code |
+**Mobile** · BLoC, MediaProjection, MediaCodec, MediaStore and SAF<br>
+**Networking & data** · REST APIs, TCP sockets, SQL, JDBC and multithreading<br>
+**On-device processing** · TensorFlow Lite, Whisper.cpp and YOLO
 
 ## 05 / Contribution arcade
 

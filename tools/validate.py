@@ -131,13 +131,18 @@ def main():
         from markdown_it import MarkdownIt
         md = MarkdownIt("commonmark", {"html": True}).enable("table")
         tokens = md.parse(readme)
-        assert sum(t.type == "table_open" for t in tokens) == 2
-        assert sum(t.type == "heading_open" for t in tokens) == 5
-        record("Markdown parse", "PASS", "CommonMark + tables; five sections and two accessible data tables")
+        assert sum(t.type == "heading_open" for t in tokens) == 4
+        html = md.render(readme)
+        assert html.count("<details") == 1 and html.count("<summary>") == 1
+        more = html.split("<details>", 1)[1].split("</details>", 1)[0]
+        assert more.count('<br clear="left">') == 7
+        assert "Browse all projects" not in more
+        assert html.count('<br clear="left">') == 12
+        record("Markdown parse", "PASS", "Four headings, three featured projects and seven collapsible projects")
     except ImportError:
         record("Markdown parse", "NOT RUN", "Install markdown-it-py to validate")
     except AssertionError:
-        record("Markdown parse", "FAIL", "Unexpected table or section structure")
+        record("Markdown parse", "FAIL", "Unexpected project or section structure")
     record("GitHub Actions execution", "NOT RUN", "This local validator does not execute remote workflows; inspect GitHub Actions separately")
     return int(any(r["status"] == "FAIL" for r in results))
 
