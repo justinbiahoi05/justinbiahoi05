@@ -62,6 +62,23 @@ def recorder(p):
     star(p, 36, 6, 2, GOLD)
 
 
+def food(p):
+    panel(p, 5, 11, 27, 27, "#64c99c", "#a1ffd1", "#40918a")
+    panel(p, 7, 5, 23, 9, PAPER, LIGHT, GOLD)
+    p.box(9, 9, 19, 1, "#c77a65")
+    p.box(10, 16, 17, 15, LIGHT)
+    for i in (0, 2, 3, 5, 8, 10, 12, 13):
+        p.box(12+i, 19, 1, 9, SHADOW)
+    p.line(28, 28, 36, 36, INK, 5)
+    p.line(30, 30, 37, 37, GOLD, 2)
+    for r, c in [(10, INK), (8, "#abf4df"), (6, MINT)]:
+        p.disc(26, 24, r, c)
+    p.line(21, 24, 24, 27, SHADOW, 2)
+    p.line(24, 27, 30, 21, SHADOW, 2)
+    p.box(23, 17, 5, 1, LIGHT)
+    star(p, 36, 9, 2, GOLD)
+
+
 def save(name, art, title):
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{art.w*4}" height="{art.h*4}" viewBox="0 0 {art.w} {art.h}" shape-rendering="crispEdges">
 <title>{title}</title>
@@ -74,7 +91,8 @@ def save(name, art, title):
 
 
 def main_icons():
-    for draw, name, title in [(desktop, "vnc", "Remote desktop"), (recorder, "recorder", "Camcorder")]:
+    for draw, name, title in [(desktop, "vnc", "Remote desktop"), (recorder, "recorder", "Camcorder"),
+                              (food, "safebite", "Food label scanner")]:
         art = Pixels(46, 42)
         draw(art)
         save(name, art, title)
