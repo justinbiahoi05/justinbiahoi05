@@ -175,8 +175,17 @@ def farm(p):
     """, dict(g=MINT, k=INK, w=LIGHT, o=GOLD, b="#e3694f"), 2)
 
 
+def trash(p):
+    panel(p, 8, 8, 26, 30, "#5fbb94", MINT, "#388277")
+    panel(p, 14, 3, 14, 9, BLUE, LILAC, SHADOW)
+    panel(p, 5, 8, 32, 9, MINT, LIGHT, BLUE)
+    for x in range(14, 30, 6):
+        p.box(x, 20, 2, 11, SHADOW)
+    star(p, 37, 24, 3, GOLD)
+
+
 def extra_icons():
-    for draw in [document, lock, reports, news, storage, farm]:
+    for draw in [document, lock, reports, news, storage, farm, trash]:
         art = Pixels(46, 42)
         draw(art)
         save(draw.__name__, art, draw.__name__.title())
