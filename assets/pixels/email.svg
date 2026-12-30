@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<title>Envelope</title>
+<path fill="#171532" d="M1 2h13v1h-13ZM0 3h1v1h-1ZM14 3h1v1h-1ZM0 4h3v1h-3ZM12 4h3v1h-3ZM2 5h2v1h-2ZM11 5h2v1h-2ZM3 6h2v1h-2ZM10 6h2v1h-2ZM4 7h2v1h-2ZM9 7h2v1h-2ZM5 8h5v1h-5ZM0 5h1v8h-1ZM14 5h1v8h-1ZM1 13h13v1h-13Z"/>
+<path fill="#ff7895" d="M1 3h13v1h-13ZM1 5h1v1h-1ZM13 5h1v1h-1ZM1 6h2v1h-2ZM12 6h2v1h-2ZM1 7h3v1h-3ZM11 7h3v1h-3ZM1 8h4v1h-4ZM10 8h4v1h-4ZM1 9h6v1h-6ZM8 9h6v1h-6ZM1 10h13v2h-13Z"/>
+<path fill="#fff1c9" d="M3 4h9v1h-9ZM4 5h7v1h-7ZM5 6h5v1h-5ZM6 7h3v1h-3Z"/>
+<path fill="#be557c" d="M7 9h1v1h-1ZM1 12h13v1h-13Z"/>
+</svg>

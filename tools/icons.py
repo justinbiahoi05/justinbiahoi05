@@ -99,6 +99,7 @@ def main_icons():
     for name, title, rows, base, shadow in [
         ("portfolio", "Folder", "..kkkkk........ .kyyyyyk....... .kyyyyyykkkkkk. .kyyyyyyyyyyyk. .kykkkkkkkkkkk. .kkyyyyyyyyyyyk .kkywwwwwwwwwyk .kkyyyyyyyyyyyk .kkyyyyyyyyyyyk .kkyyyyyyyyyyyk .kkyyyyyyyyyyyk .kksssssssssssk ..kkkkkkkkkkkk.", GOLD, "#ec815f"),
         ("resume", "Document", "..kkkkkkkk..... ..kyyyyyykk.... ..kyyyyyyskk... ..kyyyyyysysk.. ..kyyyyyysssk.. ..kykkkkkkyyk.. ..kyyyyyyyyyk.. ..kykkkkkkyyk.. ..kyyyyyyyyyk.. ..kykkkkyyyyk.. ..kyyyyyyyyyk.. ..kyyyyyyyyyk.. ..ksssssssssk.. ..kkkkkkkkkkk..", PAPER, LILAC),
+        ("email", "Envelope", "............... .kkkkkkkkkkkkk. kyyyyyyyyyyyyyk kkkwwwwwwwwwkkk kykkwwwwwwwkkyk kyykkwwwwwkkyyk kyyykkwwwkkyyyk kyyyykkkkkyyyyk kyyyyyysyyyyyyk kyyyyyyyyyyyyyk kyyyyyyyyyyyyyk ksssssssssssssk .kkkkkkkkkkkkk.", PINK, "#be557c"),
     ]:
         art = Pixels(16, 16)
         art.sprite(0, 1, rows, {"k": INK, "w": LIGHT, "y": base, "s": shadow})
