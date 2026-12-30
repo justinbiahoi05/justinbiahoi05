@@ -132,3 +132,16 @@ def lights(start, levels):
 </g>
 </svg>
 """
+
+
+if __name__ == "__main__":
+    today = datetime.now(VIETNAM).date()
+    request = Request(f"{URL}?to={today}", headers={"User-Agent": "justinbiahoi05-profile"})
+    with urlopen(request, timeout=30) as response:
+        start, levels = Calendar().read(response.read().decode())
+    if start + timedelta(days=len(levels)-1) != today:
+        raise ValueError("Unexpected calendar date range")
+    svg = lights(start, levels)
+    ET.fromstring(svg)
+    Path("dist").mkdir(exist_ok=True)
+    Path("dist/river-lights.svg").write_text(svg, encoding="utf-8", newline="\n")
