@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="166" viewBox="0 0 96 83">
+<title>MySQL</title>
+<rect width="96" height="77" rx="7" fill="#d9e4fa"/>
+<g transform="translate(18 3) scale(3)" shape-rendering="crispEdges"><path fill="#171532" d="M6 1h8v1h-8ZM4 2h2v1h-2ZM14 2h2v1h-2ZM3 3h1v2h-1ZM16 3h1v2h-1ZM4 5h2v1h-2ZM14 5h2v1h-2ZM6 6h8v1h-8ZM6 9h8v1h-8ZM6 13h8v1h-8Z"/>
+<path fill="#14bada" d="M6 2h8v1h-8ZM4 3h2v1h-2ZM11 3h5v1h-5ZM4 4h12v1h-12ZM6 5h8v1h-8ZM4 7h1v1h-1ZM15 7h1v1h-1ZM6 8h8v1h-8ZM4 10h1v2h-1ZM15 10h1v2h-1ZM6 11h8v2h-8Z"/>
+<path fill="#fff1c9" d="M6 3h5v1h-5Z"/>
+<path fill="#2364ad" d="M3 5h1v1h-1ZM16 5h1v1h-1ZM3 6h3v1h-3ZM14 6h3v1h-3ZM3 7h1v1h-1ZM5 7h10v1h-10ZM16 7h1v1h-1ZM3 8h3v2h-3ZM14 8h3v2h-3ZM5 10h10v1h-10ZM3 10h1v2h-1ZM5 11h1v1h-1ZM14 11h1v1h-1ZM16 10h1v2h-1ZM3 12h3v1h-3ZM14 12h3v1h-3ZM4 13h2v1h-2ZM14 13h2v1h-2ZM6 14h8v1h-8Z"/></g>
+<text x="48" y="66" text-anchor="middle" font-family="Consolas,monospace" font-weight="bold" font-size="14" fill="#171532">MySQL</text>
+</svg>

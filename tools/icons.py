@@ -234,3 +234,4 @@ if __name__ == "__main__":
     skill("Android", "#d7f5db", ".k............k ..k..........k ...k........k ....kkkkkkkk ...kggggggggk ..kggggggggggk .kggggggggggggk .kggkkggggkkggk kgggkkggggkkgggk kggggggggggggggk kkkkkkkkkkkkkkkk .kggggggggggggk .kggggggggggggk ..kkkkkkkkkkkk")
     skill("Java", "#ffe6ce", ".........r .......rr ......rr..r .....rr.rr ......rrr .......r ..bbbbbbbbbbb ..bwwwwwwwwwbbb ..bwwwwwwwwwb.b ..bwwwwwwwwwbbb ...bwwwwwwwb ....bbbbbbb .bbbbbbbbbbbbb ...bbbbbbbbb")
     skill("Python", "#fff0be", ".....bbbbbb ....bbbbbbbb ....bwbbbbbb ....bbbbbbbb ........bbbb .bbbbbbbbbbby bbbbbbbbbbbyyy bbbbbbyyyyyyyy bbbbyyyyyyyyyy .bbyyyyyyyyyy ...yyyyy ...yyyyyyyyy ...yyyyyywyy ...yyyyyyyyy ....yyyyyyy")
+    skill("MySQL", "#d9e4fa", "....kkkkkkkk ..kkcccccccckk .kccwwwwwccccck .kcccccccccccck .bkkcccccccckkb .bbbkkkkkkkkbbb .bcbbbbbbbbbbcb .bbbccccccccbbb .bbbkkkkkkkkbbb .bcbbbbbbbbbbcb .bcbccccccccbcb .bbbccccccccbbb ..bbkkkkkkkkbb ....bbbbbbbb")
