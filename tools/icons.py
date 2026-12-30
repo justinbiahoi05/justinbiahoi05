@@ -211,7 +211,22 @@ def extra_icons():
         draw(art)
         save(draw.__name__, art, draw.__name__.title())
 
+def skill(name, tint, rows):
+    art = Pixels(20, 18)
+    art.sprite(2, 1, rows, dict(k=INK, w=LIGHT, b="#2364ad", c="#14bada", d="#245389",
+                               y="#ffcb39", r="#ea5c39", g="#55ca8c", o="#ff9136"))
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="192" height="166" viewBox="0 0 96 83">
+<title>{name}</title>
+<rect width="96" height="77" rx="7" fill="{tint}"/>
+<g transform="translate(18 3) scale(3)" shape-rendering="crispEdges">{art.svg()}</g>
+<text x="48" y="66" text-anchor="middle" font-family="Consolas,monospace" font-weight="bold" font-size="14" fill="{INK}">{name}</text>
+</svg>
+"""
+    path = Path(__file__).resolve().parents[1] / "assets/pixels" / (name.lower() + ".svg")
+    path.write_text(svg, encoding="utf-8", newline="\n")
+
 
 if __name__ == "__main__":
     main_icons()
     extra_icons()
+    skill("Flutter", "#d3edff", ".........ccccc ........ccccc .......ccccc ......ccccc .....ccccc ....ccccc ...ccccc ..ccccc..ccccc ...ccc..ccccc ....c..ccccc ......bbbbb .....bbbbb ......ddddd .......ddddd ........ddddd .........ddddd")
