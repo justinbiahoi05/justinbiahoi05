@@ -88,3 +88,38 @@ def cloud(p, rng, x, y, width, height, shade, rim):
         p.box(x+dx, y-rng.randint(1, max(1, height//3)), rng.randint(2, 11), 1, "#ffab86")
     for _ in range(7):
         p.box(x+rng.randint(-10, width), y+rng.randint(1, 4), rng.randint(2, 14), 1, rim)
+
+
+def skyline(p, rng, sun, water):
+    w = p.w
+    hills(p, rng, [(0, water-32), (sun-125, water-19), (sun-70, water-33),
+                   (sun-41, water-26), (sun, water-17), (sun+43, water-29),
+                   (w, water-49)], water, "#c27490")
+    hills(p, rng, [(0, water-24), (sun-91, water-25), (sun-35, water-12),
+                   (sun+36, water-20), (w, water-35)], water, "#965889")
+    for far in (True, False):
+        x = -1
+        while x < w:
+            width = rng.randrange(4, 10) if far else rng.randrange(6, 16)
+            height = rng.randint(7, 26) if far else rng.randint(4, 17)
+            if abs(x-sun) < 64:
+                height = height//2
+            elif rng.random() < .24:
+                height += rng.randrange(9, 18)
+            if .06*w < x < .95*w and not .34*w < x < .46*w:
+                height = min(height, rng.randint(10, 17))
+            y = water-height
+            wall, side = ("#784885", "#ad5980") if far else ("#43336b", "#684075")
+            p.box(x, y, width, height, wall)
+            p.box(x if x > sun else x+width-3, y, 3, height, side)
+            p.box(x+1, y-2, width//2, 2, wall)
+            if height > 20:
+                p.box(x+2, y-6, 1, 5, wall)
+                p.box(x+2, y-6, 1, 1, "#ff9376")
+                p.box(x, y, width, 1, "#ff9878")
+            for j in range(y+2, water-1, 3):
+                for i in range(x+1, x+width-1, 3):
+                    if rng.random() < .38:
+                        p.box(i, j, rng.choice([1, 2]), 1, rng.choice([GOLD, "#fa8780", "#eea0a2", "#a387c5"]))
+            x += width + rng.randint(0, 2)
+    p.box(0, water-2, w, 2, SHADOW)
