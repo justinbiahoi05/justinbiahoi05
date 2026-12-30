@@ -448,3 +448,66 @@ def headwear(key):
     hat = Pixels(max(map(len, rows)), len(rows))
     hat.sprite(0, 0, HEADWEAR[key], CAT_COLORS)
     return f'<g id="headwear" transform="translate({-(hat.w//2)} {-hat.h})">{hat.svg()}</g>'
+
+
+def reaction(key):
+    """Brief close-up after the petal lands, based on the supplied cat meme."""
+    hat = '<use href="#headwear" transform="translate(16 7) scale(1.4)"/>' if key else ""
+    bust = Pixels(60, 48)
+    bust.sprite(0, 0, """
+        .......................kk
+        ......................kck
+        .....................kwsk
+        ...kk...............kwpsk
+        ...kwkk.......kkkkkkbppsk
+        ...kcwwkk..kkkbbbbkkpppsk
+        ....ksppbkkkbbkkkbbkkppck
+        ....kcpppkkbkckwckckkbccsk
+        .....kcppkbwcwwwcwwwwwwcck
+        .....ksccwwwwwwwwwwwwwwwcck
+        .....kwwwwwwwwwwwwwwwwwwccsk
+        ....kcwwwwwwwwwwwwwwwwwwwcck
+        ...kcwwwwwwwwwwwwwwsskkkccck
+        ...kwwwwwwwwwwwwwwskkgkcccsk
+        ..kcwwwskkksswwwwskgkswwccsk
+        ..kwwwwckwgkkswwwsccwwwwccsk
+        ..kwwwwwckggkswwwwwwwwwccssk
+        ..kwwwwwwcsscwwwwwwwwwccsssk
+        ..kcwwwwwwwwwcpppcwwwwccssk
+        ...kwwwwwwwwwwpnpwwwwcccssk
+        ...kcwwwwwwwwwwnwwwwcccssk
+        ....kcwwwwwwwccncccccscssk
+        .....ksccwwwskkkkkkksssck
+        ......kssccckwkkkkwkcccck
+        .......kcccsskkkkkkkccwck
+        .......kccwwskkrrrkkcwwcck
+        .......kwwwwskrrrrrkcwwcck
+        .......kwwwwskrrtrrkcwwwcck
+        .......kwwwwwkrtttrkcwwwwcck
+        ......kcwwwwwkrtttrkcwwwwwcck
+        ......kcwwwwwcktttrkwwwwwwwcck
+        ......kwwwwwwwskrrkswwwwwwwwcsk
+        ......kwwwwwwwwskkswwwwwwwwwwcsk
+        ......kwwwwwwwwwwwwwwwwwwwwwwwcskk
+        .....kcwwwwwwwwwwwwwwwwwwwwwwwwssbkk
+        .....kcwwwwwwwwwwwwwwwwwwwwwwwccsbbkkk
+        .....kcwwwwwwwwwwwwwwwwwwwwwwccsbbkkkkkk
+        .....kwwwwwwwwwwwwwwwwwwwwwwccssbbkkkkkkkk
+        ....kcwwwwwwwwwwwwwwwwwwwwwcccsbbkkkkkkkkkk
+        ....kcwwwwwwwwwwwwwwwwwwwwcccsbbkkkkkkkkkkkkk
+        ....kcwwwwwwwwwwwwwwwwwwwcccsbbkkkkkkkkkkkkkkk
+        ....kcwwwwwwwwwwwwwwwwwwcccsbbkkkkkkkkkkkkkkkkk
+        ....kcwwwwwwwwwwwwwwwwwcccsbbkkkkkkkkkkkkkkkkkkk
+        ....kcwwwwwwwwwwwwwwwwcccsbbkkkkkkkkkkkkkkkkkkkkk
+    """, CAT_COLORS)
+    for y in (18, 20, 22):
+        bust.line(8, y+1, 0, y+(y-20), "#efe2dc")
+        bust.line(21, y, 30, y+(y-20), "#efe2dc")
+    return f"""<g class="reaction">
+<g transform="translate(-6 -4)">
+<g class="flare" transform="translate(2 20)">
+<circle r="18" fill="url(#gleam)"/>
+<path fill="#fff" d="M-37 0L-3 -1L-8 -9L-1 -3L0 -17L1 -3L8 -10L3 -1L91 0L3 1L9 9L1 3L0 15L-1 3L-9 10L-3 1Z"/>
+</g>
+{bust.svg()}{hat}
+</g></g>"""
