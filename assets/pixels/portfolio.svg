@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<title>Folder</title>
+<path fill="#171532" d="M2 1h5v1h-5ZM7 2h1v1h-1ZM8 3h6v1h-6ZM13 4h1v1h-1ZM1 2h1v4h-1ZM3 5h11v1h-11ZM1 6h2v7h-2ZM14 6h1v7h-1ZM2 13h12v1h-12Z"/>
+<path fill="#ffbd68" d="M2 2h5v1h-5ZM2 3h6v1h-6ZM2 4h11v1h-11ZM2 5h1v1h-1ZM3 6h11v1h-11ZM3 7h1v1h-1ZM13 7h1v1h-1ZM3 8h11v4h-11Z"/>
+<path fill="#fff1c9" d="M4 7h9v1h-9Z"/>
+<path fill="#ec815f" d="M3 12h11v1h-11Z"/>
+</svg>

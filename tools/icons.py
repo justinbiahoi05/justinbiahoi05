@@ -96,7 +96,12 @@ def main_icons():
         art = Pixels(46, 42)
         draw(art)
         save(name, art, title)
-
+    for name, title, rows, base, shadow in [
+        ("portfolio", "Folder", "..kkkkk........ .kyyyyyk....... .kyyyyyykkkkkk. .kyyyyyyyyyyyk. .kykkkkkkkkkkk. .kkyyyyyyyyyyyk .kkywwwwwwwwwyk .kkyyyyyyyyyyyk .kkyyyyyyyyyyyk .kkyyyyyyyyyyyk .kkyyyyyyyyyyyk .kksssssssssssk ..kkkkkkkkkkkk.", GOLD, "#ec815f"),
+    ]:
+        art = Pixels(16, 16)
+        art.sprite(0, 1, rows, {"k": INK, "w": LIGHT, "y": base, "s": shadow})
+        save(name, art, title)
 
 if __name__ == "__main__":
     main_icons()
