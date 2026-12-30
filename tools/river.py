@@ -63,3 +63,28 @@ def star(p, x, y, r=2, color=LIGHT):
     p.box(x-r, y, 2*r+1, 1, color)
     if r >= 3:
         p.box(x-1, y-1, 3, 3, color)
+
+
+def hills(p, rng, anchors, base, color):
+    for (x1, y1), (x2, y2) in zip(anchors, anchors[1:]):
+        noise = 0
+        for x in range(x1, x2):
+            noise = .77 * noise + rng.uniform(-.85, .85)
+            y = round(y1 + (y2-y1) * (x-x1) / (x2-x1) + noise)
+            p.box(x, y, 1, base-y, color)
+
+
+def cloud(p, rng, x, y, width, height, shade, rim):
+    # Backlit stacks with a broken, flat base.
+    for i in range(9):
+        dx = rng.randrange(width)
+        radius = max(1, round(height * (1-abs(dx/width-.5)) * rng.uniform(.38, 1)))
+        for j in range(radius):
+            half = round(1.65 * sqrt(radius**2 - j**2))
+            p.box(x+dx-half, y-j, half*2, 1, shade)
+    p.box(x, y, width, 1, rim)
+    for _ in range(12):
+        dx = rng.randint(0, width)
+        p.box(x+dx, y-rng.randint(1, max(1, height//3)), rng.randint(2, 11), 1, "#ffab86")
+    for _ in range(7):
+        p.box(x+rng.randint(-10, width), y+rng.randint(1, 4), rng.randint(2, 14), 1, rim)
