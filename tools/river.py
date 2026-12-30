@@ -698,3 +698,42 @@ def waving_flag(width):
 <g fill="#ffdf19" shape-rendering="geometricPrecision">{"".join(stars)}</g>
 </g>
 </svg>"""
+
+
+def seasonal(p, sky, key, sun, high):
+    compact = p.w < 300
+    x, y = (sun-30, high-42) if compact else (sun-8, high-51)
+    if key in ("new-year", "tet", "national-day"):
+        fireworks(sky, x, y, 20, GOLD)
+        fireworks(sky, sun+12 if compact else sun+35, y+4, 12, "#ff9f9a" if key == "new-year" else "#ff5d52")
+    if key in ("tet", "mid-autumn"):
+        for dx, h in [(21, 8), (36, 11), (55, 7)]:
+            p.box(dx, 0, 1, h, INK)
+            p.disc(dx, h, 5, "#d6334b")
+            p.box(dx-3, h-3, 2, 6, "#ff8d48")
+            p.box(dx-2, h+5, 5, 1, GOLD)
+            p.box(dx, h+6, 1, 4, "#f34d55")
+    if key == "tet":
+        for i in range(25):
+            x = (i*17)%45
+            y = p.h-26-(i*11)%(41-x//2)
+            p.sprite(x, y, ".g. gog .g.", {"g": "#ffd35d", "o": "#ed774b"})
+    elif key == "valentine":
+        for dx, dy in [(0, 0), (19, -10), (43, 6)]:
+            sky.sprite(x+dx, y+dy, ".rr.rr. rrrrrrr rrrrrrr .rrrrr. ..rrr.. ...r...", {"r": "#ffa0b2"})
+    elif key == "halloween":
+        for dx, dy in [(0, 0), (17, -9), (36, 2)]:
+            sky.sprite(x+dx, y+dy, "kk.........kk kkkk.k.k.kkkk .kkkkkkkkkkk. .k.kkkkkkk.k. ....k.k.k....", {"k": INK})
+    elif key == "christmas":
+        shift = 18 if compact else 0
+        p.box(26, p.h-33+shift, 5, 16, INK)
+        for j in range(3):
+            for i in range(17):
+                p.box(28-i, p.h-69+shift+j*11+i, 2*i+1, 1, "#20505a")
+                if i % 4 == 0:
+                    p.box(28-i, p.h-69+shift+j*11+i, 2*i+1, 1, "#d2ecf5")
+                if i % 5 == 3:
+                    sky.disc(28+(1 if (j+i)%2 else -1)*(i//2), p.h-68+shift+j*11+i, 1, GOLD if j%2 else "#ff7871")
+        star(p, 28, p.h-71+shift, 3, GOLD)
+        for dx in range(8, p.w, 27):
+            star(sky, dx, (dx*11) % 14+3, 1)
