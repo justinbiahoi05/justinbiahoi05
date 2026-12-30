@@ -94,4 +94,4 @@ GPA 3.30/4.00 · TOEIC Listening & Reading 795/990 (Dec 2026)<br clear="left">
 
 <a href="https://github.com/justinbiahoi05?tab=overview"><img src="https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/river-lights.svg" width="100%" alt="A year of GitHub contributions along the Han River. Each column is a week, from Sunday to Saturday. Brighter windows mean more contributions."></a>
 
-Each column is a week. Brighter windows mark busier days. [How it works](./tools/river_lights.py) · [Credits](./ATTRIBUTION.md)
+Each column is a week. Brighter windows mark busier days. [How it works](./tools/river_lights.py)
