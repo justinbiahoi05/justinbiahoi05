@@ -105,5 +105,25 @@ def main_icons():
         art.sprite(0, 1, rows, {"k": INK, "w": LIGHT, "y": base, "s": shadow})
         save(name, art, title)
 
+def document(p):
+    panel(p, 5, 7, 24, 31, BLUE, LILAC, SHADOW)
+    panel(p, 10, 3, 24, 31, PAPER, LIGHT, LILAC)
+    for y in range(10, 25, 4):
+        p.box(15, y, 13, 2, BLUE)
+    p.line(22, 31, 36, 17, INK, 7)
+    p.line(23, 32, 37, 18, GOLD, 5)
+    p.line(23, 32, 37, 18, LIGHT, 2)
+    p.line(36, 18, 38, 16, PINK, 5)
+    p.box(21, 36, 3, 3, INK)
+
+
+def extra_icons():
+    for draw in [document]:
+        art = Pixels(46, 42)
+        draw(art)
+        save(draw.__name__, art, draw.__name__.title())
+
+
 if __name__ == "__main__":
     main_icons()
+    extra_icons()
