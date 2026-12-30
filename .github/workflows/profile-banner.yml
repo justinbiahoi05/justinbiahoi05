@@ -2,14 +2,15 @@ name: Seasonal profile banner
 
 on:
   schedule:
-    - cron: '3 17 * * *' # 00:03 in Vietnam
-    - cron: '27 18 * * *' # Retry at 01:27 if the earlier job was dropped
+    - cron: '3 17,22,5,11 * * *' # 00:03, 05:03, 12:03 and 18:03 in Vietnam
+    - cron: '27 18,23,6,12 * * *' # Retry after each transition
   workflow_dispatch:
   push:
     branches: [master]
     paths:
       - .github/workflows/profile-banner.yml
       - tools/profile_banner.py
+      - tools/river.py
       - tools/test_profile_banner.py
       - tools/holidays.json
 
@@ -37,7 +38,7 @@ jobs:
           python3 tools/validate.py
       - name: Publish only a changed banner
         run: |
-          git add -- README.md assets/holidays/{,mobile-,still/,still/mobile-}new-year.svg
+          git add -- assets/{,mobile/}han-river.svg assets/holidays/{,mobile-,still/,still/mobile-}new-year.svg
           git diff --cached --check
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'

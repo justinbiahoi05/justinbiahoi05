@@ -1,10 +1,8 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/holidays/still/mobile-new-year.svg">
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/holidays/still/new-year.svg">
-    <source media="(max-width: 600px)" srcset="./assets/holidays/mobile-new-year.svg">
-    <img src="./assets/holidays/new-year.svg" width="100%" alt="Dang Hoang Huy - Software Engineering Student | Software Developer, Da Nang, Vietnam. New Year. A fresh start. A bright spark.">
-  </picture>
+<p>
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/mobile/han-river.svg">
+  <img src="./assets/han-river.svg" width="100%" alt="Dang Hoang Huy · Da Nang, Vietnam. A black and white cat watches Dragon Bridge over the Han River.">
+</picture>
 </p>
 
 <p align="center">

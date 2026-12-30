@@ -1,21 +1,9 @@
 import unittest
 from datetime import date, datetime
-from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
 
-from profile_banner import ROOT, EVENTS, VIETNAM, edition, picture, select, update
-
-
-class Sources(HTMLParser):
-    def __init__(self, markup):
-        super().__init__()
-        self.paths = []
-        self.feed(markup)
-
-    def handle_starttag(self, tag, attrs):
-        for name, value in attrs:
-            if name in ("src", "srcset"):
-                self.paths.append(ROOT / value)
+from river import HEADWEAR, phase
+from profile_banner import ROOT, EVENTS, VIETNAM, edition, pictures, select
 
 
 class BannerTest(unittest.TestCase):
@@ -41,34 +29,59 @@ class BannerTest(unittest.TestCase):
         self.assertIsNone(select(before.astimezone(VIETNAM).date()))
         self.assertEqual(select(after.astimezone(VIETNAM).date()), "new-year")
 
-    def test_round_trip(self):
-        original = (ROOT / "README.md").read_text(encoding="utf-8")
-        regular = date(2027, 6, 1)
-        normal = update(original, regular)
-        self.assertIn(picture(None), normal)
+    def test_daily_changes(self):
+        self.assertEqual([phase(h) for h in (0, 4, 5, 11, 12, 17, 18, 23)],
+                         ["night", "night", "morning", "morning", "afternoon", "afternoon", "night", "night"])
+        for name in ("han-river.svg", "mobile/han-river.svg"):
+            skies = set()
+            for time in ("morning", "afternoon", "night"):
+                svg = pictures(date(2027, 6, 1), time)[name]
+                root = ET.fromstring(svg)
+                skies.add(tuple(e.get("stop-color") for e in root.iter("{http://www.w3.org/2000/svg}stop")))
+                self.assertIn('class="reaction"', svg)
+                self.assertIn('class="flare"', svg)
+                self.assertIn('class="tail"', svg)
+            self.assertEqual(len(skies), 3)
+
+    def test_cat_accessories(self):
+        self.assertEqual(set(HEADWEAR), set(EVENTS))
+        self.assertEqual(len(set(HEADWEAR.values())), len(EVENTS))
+        for svg in pictures(date(2027, 6, 1)).values():
+            self.assertNotIn("#headwear", svg)
+            self.assertIn("black and white cat", svg)
+
+    def test_seasons(self):
+        regular = pictures(date(2027, 6, 1))
+        self.assertEqual(regular, pictures(date(2027, 6, 2)))
         for key, event in EVENTS.items():
             iso = "2027-" + event["annual"][0] if "annual" in event else event["windows"][1][0]
             day = date.fromisoformat(iso)
-            holiday = update(normal, day)
-            self.assertIn(picture(key), holiday)
-            self.assertEqual(update(holiday, day), holiday)
-            self.assertEqual(update(holiday, regular), normal)
-        with self.assertRaises(ValueError):
-            update(normal.replace("aurora-veil", "custom-art"), regular)
-
-    def test_assets(self):
-        for key in [None, *EVENTS]:
-            paths = Sources(picture(key)).paths
-            self.assertEqual(len(paths), 4)
-            for path in paths:
-                svg = path.read_text(encoding="utf-8")
+            for name, svg in pictures(day).items():
                 root = ET.fromstring(svg)
-                self.assertEqual(root.get("width"), "600" if "mobile" in path.parts or path.name.startswith("mobile-") else "1200")
-                if key:
-                    self.assertEqual("@keyframes" in svg, path.parent.name != "still")
-                    self.assertNotIn("undefined", svg)
-                    if key == "new-year":
-                        self.assertIn(">2031</text>", edition(svg, 2031))
+                self.assertEqual(root.get("viewBox"), "0 0 260 180" if "mobile" in name else "0 0 480 164")
+                self.assertIn(key, root[0].text)
+                flag = root.find(".//{*}g[@class='flag-strip']")
+                self.assertEqual(flag is not None, key in ("reunification", "national-day"))
+                if flag is not None:
+                    self.assertIn("@keyframes ripple", svg)
+                    stars = flag.findall("{*}g[@fill='#ffdf19']/{*}polygon")
+                    self.assertEqual(len(stars), 20)
+                    self.assertTrue(all(len(star.get("points").split()) == 10 for star in stars))
+                self.assertEqual(svg.count('id="headwear"'), 1)
+                for pose in ("back", "reaction"):
+                    group = root.find(f".//{{*}}g[@class='{pose}']")
+                    self.assertIsNotNone(group.find(".//{*}use[@href='#headwear']"))
+                    self.assertIsNone(group.find(".//{*}path[@fill='#f24352']"))
+                self.assertIn("prefers-reduced-motion: no-preference", svg)
+                self.assertNotEqual(svg[svg.index("<defs>"):], regular[name][regular[name].index("<defs>"):])
+
+    def test_new_year(self):
+        december = pictures(date(2026, 12, 31))
+        self.assertEqual(december, pictures(date(2027, 1, 1)))
+        for svg in december.values():
+            self.assertIn("new-year 2027", svg)
+        for path in (ROOT / "assets/holidays").rglob("*new-year.svg"):
+            self.assertIn(">2031</text>", edition(path.read_text(encoding="utf-8"), 2031))
 
 
 if __name__ == "__main__":
