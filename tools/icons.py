@@ -193,8 +193,20 @@ def work(p):
         panel(p, x, 19, 7, 10, GOLD, LIGHT, GOLD)
 
 
+def study(p):
+    panel(p, 9, 13, 25, 20, BLUE, LIGHT, SHADOW)
+    for x in range(42):
+        v = (21-abs(x-21))//2
+        p.box(x, 14-v, 1, v*2+3, INK)
+        p.box(x, 16-v, 1, max(0, v*2-2), "#685697")
+    p.line(21, 14, 37, 19, GOLD, 2)
+    p.box(37, 19, 2, 12, GOLD)
+    p.box(36, 29, 4, 6, GOLD)
+    p.disc(21, 14, 2, PAPER)
+
+
 def extra_icons():
-    for draw in [document, lock, reports, news, storage, farm, trash, work]:
+    for draw in [document, lock, reports, news, storage, farm, trash, work, study]:
         art = Pixels(46, 42)
         draw(art)
         save(draw.__name__, art, draw.__name__.title())
