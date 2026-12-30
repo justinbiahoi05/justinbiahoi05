@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dang Hoang Huy · README preview</title>
+<style>
+:root { color-scheme:light; --bg:#fff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0; --link:#0969da; --subtle:#f6f8fa; --width:946px; }
+:root.dark { color-scheme:dark; --bg:#0d1117; --fg:#f0f6fc; --muted:#9198a1; --line:#3d444d; --link:#4493f8; --subtle:#151b23; }
+:root.mobile { --width:390px; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+header,footer { max-width:946px; padding:0 16px; margin:20px auto; display:flex; align-items:center; flex-wrap:wrap; gap:8px; color:var(--muted); font-size:13px; }
+header code { margin-right:auto; }
+select,button { border:1px solid var(--line); border-radius:6px; background:var(--subtle); color:var(--fg); padding:5px 12px; cursor:pointer; font:inherit; font-weight:500; }
+button:hover, button[aria-pressed=true] { color:var(--link); border-color:var(--link); }
+.markdown-body { max-width:var(--width); margin:0 auto; padding:28px 32px; border:1px solid var(--line); border-radius:6px; overflow-wrap:break-word; }
+a { color:var(--link); text-decoration:underline; text-underline-offset: .15em; }
+a:hover { text-decoration-thickness:2px; }
+p,ul,details { margin:0 0 16px; }
+ul { padding-left:2em; }
+li+li { margin-top:.25em; }
+h2 { margin:24px 0 16px; padding-bottom:.3em; border-bottom:1px solid var(--line); font:600 1.5em/1.25 "Segoe UI",sans-serif; }
+strong { font-weight:600; }
+img { max-width:100%; height:auto; vertical-align:middle; }
+img[align=left] { float:left; padding-right:20px; box-sizing:content-box; }
+summary { cursor:pointer; } details[open]>summary { margin-bottom:16px; }
+.markdown-body>:last-child { margin-bottom:0; }
+.mobile .markdown-body { padding:16px; }
+@media(max-width:600px) { .markdown-body { padding:16px; border-left:0; border-right:0; } #size { display:none; } header code { font-size:11px; width:100%; } }
+</style>
+</head>
+<body>
+<header>
+  <code>justinbiahoi05 / README.md</code>
+  <select id="season" aria-label="Chọn banner">
+    <option value="readme">Theo lịch</option>
+    <option value="regular">Ngày thường</option>
+    <option value="new-year">Năm mới</option>
+    <option value="tet">Tết Nguyên đán</option>
+    <option value="valentine">Valentine</option>
+    <option value="reunification">30/4 - 1/5</option>
+    <option value="national-day">Quốc khánh</option>
+    <option value="mid-autumn">Trung thu</option>
+    <option value="halloween">Halloween</option>
+    <option value="christmas">Giáng sinh</option>
+  </select>
+  <select id="period" aria-label="Buổi trong ngày">
+    <option value="now">Giờ Việt Nam</option>
+    <option value="morning">Sáng · 05-12h</option>
+    <option value="afternoon">Chiều · 12-18h</option>
+    <option value="night">Tối · 18-05h</option>
+  </select>
+  <button id="size" aria-pressed="false">Điện thoại</button>
+  <button id="theme" aria-pressed="false">Nền tối</button>
+</header>
+<article class="markdown-body" lang="en">__README__</article>
+<footer>Bản xem trước trên máy · GitHub có thể hiển thị phông chữ và khoảng cách hơi khác.</footer>
+<script>
+const root = document.documentElement;
+function toggle(id, mode, active) {
+  const button = document.getElementById(id);
+
+  function set(value) {
+    root.classList.toggle(mode, value);
+    button.setAttribute("aria-pressed", String(value));
+    if (mode === "mobile") document.querySelector("picture source").media = value ? "all" : "(max-width: 600px)";
+  }
+  set(active);
+  button.onclick = () => set(!root.classList.contains(mode));
+}
+toggle("size", "mobile", false);
+toggle("theme", "dark", matchMedia("(prefers-color-scheme: dark)").matches);
+const scenes = __SCENES__;
+const events = Object.entries(__EVENTS__);
+function holiday(iso) {
+  const md = iso.slice(5);
+  const lunar = events.find(([,event]) => event.windows?.some(([start,end]) => start <= iso && iso <= end));
+  if (lunar) return lunar[0];
+  const yearly = events.find(([,event]) => {
+    if (!event.annual) return false;
+    const [start,end] = event.annual;
+    return start <= end ? start <= md && md <= end : md >= start || md <= end;
+  });
+  return yearly?.[0] || "regular";
+}
+const desktop = document.querySelector("picture img");
+const mobile = document.querySelector("picture source");
+const season = document.getElementById("season");
+const period = document.getElementById("period");
+function showScene() {
+  const now = new Date(Date.now() + 7 * 3600000);
+  const hour = now.getUTCHours();
+  const current = holiday(now.toISOString().slice(0,10));
+  const local = hour < 5 || hour >= 18 ? "night" : hour < 12 ? "morning" : "afternoon";
+  const key = (season.value === "readme" ? current : season.value) + (period.value === "now" ? local : period.value);
+  if (desktop.src !== scenes[key][0]) [desktop.src, mobile.srcset] = scenes[key];
+}
+season.onchange = period.onchange = showScene;
+showScene();
+setInterval(showScene, 60000);
+</script>
+</body>
+</html>
