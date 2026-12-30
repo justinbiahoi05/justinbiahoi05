@@ -317,3 +317,45 @@ def foreground(p, rng):
     for x, y, length in [(0, h-25, 25), (22, h-12, 23), (51, h, 18),
                          (w+2, h-29, 24), (w-16, h-9, 21)]:
         foliage(p, rng, x, y, length)
+
+
+# Both poses use the same black cap, white coat and dark saddle.
+CAT_COLORS = dict(k="#181627", b="#363448", s="#b5acb6", c="#ddd5d3", w="#fffaf1",
+                  p="#ed9d9c", n="#b96368", r="#91364f", t="#df6078", g="#a5b498",
+                  R="#f24352", D="#ac223c", Y="#ffcb3a", H="#fff29a", O="#f58937",
+                  P="#ff81b1", V="#834dbb", L="#ba8cef")
+
+CAT = """
+    ...kk...........kk
+    ...kwk.........kwk
+    ...kwckkkkkkkkkcwk
+    ...kcbbbbbbbbbbbck
+    ..kwcbbkkkkkkkbbcck
+    ..kwwcbkkkkkkbbccsk
+    ..kwwwccbbbbbcccwsk
+    ..kcwwwwwwwwwwwccsk
+    ...kcwwwwwwwwwccsk
+    ....kcwwwwwwwwcsk
+    .....kccwwwcccsk
+    .....kwwwwwwwcck
+    .....kwwwwwwwcsk
+    ....kcwwwwwwwccsk
+    ....kwwwwwwcbbcck
+    ....kwwwwwcbbbbbk
+    ...kcwwwwwbbkkkbbk
+    ...kwwwwwwbkkkkkbk
+    ..kcwwwwwwbkkkkkbbk
+    ..kwwwwwwwcbkkkkbbk
+    ..kwwwwwwwwcbbbbbsk
+    ..kcwwwwwwwwccccssk
+    ..kccwwwwwwwwccssbkkkk
+    ...kssccccccccssskkbbbk
+    ....kkkkkkkkkkkkk..kbbk
+    ...................kbbk
+    ...................kbbk
+    ...................kbbk
+    ..................kbbbk
+    .................kcwck
+    ................kwwck
+    .................kkk
+"""
