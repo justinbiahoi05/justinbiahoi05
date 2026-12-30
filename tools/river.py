@@ -636,3 +636,65 @@ def lettering(p, x, y, size):
         for offset, color in [(2, "#50295a"), (1, "#ad5171"), (0, "#fff6d6")]:
             p.sprite(x, y+offset, glyph, {"1": color}, size)
         x += (len(glyph.split()[0])+1)*size + (1 if size == 3 else 0)
+
+
+def fireworks(p, x, y, r, color):
+    for i in range(17):
+        a = i*2*pi/17
+        for j in (.4, .54, .7, .87, 1):
+            d = r*j*(.72 if i%2 else 1)
+            p.box(x+round(cos(a)*d), y+round(sin(a)*d+j*j*r*.23), 1, 1, LIGHT if j < .7 else color)
+    star(p, x, y, 2)
+
+
+FLAG_DAYS = {"reunification", "national-day"}
+
+
+def waving_flag(width):
+    """A small strip of pixel frames. Wind travels from the fixed right edge."""
+    cloth = 30 if width < 300 else 36
+    height = cloth * 2 // 3
+    frames, pad = 20, 5
+    stride = height + 2*pad
+    strip = Pixels(cloth, frames*stride)
+    # Draw the star in cloth coordinates so it bends with the red field.
+    radius = cloth / 5
+    points = []
+    for i in range(10):
+        r = radius if i % 2 == 0 else radius*.382
+        points.append((cloth/2 + r*sin(i*pi/5), height/2 - r*cos(i*pi/5)))
+    stars = []
+    for frame in range(frames):
+        phase = 2*pi*frame/frames
+
+        def displacement(distance):
+            wave = 2*pi*distance - phase
+            return distance * (1 + 3.4*sin(wave) + .55*sin(2*wave))
+
+        for x in range(cloth):
+            distance = 1 - x/(cloth-1)
+            wave = 2*pi*distance - phase
+            lift = round(displacement(distance))
+            y = frame*stride + pad + lift
+            shade = round(2 + 2*cos(wave))
+            red = ("#b81429", "#ce1829", "#e51c2c", "#f32832", "#ff3b40")[shade]
+            strip.box(x, y, 1, height, red)
+            strip.box(x, y, 1, 1, "#ff6461")
+            strip.box(x, y+height-1, 1, 1, "#a7162e")
+        # Subpixel vertices keep the five tips sharp even at phone size.
+        vertices = []
+        for x, y in points:
+            lifted = frame*stride + pad + y + displacement(1-x/cloth)
+            vertices.append(f"{x:.2f},{lifted:.2f}")
+        stars.append(f'<polygon points="{" ".join(vertices)}"/>')
+    return f"""<svg x="{width-18-cloth}" y="{24-pad}" width="{cloth}" height="{stride}" overflow="hidden">
+<style>
+@media (prefers-reduced-motion: no-preference) {{
+  .flag-strip {{ animation: ripple 1.8s steps({frames}) infinite }}
+}}
+@keyframes ripple {{to {{transform:translateY(-{frames*stride}px)}}}}
+</style>
+<g class="flag-strip">{strip.svg()}
+<g fill="#ffdf19" shape-rendering="geometricPrecision">{"".join(stars)}</g>
+</g>
+</svg>"""
