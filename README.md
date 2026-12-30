@@ -90,20 +90,8 @@ GPA 3.30/4.00 · TOEIC Listening & Reading 795/990 (Dec 2026)<br clear="left">
 **Networking & data** · REST APIs, TCP sockets, SQL, JDBC and multithreading<br>
 **On-device processing** · TensorFlow Lite, Whisper.cpp and YOLO
 
-## 05 / Contribution arcade
+## GitHub contributions
 
-A daily orbit through my GitHub contributions.
+<a href="https://github.com/justinbiahoi05?tab=overview"><img src="https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/river-lights.svg" width="100%" alt="A year of GitHub contributions along the Han River. Each column is a week, from Sunday to Saturday. Brighter windows mean more contributions."></a>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph.svg">
-  <img src="https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/pacman-contribution-graph.svg" width="1200" alt="Pac-Man animation of justinbiahoi05's real GitHub contribution calendar.">
-</picture>
-
-<sub>[Contribution calendar](https://github.com/justinbiahoi05?tab=overview) · [Generation workflow](https://github.com/justinbiahoi05/justinbiahoi05/actions/workflows/pacman.yml)</sub>
-
----
-
-<p align="center"><strong>Build. Learn. Explore.</strong><br><sub>Dang Hoang Huy | Software Developer</sub><br><a href="https://danghoanghuy-portfolio.vercel.app/">Portfolio</a> · <a href="https://danghoanghuy-portfolio.vercel.app/resume.pdf">Resume</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=danghoangdanghoang2018@gmail.com">Email</a></p>
-
-<p align="center"><sub>Adapted from Aurora Veil, Neural Pulse Lattice, Tech Sphere, and Pac-Man Graph in <a href="https://github.com/beydemirfurkan/awesome-github-profile">Awesome GitHub Profile</a> · <a href="./ATTRIBUTION.md">Credits &amp; licenses</a></sub></p>
+Each column is a week. Brighter windows mark busier days. [How it works](./tools/river_lights.py) · [Credits](./ATTRIBUTION.md)

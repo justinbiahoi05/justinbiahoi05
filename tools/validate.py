@@ -103,25 +103,28 @@ def main():
     record("Profile banner", "PASS" if valid else "FAIL", "Desktop and mobile artwork with optional animation")
     try:
         import yaml
-        wf = yaml.load((ROOT / ".github/workflows/pacman.yml").read_text(), Loader=yaml.BaseLoader)
+        wf = yaml.load((ROOT / ".github/workflows/river-lights.yml").read_text(), Loader=yaml.BaseLoader)
         assert set(wf["on"]) == {"schedule", "workflow_dispatch", "push"}
         assert wf["on"]["push"]["branches"] == ["master"]
         assert wf["permissions"] == {}
         job = wf["jobs"]["generate"]
         assert job["permissions"] == {"contents": "write"}
         assert "refs/heads/master" in job["if"]
-        assert wf["concurrency"]["group"] == "pacman-output"
+        assert wf["concurrency"]["group"] == "river-lights-output"
         steps = job["steps"]
         actions = [s for s in steps if "uses" in s]
         assert len(actions) == 2
         assert all(re.fullmatch(r"[\w.-]+/[\w.-]+@[0-9a-f]{40}", s["uses"]) for s in actions)
-        assert actions[0]["with"]["github_user_name"] == "justinbiahoi05"
-        assert actions[0]["with"]["games"] == "pacman"
+        assert actions[0]["with"]["persist-credentials"] == "false"
         assert actions[1]["with"]["target_branch"] == "output"
         assert actions[1]["with"]["keep_history"] == "true"
-        for filename in ["pacman-contribution-graph.svg", "pacman-contribution-graph-dark.svg"]:
-            assert f"/output/{filename}" in readme
-            assert filename in steps[1]["run"]
+        assert "/output/river-lights.svg" in readme
+        assert "tools/river_lights.py" in steps[1]["run"]
+        seasonal = yaml.load((ROOT / ".github/workflows/profile-banner.yml").read_text(), Loader=yaml.BaseLoader)
+        update = seasonal["jobs"]["update"]
+        assert seasonal["permissions"] == {} and update["permissions"] == {"contents": "write"}
+        assert "refs/heads/master" in update["if"]
+        assert "assets/{,mobile/}han-river.svg" in update["steps"][-1]["run"]
         record("Workflow YAML and configuration", "PASS", "Pinned actions; master-only generation; daily/manual triggers; minimal contents write; history preserved; matching output URLs")
     except ImportError:
         record("Workflow YAML and configuration", "NOT RUN", "Install PyYAML to validate")
@@ -138,6 +141,7 @@ def main():
         assert more.count('<br clear="left">') == 7
         assert "Browse all projects" not in more
         assert html.count('<br clear="left">') == 12
+        assert not re.search("[—–]", readme)
         record("Markdown parse", "PASS", "Four headings, three featured projects and seven collapsible projects")
     except ImportError:
         record("Markdown parse", "NOT RUN", "Install markdown-it-py to validate")
