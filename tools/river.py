@@ -554,3 +554,55 @@ def drift(w, key):
         f'style="animation-delay:-{i*3.71:.2f}s;animation-duration:{6+i%6}s">{item}</g></g>'
         for i in range(count)
     )
+
+
+MOTION = """
+.reaction,.landing,.fall,.rise {opacity:0}
+@media (prefers-reduced-motion: no-preference) {
+  .fall,.rise {animation:fall 9s linear infinite;transform-origin:3px 3px}
+  .rise {animation-direction:reverse}
+  .back {animation:back 10s steps(1) infinite}
+  .reaction {animation:pop 10s linear infinite;transform-origin:10px 40px}
+  .flare {animation:shine 10s linear infinite}
+  .landing {animation:land 10s linear infinite}
+  .tail {transform-origin:21px 24px;animation:wag 1.6s steps(6) infinite alternate}
+  .burst {transform-box:fill-box;transform-origin:center;animation:burst 3.8s ease-out infinite}
+  .birds {animation:fly 7s steps(32) infinite alternate}
+  .light {animation:glow 2.2s ease-in-out infinite alternate}
+  .water {animation:shimmer 1.6s steps(6) infinite alternate}
+}
+@keyframes glow {from {opacity:.38} to {opacity:1}}
+@keyframes shimmer {from {opacity:.5} to {opacity:1;transform:translateX(6px)}}
+@keyframes fly {to {transform:translate(-24px,-5px)}}
+@keyframes fall {
+  0% {opacity:0;transform:translate(0,0)}
+  12% {opacity:.8}
+  32% {transform:translate(-13px,56px) rotate(125deg)}
+  60% {transform:translate(12px,112px) rotate(240deg)}
+  88% {opacity:.95}
+  100% {opacity:0;transform:translate(-14px,193px) rotate(390deg)}
+}
+@keyframes back {0%,49% {opacity:1} 31% {opacity:0}}
+@keyframes pop {
+  0%,30.99%,49%,100% {opacity:0;transform:scale(.55)}
+  31% {opacity:1;transform:scale(.62)}
+  33% {opacity:1;transform:scale(1.21)}
+  35%,46% {opacity:1;transform:scale(1.12)}
+  48.99% {opacity:1;transform:scale(.68)}
+}
+@keyframes shine {0%,31%,49%,100% {opacity:0} 33% {opacity:1} 38%,46% {opacity:.8}}
+@keyframes land {
+  0%,12% {opacity:0;transform:translate(36px,-70px)}
+  17% {opacity:1}
+  28%,34% {opacity:1;transform:translate(8px,-3px)}
+  40% {opacity:1;transform:translate(-5px,-10px) rotate(90deg)}
+  51%,100% {opacity:0;transform:translate(-18px,23px) rotate(180deg)}
+}
+@keyframes wag {from {transform:rotate(-26deg)} to {transform:rotate(32deg)}}
+@keyframes burst {
+  0% {opacity:0;transform:scale(.06)}
+  12% {opacity:1}
+  52% {opacity:1;transform:scale(1)}
+  85%,100% {opacity:0;transform:translateY(5px) scale(1.12)}
+}
+"""
