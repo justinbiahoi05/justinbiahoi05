@@ -134,8 +134,18 @@ def reports(p):
     p.sprite(25, 2, ".kk.kk. kppkppk kwppppk .kpppk. ..kpk.. ...k...", {"p": PINK, "w": LIGHT, "k": INK}, 2)
 
 
+def news(p):
+    panel(p, 3, 7, 37, 29, LILAC, PAPER, BLUE)
+    panel(p, 3, 4, 31, 32, PAPER, LIGHT, LILAC)
+    p.box(8, 9, 21, 3, SHADOW)
+    p.box(8, 15, 10, 9, PINK)
+    for i in range(3):
+        p.box(20, 15+i*4, 9, 2, SHADOW)
+    p.box(8, 27, 21, 2, SHADOW)
+
+
 def extra_icons():
-    for draw in [document, lock, reports]:
+    for draw in [document, lock, reports, news]:
         art = Pixels(46, 42)
         draw(art)
         save(draw.__name__, art, draw.__name__.title())
