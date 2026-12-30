@@ -117,8 +117,17 @@ def document(p):
     p.box(21, 36, 3, 3, INK)
 
 
+def lock(p):
+    for r, color in [(12, INK), (10, PAPER), (7, INK), (5, None)]:
+        p.disc(21, 15, r, color)
+    panel(p, 5, 15, 33, 23, MINT, LIGHT, "#37988b")
+    p.disc(21, 24, 4, SHADOW)
+    p.box(19, 25, 5, 7, SHADOW)
+    star(p, 36, 7, 3, GOLD)
+
+
 def extra_icons():
-    for draw in [document]:
+    for draw in [document, lock]:
         art = Pixels(46, 42)
         draw(art)
         save(draw.__name__, art, draw.__name__.title())
