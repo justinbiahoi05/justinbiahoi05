@@ -231,3 +231,4 @@ if __name__ == "__main__":
     extra_icons()
     skill("Flutter", "#d3edff", ".........ccccc ........ccccc .......ccccc ......ccccc .....ccccc ....ccccc ...ccccc ..ccccc..ccccc ...ccc..ccccc ....c..ccccc ......bbbbb .....bbbbb ......ddddd .......ddddd ........ddddd .........ddddd")
     skill("Dart", "#c6f0f2", ".....cccccc ....cccccccc ...cccccccccc ..cccccccccccc ..bddddddddccc ..bbdddddddbcc ..bbbddddddbbc ..bbbbdddddbbb ..bbbbbddddbbb ..bbbbbbdddbbb ...bbbbbbddbbb ....bbbbbbbdbb .....bbbbbbbbb ......bbbbbbbb ..........bbbb")
+    skill("Android", "#d7f5db", ".k............k ..k..........k ...k........k ....kkkkkkkk ...kggggggggk ..kggggggggggk .kggggggggggggk .kggkkggggkkggk kgggkkggggkkgggk kggggggggggggggk kkkkkkkkkkkkkkkk .kggggggggggggk .kggggggggggggk ..kkkkkkkkkkkk")

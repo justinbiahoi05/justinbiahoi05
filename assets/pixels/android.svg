@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="166" viewBox="0 0 96 83">
+<title>Android</title>
+<rect width="96" height="77" rx="7" fill="#d7f5db"/>
+<g transform="translate(18 3) scale(3)" shape-rendering="crispEdges"><path fill="#171532" d="M3 1h1v1h-1ZM16 1h1v1h-1ZM4 2h1v1h-1ZM15 2h1v1h-1ZM5 3h1v1h-1ZM14 3h1v1h-1ZM6 4h8v1h-8ZM5 5h1v1h-1ZM14 5h1v1h-1ZM4 6h1v1h-1ZM15 6h1v1h-1ZM3 7h1v2h-1ZM16 7h1v2h-1ZM6 8h2v2h-2ZM12 8h2v2h-2ZM2 9h1v2h-1ZM17 9h1v2h-1ZM2 11h16v1h-16ZM3 12h1v2h-1ZM16 12h1v2h-1ZM4 14h12v1h-12Z"/>
+<path fill="#55ca8c" d="M6 5h8v1h-8ZM5 6h10v1h-10ZM4 7h12v1h-12ZM4 8h2v1h-2ZM14 8h2v1h-2ZM3 9h3v1h-3ZM8 8h4v2h-4ZM14 9h3v1h-3ZM3 10h14v1h-14ZM4 12h12v2h-12Z"/></g>
+<text x="48" y="66" text-anchor="middle" font-family="Consolas,monospace" font-weight="bold" font-size="14" fill="#171532">Android</text>
+</svg>
