@@ -786,3 +786,93 @@ def tint(scene, time):
         for color, pair in palette.items():
             scene = scene.replace(color, pair[time == "night"])
     return scene
+
+
+def banner(mobile=False, key=None, year=None, time="afternoon"):
+    w, h = (260, 180) if mobile else (480, 164)
+    sun, high = (165, 103) if mobile else (347, 78)
+    water = h-42
+    p, glints, sky = (Pixels(w, h) for _ in range(3))
+    rng = Random(505)
+    for _ in range(w//4):
+        x, y = rng.randrange(w), rng.randint(1, high-22)
+        if x > (210 if mobile else 329) or y < 17:
+            p.box(x, y, 1, 1, rng.choice(["#f9a8bb", "#bfa2d9", LIGHT]))
+    for x, y, r in [(14, 11, 1), (sun-39, 12, 2), (sun+47, high-31, 2),
+                    (sun-93, 13, 2), (sun-119, 10, 1)]:
+        star(sky, x, y, r)
+    p.disc(sun, high, 24, "#ffb478")
+    p.disc(sun, high, 23, "#ffdc89")
+    p.disc(sun, high, 22, "#fff4bb")
+    if time == "night" and key != "mid-autumn":
+        p.disc(sun+8, high-8, 20, None)
+    for x, bottom, width, height in [(-9, high+3, 69, 11), (sun-157, high+6, 64, 13),
+                                    (sun-100, high-9, 64, 6), (sun+40, high-17, 100, 21),
+                                    (sun+12, high+6, 99, 9), (sun-68, high+8, 49, 5)]:
+        cloud(p, rng, x, bottom, width, height, "#fa9489", "#ffcc94")
+    birds = Pixels(w, h)
+    for dx, dy in [(-53, -4), (-64, -9), (-73, -5), (-42, -13)]:
+        birds.sprite(sun+dx, high+dy, "k...k .k.k. ..k..", {"k": "#633d68"})
+    skyline(p, rng, sun, water)
+    river(p, glints, rng, sun, water)
+    bridge(p, rng, water)
+    foreground(p, rng)
+    effects = Pixels(w, h)
+    seasonal(p, effects, key, sun, high)
+    if time == "night":
+        for _ in range(w//3):
+            sx, sy = rng.randrange(w), rng.randrange(high-8)
+            if sy < 17 or (sx > (210 if mobile else 322) and sy < high-28):
+                sky.box(sx, sy, 1, 1, LIGHT)
+    elif key == "mid-autumn":
+        p.disc(sun-8, high-8, 4, "#ffdf99")
+        p.disc(sun+6, high-4, 2, "#ffdf99")
+    x, y, scale = (17, 23, 2) if mobile else (20, 22, 3)
+    name = Pixels(w, h)
+    lettering(name, x, y, scale)
+    baseline = y + 11*scale + (12 if mobile else 14)
+    p.sprite(x, baseline-8, "..ooo.. .ooooo. ooooooo ooo.ooo ooooooo .ooooo. ..ooo.. ...o...", {"o": "#ffdc87"})
+    event = f" · {key}" if key else ""
+    if key == "new-year":
+        event += f" {year}"
+    dusk = sky_colors(key, time)
+    effect_class = "burst" if key in ("new-year", "tet", "national-day") else "light"
+    scene = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w*3}" height="{h*3}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc">
+<title id="title">Dang Hoang Huy · {time.title()} in Da Nang{escape(event)}</title>
+<desc id="desc">A black and white cat watches the {time} sky over Dragon Bridge in Da Nang, Vietnam. A golden dragon stretches from its head on the left across three arches to its tail on the right.</desc>
+<style>{MOTION}</style>
+<defs>
+{headwear(key)}
+<radialGradient id="gleam">
+<stop stop-color="#fff"/><stop offset=".27" stop-color="#fff" stop-opacity=".85"/>
+<stop offset="1" stop-color="#e3eeff" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="twilight" x2="0" y2="1">
+<stop stop-color="{dusk[0]}"/><stop offset=".22" stop-color="{dusk[1]}"/>
+<stop offset=".41" stop-color="{dusk[2]}"/><stop offset=".58" stop-color="{dusk[3]}"/>
+<stop offset=".73" stop-color="#ffdd91"/>
+</linearGradient>
+<linearGradient id="river" x2="0" y2="1">
+<stop stop-color="#f28988"/><stop offset=".4" stop-color="#9f548e"/><stop offset="1" stop-color="#473a77"/>
+</linearGradient>
+<clipPath id="frame"><rect width="{w}" height="{h}" rx="5"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="{w}" height="{h}" fill="url(#twilight)"/>
+<rect y="{water}" width="{w}" height="{h-water}" fill="url(#river)"/>
+<g shape-rendering="crispEdges">
+{p.svg()}
+<g class="birds">{birds.svg()}</g>
+<g class="{effect_class}">{effects.svg()}</g>
+<g class="light">{sky.svg()}</g>
+<g class="water">{glints.svg()}</g>
+{cat(w,h,key)}
+{drift(w,key)}
+{waving_flag(w) if key in FLAG_DAYS else ""}
+{name.svg()}
+</g>
+<text x="{x+12}" y="{baseline}" font-family="Consolas, monospace" font-size="{9 if mobile else 10}" font-weight="bold" fill="#fff8dc" stroke="#7d395f" stroke-width="1.3" paint-order="stroke">Da Nang, Vietnam</text>
+</g>
+</svg>
+"""
+    return tint(scene, time)
