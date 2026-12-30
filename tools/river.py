@@ -252,3 +252,21 @@ def bridge(p, rng, water):
         p.box(x, deck-2, 1, 2, "#a25771")
         p.box(x, deck-2, 1, 1, LIGHT)
         p.box(x, deck+1, rng.randint(1, 3), 1, LIGHT)
+
+
+def river(p, glints, rng, sun, water):
+    for _ in range(p.w*2):
+        x, y = rng.randrange(p.w), rng.randint(water, p.h-1)
+        color = rng.choice(["#6f4685", "#b66696", "#764d98", "#d47491"])
+        if abs(x-sun) < 24+(y-water)*.45:
+            color = rng.choice(["#fa8a7b", "#ffc67b", "#ffae74"])
+        elif abs(x-sun) % 36 < 4:
+            color = rng.choice([GOLD, "#ec7185"])
+        p.box(x, y, rng.randint(1, 10), 1, color)
+    for _ in range(100):
+        y = rng.randint(water, p.h-1)
+        x = sun+round(rng.gauss(0, 5+(y-water)*.35))
+        if y < p.h-16 and x < p.w-(72 if p.w < 300 else 103):
+            glints.box(x, y, rng.randint(2, 8), 1, rng.choice([GOLD, LIGHT, "#ff986f"]))
+    for x in range(1, p.w, 4):
+        p.box(x, water-2, rng.choice([1, 2]), 1, rng.choice([GOLD, "#ff7e79", "#ab72a6"]))
