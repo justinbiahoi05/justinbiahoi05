@@ -511,3 +511,46 @@ def reaction(key):
 </g>
 {bust.svg()}{hat}
 </g></g>"""
+
+
+def cat(w, h, key):
+    x, y = w-(68 if w < 300 else 101), h-40
+    rows = CAT.split()
+    body, tail = Pixels(24, 25), Pixels(24, 32)
+    body.sprite(0, 0, " ".join(rows[:25]), CAT_COLORS)
+    tail.sprite(0, 25, " ".join(rows[25:]), CAT_COLORS)
+    hat = '<use href="#headwear" transform="translate(11 4)"/>' if key else ""
+    height = len(HEADWEAR[key].split()) if key else 0
+    return f"""<g transform="translate({x} {y})">
+<g class="back">
+<g class="tail">{tail.svg()}</g>{body.svg()}{hat}
+</g>
+<g transform="translate(0 {-max(0, height-3)})"><g class="landing">{particle(key)}</g></g>
+{reaction(key)}
+</g>"""
+
+
+def particle(key):
+    petal = Pixels(8, 8)
+    if key == "christmas":
+        star(petal, 3, 3, 2, "#efffff")
+    elif key == "valentine":
+        petal.sprite(0, 0, ".pp.pp. pwppppp ppppppp .ppppp. ..ppp.. ...p...", {"w": LIGHT, "p": "#ff688b"})
+    elif key == "mid-autumn":
+        petal.sprite(0, 0, "..oo.. .roor. rrrrrr rwoorr rwoorr rrrrrr .roor. ..oo..", {"o": GOLD, "r": "#ff6249", "w": LIGHT})
+    else:
+        colors = {"tet": "#ffcf35", "new-year": "#ff9fc9", "halloween": "#ff9438",
+                  "national-day": "#ffdf47", "reunification": "#ff8074"}
+        petal.sprite(0, 0, "...ppp .ppwwp ppppp. .ppb.. .b....", {"p": colors.get(key, "#ffafbd"), "w": LIGHT, "b": "#b55476"})
+    return petal.svg()
+
+
+def drift(w, key):
+    item = particle(key)
+    count = (12 if w < 300 else 19) + (15 if key == "christmas" else 0)
+    motion = "rise" if key == "mid-autumn" else "fall"
+    return "".join(
+        f'<g transform="translate({(i*71+9)%w} -8)"><g class="{motion}" '
+        f'style="animation-delay:-{i*3.71:.2f}s;animation-duration:{6+i%6}s">{item}</g></g>'
+        for i in range(count)
+    )
