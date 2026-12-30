@@ -184,8 +184,17 @@ def trash(p):
     star(p, 37, 24, 3, GOLD)
 
 
+def work(p):
+    panel(p, 12, 4, 18, 13, GOLD, LIGHT, "#c25947")
+    p.box(17, 9, 8, 5, None)
+    panel(p, 2, 11, 38, 26, "#c5694f", PAPER, "#733650")
+    panel(p, 2, 11, 38, 13, "#eb9654", PAPER, "#b45442")
+    for x in (9, 27):
+        panel(p, x, 19, 7, 10, GOLD, LIGHT, GOLD)
+
+
 def extra_icons():
-    for draw in [document, lock, reports, news, storage, farm, trash]:
+    for draw in [document, lock, reports, news, storage, farm, trash, work]:
         art = Pixels(46, 42)
         draw(art)
         save(draw.__name__, art, draw.__name__.title())
