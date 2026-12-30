@@ -152,8 +152,31 @@ def storage(p):
         p.box(30, y+5, 3, 3, MINT)
 
 
+def farm(p):
+    p.sprite(4, 2, """
+      ...........kkkkkk
+      .kkkkkk...kgggggk
+      .kwggggk.kggwgggk
+      .kggwgggkggwgggk
+      ..kggwggkgwgggk
+      ...kkgggkgkkkk
+      .....kkkgk
+      .......kgk
+      .......kgk
+      ..kkkkkkkkkkkkkk
+      ..kwwwwwwwwwwwwk
+      ..kooooooooooook
+      ..kkkkkkkkkkkkkk
+      ...kkoooooooobbk
+      ....kooooooobbk
+      ....kooooooobbk
+      .....kooooobbk
+      .....kkkkkkkkk
+    """, dict(g=MINT, k=INK, w=LIGHT, o=GOLD, b="#e3694f"), 2)
+
+
 def extra_icons():
-    for draw in [document, lock, reports, news, storage]:
+    for draw in [document, lock, reports, news, storage, farm]:
         art = Pixels(46, 42)
         draw(art)
         save(draw.__name__, art, draw.__name__.title())
