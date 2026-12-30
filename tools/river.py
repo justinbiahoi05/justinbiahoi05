@@ -270,3 +270,50 @@ def river(p, glints, rng, sun, water):
             glints.box(x, y, rng.randint(2, 8), 1, rng.choice([GOLD, LIGHT, "#ff986f"]))
     for x in range(1, p.w, 4):
         p.box(x, water-2, rng.choice([1, 2]), 1, rng.choice([GOLD, "#ff7e79", "#ab72a6"]))
+
+
+def foliage(p, rng, x, y, length):
+    for _ in range(20):
+        dx = rng.randint(-length, length)
+        dy = rng.randint(-length, 4)
+        p.line(x, y, x+dx, y+dy, INK)
+        for i in range(5):
+            a, b = x+dx+rng.randint(-4, 4), y+dy+rng.randint(-3, 3)
+            p.box(a, b, rng.randint(2, 6), rng.randint(2, 4), INK)
+            if rng.random() < .15:
+                p.box(a, b, 2, 1, "#6a3964")
+
+
+def foreground(p, rng):
+    w, h = p.w, p.h
+    # Wires, ceramic insulators and a street light on the near bank.
+    post = w-18
+    for height, sag in [(10, 10), (14, 11), (23, 9)]:
+        span = 46 if w < 300 else 75
+        last = (post, height)
+        for i in range(1, span+1):
+            t = i/span
+            y = round(height*(1-t) + sag*4*t*(1-t))
+            p.line(*last, post-i, y, INK)
+            last = post-i, y
+    p.box(post, 0, 5, h, INK)
+    p.box(post, 0, 1, h, "#763d65")
+    for y in (12, 24, 37):
+        p.box(post-13, y, 29, 2, INK)
+        for x in (-11, -5, 8, 12):
+            p.box(post+x, y-4, 2, 5, INK)
+            p.box(post+x-1, y-3, 4, 1, INK)
+    p.line(post-9, 38, post, 47, INK, 2)
+    p.line(post, 76, post-19, 56, INK, 2)
+    p.box(post-27, 55, 12, 3, INK)
+    p.box(post-26, 58, 8, 2, LIGHT)
+    p.box(post+4, 46, 8, 19, SHADOW)
+    p.box(post+6, 47, 6, 17, INK)
+    for x in range(0, w, 49):
+        p.box(x, h-16, 4, 16, INK)
+    p.box(0, h-15, w, 4, INK)
+    p.box(0, h-16, w, 1, "#f8967d")
+    p.box(0, h-6, w, 1, INK)
+    for x, y, length in [(0, h-25, 25), (22, h-12, 23), (51, h, 18),
+                         (w+2, h-29, 24), (w-16, h-9, 21)]:
+        foliage(p, rng, x, y, length)
