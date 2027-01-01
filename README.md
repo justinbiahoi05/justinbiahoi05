@@ -1,7 +1,7 @@
 <p>
 <picture>
-  <source media="(max-width: 600px)" srcset="./assets/mobile/han-river.svg">
-  <img src="./assets/han-river.svg" width="100%" alt="Dang Hoang Huy · Da Nang, Vietnam. A black and white cat watches Dragon Bridge over the Han River.">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/master/assets/mobile/han-river.svg">
+  <img src="https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/master/assets/han-river.svg" width="100%" alt="Dang Hoang Huy · Da Nang, Vietnam. A black and white cat watches Dragon Bridge over the Han River.">
 </picture>
 </p>
 

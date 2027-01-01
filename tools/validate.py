@@ -5,6 +5,7 @@ import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+RAW = "https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/master/"
 SVG = "{http://www.w3.org/2000/svg}"
 results = []
 
@@ -32,7 +33,9 @@ class ProfileHTML(HTMLParser):
             if name.startswith("on") or name in {"style", "class"}:
                 self.errors.append(f"README relies on unsupported attribute: {name}")
             if name in {"src", "srcset", "href"}:
-                if value.startswith("./"):
+                if value.startswith(RAW + "assets/"):
+                    self.paths.append("./" + value.removeprefix(RAW))
+                elif value.startswith("./"):
                     self.paths.append(value)
                 elif value.startswith("https://"):
                     self.external.append(value)
@@ -97,7 +100,7 @@ def main():
         project_errors.append(f"Expected ten case studies, found {len(projects)}")
     record("Projects", "FAIL" if project_errors else "PASS", project_errors or "Ten illustrations and ten case studies")
     banners = ["./assets/mobile/han-river.svg", "./assets/han-river.svg"]
-    valid = paths[:2] == banners and all(
+    valid = paths[:2] == banners and all(RAW + name[2:] in readme for name in banners) and all(
         (ROOT / name).is_file() and "prefers-reduced-motion: no-preference" in (ROOT / name).read_text(encoding="utf-8")
         for name in banners)
     record("Profile banner", "PASS" if valid else "FAIL", "Desktop and mobile artwork with optional animation")

@@ -40,7 +40,7 @@ class Pixels:
 
     def svg(self):
         # Merge identical runs across rows. Each colour needs just one SVG path.
-        paths, active = {}, {}
+        paths, active, origins = {}, {}, {}
         for y, row in enumerate(self.rows + [[]]):
             runs = set()
             x = 0
@@ -52,7 +52,12 @@ class Pixels:
             for key in sorted(active.keys() - runs):
                 color, x, width = key
                 start = active.pop(key)
-                paths.setdefault(color, []).append(f"M{x} {start}h{width}v{y-start}h-{width}Z")
+                # Closing a rectangle returns to its origin. Relative moves
+                # keep repeated pixel patterns compact under gzip.
+                prev_x, prev_y = origins.get(color, (0, 0))
+                move = f"m{x-prev_x} {start-prev_y}".replace(" -", "-")
+                paths.setdefault(color, []).append(f"{move}h{width}v{y-start}h-{width}z")
+                origins[color] = (x, start)
             for key in runs:
                 active.setdefault(key, y)
         return "\n".join(f'<path fill="{color}" d="{"".join(parts)}"/>' for color, parts in paths.items())
@@ -525,7 +530,7 @@ def cat(w, h, key):
 <g class="back">
 <g class="tail">{tail.svg()}</g>{body.svg()}{hat}
 </g>
-<g transform="translate(0 {-max(0, height-3)})"><g class="landing">{particle(key)}</g></g>
+<g transform="translate(0 {-max(0, height-3)})"><g class="landing"><use href="#particle"/></g></g>
 {reaction(key)}
 </g>"""
 
@@ -546,12 +551,11 @@ def particle(key):
 
 
 def drift(w, key):
-    item = particle(key)
     count = (12 if w < 300 else 19) + (15 if key == "christmas" else 0)
     motion = "rise" if key == "mid-autumn" else "fall"
     return "".join(
         f'<g transform="translate({(i*71+9)%w} -8)"><g class="{motion}" '
-        f'style="animation-delay:-{i*3.71:.2f}s;animation-duration:{6+i%6}s">{item}</g></g>'
+        f'style="animation-delay:-{i*3.71:.2f}s;animation-duration:{6+i%6}s"><use href="#particle"/></g></g>'
         for i in range(count)
     )
 
@@ -843,6 +847,7 @@ def banner(mobile=False, key=None, year=None, time="afternoon"):
 <style>{MOTION}</style>
 <defs>
 {headwear(key)}
+<g id="particle">{particle(key)}</g>
 <radialGradient id="gleam">
 <stop stop-color="#fff"/><stop offset=".27" stop-color="#fff" stop-opacity=".85"/>
 <stop offset="1" stop-color="#e3eeff" stop-opacity="0"/>

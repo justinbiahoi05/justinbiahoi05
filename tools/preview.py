@@ -14,6 +14,7 @@ from river import banner
 from river_lights import lights
 
 ROOT = Path(__file__).resolve().parents[1]
+RAW = "https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/"
 
 
 def build():
@@ -41,9 +42,11 @@ def build():
     # when available. Only the preview uses data URIs.
     def embed(match):
         attr, src = match.groups()
+        if src.startswith(RAW + "master/assets/"):
+            src = "./" + src.removeprefix(RAW + "master/")
         if src.startswith("./assets/"):
             content = (ROOT / src).read_bytes()
-        elif src.startswith("https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/output/"):
+        elif src.startswith(RAW + "output/"):
             try:
                 content = subprocess.check_output(
                     ["git", "show", "origin/output:" + src.split("/")[-1]],

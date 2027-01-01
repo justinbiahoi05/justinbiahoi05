@@ -136,11 +136,13 @@ def lights(start, levels):
 
 if __name__ == "__main__":
     today = datetime.now(VIETNAM).date()
-    request = Request(f"{URL}?to={today}", headers={"User-Agent": "justinbiahoi05-profile"})
+    # GitHub's default calendar is rolling. A "to" parameter selects a calendar year.
+    request = Request(URL, headers={"User-Agent": "justinbiahoi05-profile"})
     with urlopen(request, timeout=30) as response:
         start, levels = Calendar().read(response.read().decode())
-    if start + timedelta(days=len(levels)-1) != today:
-        raise ValueError("Unexpected calendar date range")
+    end = start + timedelta(days=len(levels)-1)
+    if end != today:
+        raise ValueError(f"Unexpected calendar date range: {start} to {end}, expected end {today}")
     svg = lights(start, levels)
     ET.fromstring(svg)
     Path("dist").mkdir(exist_ok=True)
