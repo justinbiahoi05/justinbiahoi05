@@ -1,5 +1,4 @@
 """Render the two profile images using the Vietnamese holiday calendar."""
-import re
 from datetime import datetime
 from json import loads
 from pathlib import Path
@@ -8,6 +7,7 @@ from zoneinfo import ZoneInfo
 from river import banner, phase
 
 ROOT = Path(__file__).resolve().parents[1]
+RAW = "https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/"
 EVENTS = loads((ROOT / "tools/holidays.json").read_text(encoding="utf-8"))
 VIETNAM = ZoneInfo("Asia/Ho_Chi_Minh")
 
@@ -22,10 +22,7 @@ def select(day):
     for key, event in EVENTS.items():
         if "annual" in event:
             start, end = event["annual"]
-            if start <= end:
-                if start <= md <= end:
-                    return key
-            elif md >= start or md <= end:
+            if start <= md <= end or (start > end and (md >= start or md <= end)):
                 return key
     return None
 
@@ -37,32 +34,10 @@ def pictures(day, time="afternoon"):
             (("han-river.svg", False), ("mobile/han-river.svg", True))}
 
 
-def edition(svg, year):
-    result, count = re.subn(r'(<text id="edition" [^>]*>)\d{4}(</text>)',
-                            lambda m: f"{m[1]}{year}{m[2]}", svg)
-    if count != 1:
-        raise ValueError("Expected one New Year edition")
-    return result
-
-
-def save(path, value):
-    if not path.exists() or path.read_text(encoding="utf-8") != value:
-        path.write_text(value, encoding="utf-8", newline="\n")
-
-
-def main():
-    now = datetime.now(VIETNAM)
-    today = now.date()
-    key = select(today)
-    print(today, key or "han-river")
-    for name, svg in pictures(today, phase(now.hour)).items():
-        save(ROOT / "assets" / name, svg)
-    if key == "new-year":
-        year = today.year + (today.month == 12)
-        for prefix in ("", "mobile-", "still/", "still/mobile-"):
-            svg = ROOT / "assets/holidays" / (prefix + "new-year.svg")
-            save(svg, edition(svg.read_text(encoding="utf-8"), year))
-
-
 if __name__ == "__main__":
-    main()
+    now = datetime.now(VIETNAM)
+    print(now.date(), select(now.date()) or "han-river", phase(now.hour))
+    for name, svg in pictures(now.date(), phase(now.hour)).items():
+        path = ROOT / "assets" / name
+        if not path.exists() or path.read_text(encoding="utf-8") != svg:
+            path.write_text(svg, encoding="utf-8", newline="\n")

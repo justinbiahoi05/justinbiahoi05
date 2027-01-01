@@ -5,16 +5,12 @@ from datetime import date, datetime
 import http.server
 import json
 import os
-from pathlib import Path
 import re
 import subprocess
 
-from profile_banner import EVENTS, VIETNAM
+from profile_banner import EVENTS, RAW, ROOT, VIETNAM
 from river import banner
 from river_lights import lights
-
-ROOT = Path(__file__).resolve().parents[1]
-RAW = "https://raw.githubusercontent.com/justinbiahoi05/justinbiahoi05/"
 
 
 def build():

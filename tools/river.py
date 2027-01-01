@@ -1,11 +1,11 @@
 """Pixel art for Huy's profile. Draw on an integer grid and export self-contained SVG."""
+from functools import cache
 from html import escape
 from itertools import groupby
 from math import cos, sin, pi, sqrt
-from random import Random
+from pathlib import Path
 
 INK = "#171532"
-SHADOW = "#302450"
 GOLD = "#ffbd68"
 LIGHT = "#fff1c9"
 
@@ -21,22 +21,16 @@ class Pixels:
             for row in range(max(0, y), min(self.h, y + h)):
                 self.rows[row][left:right] = [color] * (right - left)
 
-    def line(self, x, y, end_x, end_y, color, size=1):
-        steps = max(abs(x - end_x), abs(y - end_y), 1)
-        for i in range(steps + 1):
-            self.box(round(x + (end_x - x) * i / steps),
-                     round(y + (end_y - y) * i / steps), size, size, color)
-
     def disc(self, x, y, r, color):
         for dy in range(-r, r + 1):
             dx = round(sqrt(r * r - dy * dy))
             self.box(x - dx, y + dy, 2 * dx + 1, 1, color)
 
-    def sprite(self, x, y, rows, palette, scale=1):
+    def sprite(self, x, y, rows, palette):
         for j, row in enumerate(rows.split()):
             for i, char in enumerate(row):
-                if char in palette:
-                    self.box(x + i * scale, y + j * scale, scale, scale, palette[char])
+                if char != ".":
+                    self.rows[y+j][x+i] = palette[char]
 
     def svg(self):
         # Merge identical runs across rows. Each colour needs just one SVG path.
@@ -70,444 +64,44 @@ def star(p, x, y, r=2, color=LIGHT):
         p.box(x-1, y-1, 3, 3, color)
 
 
-def hills(p, rng, anchors, base, color):
-    for (x1, y1), (x2, y2) in zip(anchors, anchors[1:]):
-        noise = 0
-        for x in range(x1, x2):
-            noise = .77 * noise + rng.uniform(-.85, .85)
-            y = round(y1 + (y2-y1) * (x-x1) / (x2-x1) + noise)
-            p.box(x, y, 1, base-y, color)
+class Artwork:
+    """Named pixel layers. A dot is transparent and a dash erases a pixel."""
+
+    def __init__(self, name):
+        path = Path(__file__).with_name("art") / f"{name}.txt"
+        colors, *layers = path.read_text(encoding="ascii").strip().split("\n\n")
+        self.palette = dict(line.split() for line in colors.splitlines()[1:])
+        self.palette["-"] = None
+        self.layers = {}
+        for layer in layers:
+            header, grid = layer.split("\n", 1)
+            key, x, y = header.split()
+            self.layers[key] = int(x), int(y), grid
+
+    def draw(self, key, target=None):
+        x, y, grid = self.layers[key]
+        if target is None:
+            rows = grid.splitlines()
+            target = Pixels(x + max(map(len, rows)), y + len(rows))
+        target.sprite(x, y, grid, self.palette)
+        return target
 
 
-def cloud(p, rng, x, y, width, height, shade, rim):
-    # Backlit stacks with a broken, flat base.
-    for i in range(9):
-        dx = rng.randrange(width)
-        radius = max(1, round(height * (1-abs(dx/width-.5)) * rng.uniform(.38, 1)))
-        for j in range(radius):
-            half = round(1.65 * sqrt(radius**2 - j**2))
-            p.box(x+dx-half, y-j, half*2, 1, shade)
-    p.box(x, y, width, 1, rim)
-    for _ in range(12):
-        dx = rng.randint(0, width)
-        p.box(x+dx, y-rng.randint(1, max(1, height//3)), rng.randint(2, 11), 1, "#ffab86")
-    for _ in range(7):
-        p.box(x+rng.randint(-10, width), y+rng.randint(1, 4), rng.randint(2, 14), 1, rim)
+@cache
+def artwork(name):
+    return Artwork(name)
 
 
-def skyline(p, rng, sun, water):
-    w = p.w
-    hills(p, rng, [(0, water-32), (sun-125, water-19), (sun-70, water-33),
-                   (sun-41, water-26), (sun, water-17), (sun+43, water-29),
-                   (w, water-49)], water, "#c27490")
-    hills(p, rng, [(0, water-24), (sun-91, water-25), (sun-35, water-12),
-                   (sun+36, water-20), (w, water-35)], water, "#965889")
-    for far in (True, False):
-        x = -1
-        while x < w:
-            width = rng.randrange(4, 10) if far else rng.randrange(6, 16)
-            height = rng.randint(7, 26) if far else rng.randint(4, 17)
-            if abs(x-sun) < 64:
-                height = height//2
-            elif rng.random() < .24:
-                height += rng.randrange(9, 18)
-            if .06*w < x < .95*w and not .34*w < x < .46*w:
-                height = min(height, rng.randint(10, 17))
-            y = water-height
-            wall, side = ("#784885", "#ad5980") if far else ("#43336b", "#684075")
-            p.box(x, y, width, height, wall)
-            p.box(x if x > sun else x+width-3, y, 3, height, side)
-            p.box(x+1, y-2, width//2, 2, wall)
-            if height > 20:
-                p.box(x+2, y-6, 1, 5, wall)
-                p.box(x+2, y-6, 1, 1, "#ff9376")
-                p.box(x, y, width, 1, "#ff9878")
-            for j in range(y+2, water-1, 3):
-                for i in range(x+1, x+width-1, 3):
-                    if rng.random() < .38:
-                        p.box(i, j, rng.choice([1, 2]), 1, rng.choice([GOLD, "#fa8780", "#eea0a2", "#a387c5"]))
-            x += width + rng.randint(0, 2)
-    p.box(0, water-2, w, 2, SHADOW)
-
-
-def bridge(p, rng, water):
-    # Head on the left, as viewed from across the river. Keep both ends inside the skyline, independent
-    # of the position of the sun. Each arch dips below the road at a pier.
-    compact = p.w < 300
-    deck = water - (9 if compact else 10)
-    if compact:
-        head, tail = 21, 224
-        spans = [(61, 105, 13), (115, 167, 16), (177, 209, 10)]
-        piers = [53, 110, 172, 214]
-    else:
-        head, tail = 43, 440
-        spans = [(116, 202, 21), (224, 328, 26), (348, 405, 15)]
-        piers = [96, 213, 338, 413]
-
-    amber, orange, gleam, edge = "#ffb225", "#ea6b17", "#fff28e", "#933843"
-    thickness = 3 if compact else 5
-
-    def spine(x, y):
-        p.box(x, y-1, 1, thickness+2, edge)
-        p.box(x, y, 1, thickness, orange)
-        p.box(x, y, 1, thickness-1, amber)
-        p.box(x, y, 1, 1, gleam)
-        if not compact:
-            p.box(x, y+2, 1, 1, "#cc581c")
-            p.box(x, y+3, 1, 1, GOLD)
-
-    for start, end, rise in spans:
-        for x in range(start, end+1):
-            t = (x-start)/(end-start)
-            y = deck-round(4*rise*t*(1-t))
-            if (x-start) % (4 if compact else 6) == 0:
-                p.box(x, y, 1, deck-y, "#a86161")
-                if .12 < t < .9:
-                    p.line(x, y, x+2, y-2, amber)
-                    p.box(x+2, y-2, 1, 1, gleam)
-            spine(x, y)
-
-    # Neck, horns, mane, eye, open jaws and beard.
-    length, rise = (28, 17) if compact else (48, 23)
-    for i in range(length+1):
-        y = deck-round(rise*(1-(i/length)**2))
-        if i%5 == 0 and i < length*.77:
-            p.line(head+i, y+1, head+i+5, y-2, amber)
-        spine(head+i, y)
-    palette = dict(o=orange, a=amber, h=gleam, b=edge, k=INK, w=LIGHT)
-    if compact:
-        face = """
-        .......hh...aha..
-        .....haaaaaoo....
-        .hh..aahaaaahaa..
-        haahaaawkaaooo...
-        aokaaaahaaaahhaa.
-        .baahaooooaaaao..
-        ..kkwkkwbaaoo....
-        .oaaaaaaaob.aa...
-        ..boaooabo...oa..
-        ....a.oa.oo......
-        """
-    else:
-        face = """
-        .............hhha.....hhha.....
-        ...........hhaaaaooaahaa.......
-        ..........haaaaaaaaaooo...hha..
-        ...hhh...haahoaaaaaaaahhaaa....
-        .hhaaahaahaahhhhaaaaaaaooo.....
-        haaaaaaaaahawwkhaaoaaaaahhhaaa.
-        aaokaaaaaaaawkkaaaaoaaaaaaaao..
-        baaoooaaahaaaaaaaooooaaaooo....
-        .boahaaahoooaaaaahhaooaahhaaa..
-        ...bwwbbbkkboooooaaaaaoo.......
-        ....kkkkkkwboaaaaaaoooaao......
-        ..haaaaaaaaooaooaaaa...oaa.....
-        .haaaaaaaaaoaaaob.ooaa...oo....
-        ..boaoooooaab.oaa...ooa........
-        ....aa.oaa.aa..oaa....o........
-        .....a..oa..aa...o.............
-        ..........a...o................
-        """
-    # A dark keyline keeps the gold face readable against the orange sky.
-    top = deck-rise-(3 if compact else 5)
-    outline = dict.fromkeys(palette, "#843049")
-    for dx, dy in [(0, -1), (-1, 0), (0, 1), (1, 0)]:
-        p.sprite(head-5+dx, top+dy, face, outline)
-    p.sprite(head-5, top, face, palette)
-
-    # The flared tail rises clear of the road beyond the last short arch.
-    length = 8 if compact else 14
-    for i in range(length+1):
-        y = deck-round((length+2)*sin(i*pi/(2*length)))
-        spine(tail-length+i, y)
-    fin = """
-        ..hh....hh..........
-        ...aa....aa..hhaa...
-        ...haaoo..aaoaa.....
-        ....haaaaooaaao.hhha
-        .....haaaaaaaooaa...
-        .....haaoaaaaoooo...
-        ....haaoboaaoaaahhaa
-        ...haaooo.baaaoo....
-        ..haaaoo...oaaaaa...
-        .haaaoo.....baaoaa..
-        haaaao.......boo.aa.
-        .oaao.........oo....
-    """
-    left, top = tail-9, deck-length-7
-    for dx, dy in [(0, -1), (-1, 0), (0, 1), (1, 0)]:
-        p.sprite(left+dx, top+dy, fin, outline)
-    p.sprite(left, top, fin, palette)
-
-    for x in piers:
-        radius = 3 if compact else 5
-        for j in range(5):
-            size = radius+5-j
-            p.box(x-size, deck+3+j, 2*size+1, 1, SHADOW)
-            p.box(x-size, deck+3+j, 2, 1, orange)
-            p.box(x+size-1, deck+3+j, 2, 1, amber)
-        p.box(x-radius, deck+6, 2*radius+1, water-deck-1, SHADOW)
-        p.box(x-radius, deck+6, radius, water-deck-2, "#925072")
-        p.box(x-radius-1, water+4, 2*radius+3, 1, INK)
-        for row in (6, 8, 11):
-            p.box(x-radius+(row%3), water+row, radius*2, 1, "#654070")
-    p.box(0, deck, p.w, 4, SHADOW)
-    p.box(0, deck+1, p.w, 1, "#eb6874")
-    for x in range(0, p.w, 9):
-        p.box(x, deck-2, 1, 2, "#a25771")
-        p.box(x, deck-2, 1, 1, LIGHT)
-        p.box(x, deck+1, rng.randint(1, 3), 1, LIGHT)
-
-
-def river(p, glints, rng, sun, water):
-    for _ in range(p.w*2):
-        x, y = rng.randrange(p.w), rng.randint(water, p.h-1)
-        color = rng.choice(["#6f4685", "#b66696", "#764d98", "#d47491"])
-        if abs(x-sun) < 24+(y-water)*.45:
-            color = rng.choice(["#fa8a7b", "#ffc67b", "#ffae74"])
-        elif abs(x-sun) % 36 < 4:
-            color = rng.choice([GOLD, "#ec7185"])
-        p.box(x, y, rng.randint(1, 10), 1, color)
-    for _ in range(100):
-        y = rng.randint(water, p.h-1)
-        x = sun+round(rng.gauss(0, 5+(y-water)*.35))
-        if y < p.h-16 and x < p.w-(72 if p.w < 300 else 103):
-            glints.box(x, y, rng.randint(2, 8), 1, rng.choice([GOLD, LIGHT, "#ff986f"]))
-    for x in range(1, p.w, 4):
-        p.box(x, water-2, rng.choice([1, 2]), 1, rng.choice([GOLD, "#ff7e79", "#ab72a6"]))
-
-
-def foliage(p, rng, x, y, length):
-    for _ in range(20):
-        dx = rng.randint(-length, length)
-        dy = rng.randint(-length, 4)
-        p.line(x, y, x+dx, y+dy, INK)
-        for i in range(5):
-            a, b = x+dx+rng.randint(-4, 4), y+dy+rng.randint(-3, 3)
-            p.box(a, b, rng.randint(2, 6), rng.randint(2, 4), INK)
-            if rng.random() < .15:
-                p.box(a, b, 2, 1, "#6a3964")
-
-
-def foreground(p, rng):
-    w, h = p.w, p.h
-    # Wires, ceramic insulators and a street light on the near bank.
-    post = w-18
-    for height, sag in [(10, 10), (14, 11), (23, 9)]:
-        span = 46 if w < 300 else 75
-        last = (post, height)
-        for i in range(1, span+1):
-            t = i/span
-            y = round(height*(1-t) + sag*4*t*(1-t))
-            p.line(*last, post-i, y, INK)
-            last = post-i, y
-    p.box(post, 0, 5, h, INK)
-    p.box(post, 0, 1, h, "#763d65")
-    for y in (12, 24, 37):
-        p.box(post-13, y, 29, 2, INK)
-        for x in (-11, -5, 8, 12):
-            p.box(post+x, y-4, 2, 5, INK)
-            p.box(post+x-1, y-3, 4, 1, INK)
-    p.line(post-9, 38, post, 47, INK, 2)
-    p.line(post, 76, post-19, 56, INK, 2)
-    p.box(post-27, 55, 12, 3, INK)
-    p.box(post-26, 58, 8, 2, LIGHT)
-    p.box(post+4, 46, 8, 19, SHADOW)
-    p.box(post+6, 47, 6, 17, INK)
-    for x in range(0, w, 49):
-        p.box(x, h-16, 4, 16, INK)
-    p.box(0, h-15, w, 4, INK)
-    p.box(0, h-16, w, 1, "#f8967d")
-    p.box(0, h-6, w, 1, INK)
-    for x, y, length in [(0, h-25, 25), (22, h-12, 23), (51, h, 18),
-                         (w+2, h-29, 24), (w-16, h-9, 21)]:
-        foliage(p, rng, x, y, length)
-
-
-# Both poses use the same black cap, white coat and dark saddle.
-CAT_COLORS = dict(k="#181627", b="#363448", s="#b5acb6", c="#ddd5d3", w="#fffaf1",
-                  p="#ed9d9c", n="#b96368", r="#91364f", t="#df6078", g="#a5b498",
-                  R="#f24352", D="#ac223c", Y="#ffcb3a", H="#fff29a", O="#f58937",
-                  P="#ff81b1", V="#834dbb", L="#ba8cef")
-
-CAT = """
-    ...kk...........kk
-    ...kwk.........kwk
-    ...kwckkkkkkkkkcwk
-    ...kcbbbbbbbbbbbck
-    ..kwcbbkkkkkkkbbcck
-    ..kwwcbkkkkkkbbccsk
-    ..kwwwccbbbbbcccwsk
-    ..kcwwwwwwwwwwwccsk
-    ...kcwwwwwwwwwccsk
-    ....kcwwwwwwwwcsk
-    .....kccwwwcccsk
-    .....kwwwwwwwcck
-    .....kwwwwwwwcsk
-    ....kcwwwwwwwccsk
-    ....kwwwwwwcbbcck
-    ....kwwwwwcbbbbbk
-    ...kcwwwwwbbkkkbbk
-    ...kwwwwwwbkkkkkbk
-    ..kcwwwwwwbkkkkkbbk
-    ..kwwwwwwwcbkkkkbbk
-    ..kwwwwwwwwcbbbbbsk
-    ..kcwwwwwwwwccccssk
-    ..kccwwwwwwwwccssbkkkk
-    ...kssccccccccssskkbbbk
-    ....kkkkkkkkkkkkk..kbbk
-    ...................kbbk
-    ...................kbbk
-    ...................kbbk
-    ..................kbbbk
-    .................kcwck
-    ................kwwck
-    .................kkk
-"""
-
-# Sprites are anchored at the bottom centre. The same accessory is worn in
-# both views, scaled with the head so the ears and eyes stay readable.
-HEADWEAR = {
-    "new-year": """
-        .H.....H.....H.
-        .Y....HYH....Y.
-        .YY..HYYYH..YY.
-        .YYYHYYYYYHYYY.
-        ..YYYOOROOYYY..
-        ..OYOOOOOOOYO..
-        ..HHHHHHHHHHH..
-    """,
-    "tet": """
-        ....DDDDDDD....
-        ..DRRRRRRRRRD..
-        .DRRHHHHHHHRRD.
-        .DRRRRRYRRRRRD.
-        .YYYYRYHYRYYYY.
-        .DRRRRRYRRRRRD.
-        ..DDDDDDDDDDD..
-    """,
-    "valentine": """
-        ...PP.PP.......
-        ..PwPPPRR......
-        ..PPPPPRR......
-        ...RPPPR.......
-        ....RRR........
-        .....R.........
-        ....PPPPPPP....
-    """,
-    "reunification": """
-        .........H.........
-        .......HHHYY.......
-        .....HHHYHYYYY.....
-        ...HHHYYHYHYYYYY...
-        .HHHYYYHYHYHYYYYYY.
-        OOOOOOOOOOOOOOOOOOO
-    """,
-    "national-day": """
-        ........H........
-        .RRRRRRYYYRRRRRR.
-        RRRRRHHHYHHHRRRRR
-        RRRRRRYYYYYRRRRRR
-        .DDDDDYDDDYDDDDD.
-    """,
-    "mid-autumn": """
-        ...ww......ww...
-        ..wppw....wppw..
-        ..wppw....wppw..
-        ..wppw....wppw..
-        ...wppw..wppw...
-        ...wppw..wppw...
-        ....www..www....
-        ...YYYYHHYYYY...
-        ..RRRRRYYRRRRR..
-    """,
-    "halloween": """
-        .........kkkkk.....
-        ........kLVkk......
-        .......kLVbk.......
-        .......kLVbbk......
-        ......kLVVbbk......
-        .....kLVVVbbbk.....
-        .....OOOOYYOOO.....
-        ....kVVVVVVVbbk....
-        ..kkbbbbbbbbbbbkk..
-        kkkkkkkkkkkkkkkkkkk
-    """,
-    "christmas": """
-        ........RRRR.......
-        ......RRRRRRRR.....
-        .....RRRRRRDDRR....
-        ....RRRRRRRDDDRR...
-        ...RRRRRRRDDDD.www.
-        ...RRRRRRRDDDD.www.
-        ..wwwwwwwwwwwww....
-        ..ccccccccccccc....
-    """,
-}
-
-
-def headwear(key):
-    if key is None:
+def headwear(hat):
+    if hat is None:
         return ""
-    rows = HEADWEAR[key].split()
-    hat = Pixels(max(map(len, rows)), len(rows))
-    hat.sprite(0, 0, HEADWEAR[key], CAT_COLORS)
     return f'<g id="headwear" transform="translate({-(hat.w//2)} {-hat.h})">{hat.svg()}</g>'
 
 
-def reaction(key):
+def reaction(accessory):
     """Brief close-up after the petal lands, based on the supplied cat meme."""
-    hat = '<use href="#headwear" transform="translate(16 7) scale(1.4)"/>' if key else ""
-    bust = Pixels(60, 48)
-    bust.sprite(0, 0, """
-        .......................kk
-        ......................kck
-        .....................kwsk
-        ...kk...............kwpsk
-        ...kwkk.......kkkkkkbppsk
-        ...kcwwkk..kkkbbbbkkpppsk
-        ....ksppbkkkbbkkkbbkkppck
-        ....kcpppkkbkckwckckkbccsk
-        .....kcppkbwcwwwcwwwwwwcck
-        .....ksccwwwwwwwwwwwwwwwcck
-        .....kwwwwwwwwwwwwwwwwwwccsk
-        ....kcwwwwwwwwwwwwwwwwwwwcck
-        ...kcwwwwwwwwwwwwwwsskkkccck
-        ...kwwwwwwwwwwwwwwskkgkcccsk
-        ..kcwwwskkksswwwwskgkswwccsk
-        ..kwwwwckwgkkswwwsccwwwwccsk
-        ..kwwwwwckggkswwwwwwwwwccssk
-        ..kwwwwwwcsscwwwwwwwwwccsssk
-        ..kcwwwwwwwwwcpppcwwwwccssk
-        ...kwwwwwwwwwwpnpwwwwcccssk
-        ...kcwwwwwwwwwwnwwwwcccssk
-        ....kcwwwwwwwccncccccscssk
-        .....ksccwwwskkkkkkksssck
-        ......kssccckwkkkkwkcccck
-        .......kcccsskkkkkkkccwck
-        .......kccwwskkrrrkkcwwcck
-        .......kwwwwskrrrrrkcwwcck
-        .......kwwwwskrrtrrkcwwwcck
-        .......kwwwwwkrtttrkcwwwwcck
-        ......kcwwwwwkrtttrkcwwwwwcck
-        ......kcwwwwwcktttrkwwwwwwwcck
-        ......kwwwwwwwskrrkswwwwwwwwcsk
-        ......kwwwwwwwwskkswwwwwwwwwwcsk
-        ......kwwwwwwwwwwwwwwwwwwwwwwwcskk
-        .....kcwwwwwwwwwwwwwwwwwwwwwwwwssbkk
-        .....kcwwwwwwwwwwwwwwwwwwwwwwwccsbbkkk
-        .....kcwwwwwwwwwwwwwwwwwwwwwwccsbbkkkkkk
-        .....kwwwwwwwwwwwwwwwwwwwwwwccssbbkkkkkkkk
-        ....kcwwwwwwwwwwwwwwwwwwwwwcccsbbkkkkkkkkkk
-        ....kcwwwwwwwwwwwwwwwwwwwwcccsbbkkkkkkkkkkkkk
-        ....kcwwwwwwwwwwwwwwwwwwwcccsbbkkkkkkkkkkkkkkk
-        ....kcwwwwwwwwwwwwwwwwwwcccsbbkkkkkkkkkkkkkkkkk
-        ....kcwwwwwwwwwwwwwwwwwcccsbbkkkkkkkkkkkkkkkkkkk
-        ....kcwwwwwwwwwwwwwwwwcccsbbkkkkkkkkkkkkkkkkkkkkk
-    """, CAT_COLORS)
-    for y in (18, 20, 22):
-        bust.line(8, y+1, 0, y+(y-20), "#efe2dc")
-        bust.line(21, y, 30, y+(y-20), "#efe2dc")
+    hat = '<use href="#headwear" transform="translate(16 7) scale(1.4)"/>' if accessory else ""
+    bust = artwork("cat").draw("reaction")
     return f"""<g class="reaction">
 <g transform="translate(-6 -4)">
 <g class="flare" transform="translate(2 20)">
@@ -518,20 +112,18 @@ def reaction(key):
 </g></g>"""
 
 
-def cat(w, h, key):
+def cat(w, h, accessory):
     x, y = w-(68 if w < 300 else 101), h-40
-    rows = CAT.split()
-    body, tail = Pixels(24, 25), Pixels(24, 32)
-    body.sprite(0, 0, " ".join(rows[:25]), CAT_COLORS)
-    tail.sprite(0, 25, " ".join(rows[25:]), CAT_COLORS)
-    hat = '<use href="#headwear" transform="translate(11 4)"/>' if key else ""
-    height = len(HEADWEAR[key].split()) if key else 0
+    art = artwork("cat")
+    body, tail = art.draw("body"), art.draw("tail")
+    hat = '<use href="#headwear" transform="translate(11 4)"/>' if accessory else ""
+    height = accessory.h if accessory else 0
     return f"""<g transform="translate({x} {y})">
 <g class="back">
 <g class="tail">{tail.svg()}</g>{body.svg()}{hat}
 </g>
 <g transform="translate(0 {-max(0, height-3)})"><g class="landing"><use href="#particle"/></g></g>
-{reaction(key)}
+{reaction(accessory)}
 </g>"""
 
 
@@ -618,28 +210,6 @@ def phase(hour):
     if 12 <= hour < 18:
         return "afternoon"
     return "night"
-
-
-# A small bitmap alphabet drawn specifically for the name.
-LETTERS = {
-    "D": "1111100 1100110 1100011 1100011 1100011 1100011 1100011 1100110 1111100",
-    "a": "000000 000000 011110 000011 011111 110011 110011 110011 011111",
-    "n": "000000 000000 111110 110011 110011 110011 110011 110011 110011",
-    "g": "000000 000000 011111 110011 110011 110011 110011 110011 011111 000011 011110",
-    "H": "1100011 1100011 1100011 1100011 1111111 1100011 1100011 1100011 1100011",
-    "o": "000000 000000 011110 110011 110011 110011 110011 110011 011110",
-    "u": "000000 000000 110011 110011 110011 110011 110011 110011 011111",
-    "y": "000000 000000 110011 110011 110011 110011 110011 110011 011111 000011 011110",
-    " ": "000",
-}
-
-
-def lettering(p, x, y, size):
-    for letter in "Dang Hoang Huy":
-        glyph = LETTERS[letter]
-        for offset, color in [(2, "#50295a"), (1, "#ad5171"), (0, "#fff6d6")]:
-            p.sprite(x, y+offset, glyph, {"1": color}, size)
-        x += (len(glyph.split()[0])+1)*size + (1 if size == 3 else 0)
 
 
 def fireworks(p, x, y, r, color):
@@ -796,44 +366,18 @@ def banner(mobile=False, key=None, year=None, time="afternoon"):
     w, h = (260, 180) if mobile else (480, 164)
     sun, high = (165, 103) if mobile else (347, 78)
     water = h-42
-    p, glints, sky = (Pixels(w, h) for _ in range(3))
-    rng = Random(505)
-    for _ in range(w//4):
-        x, y = rng.randrange(w), rng.randint(1, high-22)
-        if x > (210 if mobile else 329) or y < 17:
-            p.box(x, y, 1, 1, rng.choice(["#f9a8bb", "#bfa2d9", LIGHT]))
-    for x, y, r in [(14, 11, 1), (sun-39, 12, 2), (sun+47, high-31, 2),
-                    (sun-93, 13, 2), (sun-119, 10, 1)]:
-        star(sky, x, y, r)
-    p.disc(sun, high, 24, "#ffb478")
-    p.disc(sun, high, 23, "#ffdc89")
-    p.disc(sun, high, 22, "#fff4bb")
+    art = artwork("mobile" if mobile else "desktop")
+    p = art.draw("city", Pixels(w, h))
     if time == "night" and key != "mid-autumn":
-        p.disc(sun+8, high-8, 20, None)
-    for x, bottom, width, height in [(-9, high+3, 69, 11), (sun-157, high+6, 64, 13),
-                                    (sun-100, high-9, 64, 6), (sun+40, high-17, 100, 21),
-                                    (sun+12, high+6, 99, 9), (sun-68, high+8, 49, 5)]:
-        cloud(p, rng, x, bottom, width, height, "#fa9489", "#ffcc94")
-    birds = Pixels(w, h)
-    for dx, dy in [(-53, -4), (-64, -9), (-73, -5), (-42, -13)]:
-        birds.sprite(sun+dx, high+dy, "k...k .k.k. ..k..", {"k": "#633d68"})
-    skyline(p, rng, sun, water)
-    river(p, glints, rng, sun, water)
-    bridge(p, rng, water)
-    foreground(p, rng)
+        art.draw("crescent", p)
+    sky = art.draw("night" if time == "night" else "stars")
+    hat = artwork("cat").draw(key) if key else None
     effects = Pixels(w, h)
     seasonal(p, effects, key, sun, high)
-    if time == "night":
-        for _ in range(w//3):
-            sx, sy = rng.randrange(w), rng.randrange(high-8)
-            if sy < 17 or (sx > (210 if mobile else 322) and sy < high-28):
-                sky.box(sx, sy, 1, 1, LIGHT)
-    elif key == "mid-autumn":
+    if time != "night" and key == "mid-autumn":
         p.disc(sun-8, high-8, 4, "#ffdf99")
         p.disc(sun+6, high-4, 2, "#ffdf99")
     x, y, scale = (17, 23, 2) if mobile else (20, 22, 3)
-    name = Pixels(w, h)
-    lettering(name, x, y, scale)
     baseline = y + 11*scale + (12 if mobile else 14)
     p.sprite(x, baseline-8, "..ooo.. .ooooo. ooooooo ooo.ooo ooooooo .ooooo. ..ooo.. ...o...", {"o": "#ffdc87"})
     event = f" · {key}" if key else ""
@@ -846,7 +390,7 @@ def banner(mobile=False, key=None, year=None, time="afternoon"):
 <desc id="desc">A black and white cat watches the {time} sky over Dragon Bridge in Da Nang, Vietnam. A golden dragon stretches from its head on the left across three arches to its tail on the right.</desc>
 <style>{MOTION}</style>
 <defs>
-{headwear(key)}
+{headwear(hat)}
 <g id="particle">{particle(key)}</g>
 <radialGradient id="gleam">
 <stop stop-color="#fff"/><stop offset=".27" stop-color="#fff" stop-opacity=".85"/>
@@ -867,14 +411,14 @@ def banner(mobile=False, key=None, year=None, time="afternoon"):
 <rect y="{water}" width="{w}" height="{h-water}" fill="url(#river)"/>
 <g shape-rendering="crispEdges">
 {p.svg()}
-<g class="birds">{birds.svg()}</g>
+<g class="birds">{art.draw("birds").svg()}</g>
 <g class="{effect_class}">{effects.svg()}</g>
 <g class="light">{sky.svg()}</g>
-<g class="water">{glints.svg()}</g>
-{cat(w,h,key)}
+<g class="water">{art.draw("water").svg()}</g>
+{cat(w, h, hat)}
 {drift(w,key)}
 {waving_flag(w) if key in FLAG_DAYS else ""}
-{name.svg()}
+{art.draw("name").svg()}
 </g>
 <text x="{x+12}" y="{baseline}" font-family="Consolas, monospace" font-size="{9 if mobile else 10}" font-weight="bold" fill="#fff8dc" stroke="#7d395f" stroke-width="1.3" paint-order="stroke">Da Nang, Vietnam</text>
 </g>

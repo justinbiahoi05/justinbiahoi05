@@ -2,8 +2,8 @@ import unittest
 from datetime import date, datetime
 from xml.etree import ElementTree as ET
 
-from river import HEADWEAR, phase
-from profile_banner import ROOT, EVENTS, VIETNAM, edition, pictures, select
+from river import artwork, phase
+from profile_banner import EVENTS, VIETNAM, pictures, select
 
 
 class BannerTest(unittest.TestCase):
@@ -44,8 +44,9 @@ class BannerTest(unittest.TestCase):
             self.assertEqual(len(skies), 3)
 
     def test_cat_accessories(self):
-        self.assertEqual(set(HEADWEAR), set(EVENTS))
-        self.assertEqual(len(set(HEADWEAR.values())), len(EVENTS))
+        cat = artwork("cat")
+        self.assertEqual(set(cat.layers) - {"body", "tail", "reaction"}, set(EVENTS))
+        self.assertEqual(len({cat.draw(key).svg() for key in EVENTS}), len(EVENTS))
         for svg in pictures(date(2027, 6, 1)).values():
             self.assertNotIn("#headwear", svg)
             self.assertIn("black and white cat", svg)
@@ -80,8 +81,8 @@ class BannerTest(unittest.TestCase):
         self.assertEqual(december, pictures(date(2027, 1, 1)))
         for svg in december.values():
             self.assertIn("new-year 2027", svg)
-        for path in (ROOT / "assets/holidays").rglob("*new-year.svg"):
-            self.assertIn(">2031</text>", edition(path.read_text(encoding="utf-8"), 2031))
+        for svg in pictures(date(2030, 12, 31)).values():
+            self.assertIn("new-year 2031", svg)
 
 
 if __name__ == "__main__":
